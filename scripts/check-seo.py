@@ -23,6 +23,12 @@ for route,p in P.items():
  assert f'name="naver-site-verification" content="{C["naverVerification"]}"' in s,route+' Naver proof'
  g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',s)[1])['@graph']
  web=next(x for x in g if x['@type']=='WebPage');assert web['url']==C['baseUrl']+route
+ if not p.get('noindex'):
+  owner=next(x for x in g if x.get('@id')==web['publisher']['@id'])
+  assert owner['address']['postalCode']=='63365' and '63365' in visible,route+' postal code'
+  assert owner['telephone'] in visible and owner['name'] in visible,route+' publisher identity'
+  prices=[v['price'] for v in json.loads((R/'menu.json').read_text())['items']]
+  assert owner['priceRange']==f'₩{min(prices):,}–₩{max(prices):,}',route+' menu price range'
  assert web['name']==p['title'] and web['description']==p['description'],route+' snippet/schema drift'
  for q,a in E.get(route,{}).get('faq',[]):assert q in visible and a in visible,route+' hidden FAQ'
  for x in g:

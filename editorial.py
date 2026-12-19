@@ -11,16 +11,18 @@ logo='<img src="/assets/dalkom-face.png" width="292" height="293" alt="달콤아
 def public_data(c,p,editorial):
     menu=json.loads(Path(__file__).with_name('menu.json').read_text())
     return {'name':c['name'],'url':c['baseUrl'],'language':'ko','updated':c['designUpdatedAt'],
-            'store':{key:c[key] for key in ('map','phone','hours','address','hoursChecked','weatherNote')},
+            'store':{key:c[key] for key in ('map','phone','hours','address','postalCode','hoursChecked','weatherNote')},
             'menu':menu,'notice':'메뉴와 가격은 방문 당일 매장에서 확인해 주세요. 땅콩과 견과류를 함께 취급합니다.',
             'vehicleRental':{'provider':'우도 코코나라','product':product_link(c['bookingUrl'],c['bookingSource'],'guide')},
             'pages':[{'name':v['label'],'url':c['baseUrl']+k} for k,v in p.items() if not v.get('noindex')]}
 
 def graph_entities(route,c,p,public):
     base=c['baseUrl']
-    shop={'@type':'IceCreamShop','@id':base+'#shop','name':c['name'],'url':base,'alternateName':c['alternateName'],
+    # Menu list prices only. A paper voucher is a conditional discount.
+    prices=[item['price'] for item in public['menu']['items']]
+    shop={'@type':'IceCreamShop','priceRange':f'₩{min(prices):,}–₩{max(prices):,}','@id':base+'#shop','name':c['name'],'url':base,'alternateName':c['alternateName'],
           'logo':base+'assets/dalkom-face.png','image':base+'assets/dal-1.webp','telephone':c['phone'],
-          'address':{'@type':'PostalAddress','streetAddress':'우도면 우도해안길 810','addressLocality':'제주시','addressRegion':'제주특별자치도','addressCountry':'KR'},
+          'address':{'@type':'PostalAddress','streetAddress':'우도면 우도해안길 810','addressLocality':'제주시','addressRegion':'제주특별자치도','postalCode':c['postalCode'],'addressCountry':'KR'},
           'hasMap':c['map'],'sameAs':[c['map'],'https://blog.naver.com/dalcomajae'],'hasMenu':base+'menu/',
           'servesCuisine':['아이스크림','디저트'],'description':'하고수동해수욕장 앞에서 직접 볶은 우도땅콩으로 아이스크림과 겨울 한정 라떼를 만듭니다.'}
     if route in ('','visit/'):
