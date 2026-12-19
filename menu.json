@@ -1,0 +1,11 @@
+{
+  "source":"https://m.place.naver.com/restaurant/1497457696/menu/list",
+  "checkedAt":"2026-12-19",
+  "currency":"KRW",
+  "items":[
+    {"id":"peanut","name":"우도땅콩 아이스크림","flavor":"고소한 땅콩","price":6500,"description":"직접 볶아 간 우도땅콩에 통땅콩과 고소한 견과를 얹어요. 안녕우도 쿠키와 땅콩쌀뻥과자를 곁들여 한입마다 바삭해요.","photo":"dal-3.webp","alt":"안녕우도 쿠키와 땅콩쌀뻥과자를 올린 오른쪽 컵과 한라봉 아이스크림"},
+    {"id":"hallabong","name":"한라봉 아이스크림","flavor":"상큼한 한라봉","price":6500,"description":"직접 짠 한라봉 과즙으로 만들어요. 수제 퓨레와 젤리의 새콤한 맛에 우도 모양 땅콩쿠키가 잘 어울려요.","photo":"dal-1.webp","alt":"하고수동해변의 한라봉 아이스크림과 우도땅콩 아이스크림"},
+    {"id":"latte","name":"우도 땅콩크림 라떼","alternateName":"우도땅콩라떼","flavor":"겨울 땅콩라떼","price":8000,"season":"겨울 한정","temperatures":["HOT","ICED"],"description":"직접 재배해 볶은 우도땅콩으로 만든 크림을 우유와 에스프레소 위에 올려요. 한 모금 마시기 전에 직접 구운 땅콩빵을 크림에 콕 찍어 보세요.","photo":"latte.webp","alt":"하얀 땅콩크림에 직접 구운 땅콩 모양 빵 두 개를 올린 아이스 우도땅콩라떼"}
+  ],
+  "coupon":{"percent":20,"issuer":"코코나라","conditions":"코코나라 예약 고객과 일행이 대상입니다. 코코나라 카운터에서 받은 종이 쿠폰을 달콤아재에 주문 전에 제시해 주세요. 전 품목에 적용되며 할인 비용은 코코나라가 부담해요."}
+}

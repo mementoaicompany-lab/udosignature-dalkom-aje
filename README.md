@@ -2,8 +2,15 @@
 
 공개 주소: https://dalkom-aje.udosignature.com/
 저장소: https://github.com/mementoaicompany-lab/udosignature-dalkom-aje
-로컬 폴더: /Users/kimjiwon/Documents/Codex/2026-09-20/seo-udosignature-1-https-mementoaicompany-lab/outputs/udosignature-dalkom-aje
 배포: GitHub Pages, main 브랜치 /docs 폴더. docs/CNAME은 이 브랜드 도메인만 가리킵니다.
+
+## 2026-12-19 여행 안내와 예약 경로
+
+`menu.json`의 메뉴명·가격·시즌·사진과 확인일을 네이버 플레이스와 대조합니다. 운영 시간과 지도 링크는 `site.config.json`에 있습니다. `show_dalkom_menu`는 메뉴와 종이 쿠폰을 냈을 때의 예시 금액, 매장 정보를 보여줍니다. 차량 예약 버튼은 코코나라 상품으로 연결합니다.
+
+빌드하면 공개 본문과 함께 `/guide.json`이 갱신됩니다. 원본 자료, 검토일, 화면에 표시된 조건과 링크를 함께 확인합니다. WebMCP를 지원하는 브라우저에서는 같은 화면의 도구를 읽을 수 있습니다. 도구를 호출해도 고객 예약, 결제 또는 정보 전송은 실행하지 않습니다.
+
+네이버 스마트스토어의 사용자정의 채널에서 `nt_source=dalkomaje`, `nt_medium=website`와 고정 위치명 `nt_detail`로 유입을 구분합니다. 검색어나 선택한 날짜, 인원, 식별자는 전달하지 않습니다. 상품 유입과 실제 결제는 구분해서 확인합니다. 가격이나 기간을 변경한 뒤에는 본문, 계산 결과, 검색 설명과 구조화 데이터도 대조하세요.
 
 ## 업데이트
 
@@ -24,8 +31,6 @@
 - 기존 Sites 안내: https://coconara-udo-guide.mementoaicompany.chatgpt.site/ (변경하지 않음)
 
 이 프로젝트는 각자의 Git 이력과 원격 저장소를 사용합니다. 다른 브랜드 변경이 자동으로 배포되지 않습니다.
-기존 안내 소스 참고 위치: /Users/kimjiwon/Documents/Codex/2026-09-07/new-chat/work/coconara-reset/
-기존 Sites 프로젝트: /Users/kimjiwon/Documents/Codex/2026-09-07/new-chat/work/coconara/site/
 
 ## SEO와 데이터
 

@@ -34,3 +34,7 @@ for route,p in P.items():
 key=C['indexNowKey'];assert (R/'docs'/(key+'.txt')).read_text()==key
 assert 'Sitemap: '+C['baseUrl']+'sitemap.xml' in (R/'docs/robots.txt').read_text()
 print(f'SEO verification: {count} pages, visible FAQ parity, canonical graph, 2 search verification tags, IndexNow proof OK')
+
+# Parse the exact discovery payload, including its file terminator, before publishing.
+guide=json.loads((R/'docs/guide.json').read_text())
+assert guide['url']==C['baseUrl'] and guide['language']=='ko'
