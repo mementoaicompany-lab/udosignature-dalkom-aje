@@ -31,6 +31,7 @@ if D.exists():
     shutil.rmtree(D)
 D.mkdir()
 shutil.copytree(ROOT/'assets',D/'assets')
+shutil.copyfile(ROOT/'favicon.ico',D/'favicon.ico')
 def asset(name):
     path=ROOT/'assets'/name
     return '/assets/'+name+'?v='+hashlib.sha256(path.read_bytes()).hexdigest()[:12]
@@ -110,7 +111,7 @@ def render(route,page):
 <meta property="og:image" content="{photo}"><meta property="og:image:width" content="{w}"><meta property="og:image:height" content="{h}">
 <meta property="og:image:alt" content="{e(alt)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{photo}"><meta name="twitter:image:alt" content="{e(alt)}">
 <meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="theme-color" content="{C['color']}">
-<link rel="icon" href="{asset(C['icon'])}"><link rel="preload" href="/assets/fonts/{C['displayFont']}" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 96x96 192x192" href="/favicon.ico"><link rel="preload" href="/assets/fonts/{C['displayFont']}" as="font" type="font/woff2" crossorigin>
 {css}{defer}<script type="application/ld+json">{graph}</script></head>
 <body class="{C['theme']}" data-route="{e(route)}" data-site="{e(C['project'])}">{content}</body></html>"""
 

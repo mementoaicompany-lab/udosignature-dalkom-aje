@@ -14,6 +14,7 @@ class Text(HTMLParser):
   if t in ['script','style']:self.skip-=1
  def handle_data(self,d):
   if not self.skip:self.parts.append(d)
+assert (R/'docs/favicon.ico').read_bytes().startswith(b'\x00\x00\x01\x00'), 'Missing ICO fallback'
 for route,p in P.items():
  if p.get('redirect'):continue
  f=R/'docs'/route if route.endswith('.html') else R/'docs'/route/'index.html'
