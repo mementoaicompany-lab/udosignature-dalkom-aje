@@ -59,14 +59,18 @@ def prepare(source,route,public,picture):
             saving=price*coupon['percent']//100
             anchor=item['id'] if route else 'taste-'+item['id']
             label='<strong class="season">겨울 한정 · HOT / ICED</strong>' if 'season' in item else ''
-            extra='<p class="alias">우도땅콩라떼 · 판매 여부는 방문 전에 확인해 주세요.</p>' if 'season' in item else ''
+            extra='<p class="alias">우도땅콩라떼 · 판매 여부는 방문 전에 확인해 주세요.</p>' if route and 'season' in item else ''
             choices+=f"""<article id="{anchor}" class="flavor {item['id']}" data-item="{item['id']}">
             <figure>{picture(item["photo"],item["alt"],bool(route and i==0))}</figure>
             <div class="recipe">{label}<h3>{e(item['name'])}</h3><p>{e(item['description'])}</p>{extra}
             <dl class="price"><div><dt>{'한 잔' if 'season' in item else '한 컵'}</dt><dd>{price:,}원</dd></div><div><dt>종이 쿠폰 20% 적용 시</dt><dd>{price-saving:,}원</dd></div></dl>
-            <p class="coupon-hint">코코나라에서 받은 종이 쿠폰은 주문 전에 내세요.</p></div></article>""".replace('>한 잔<','>한 컵<' if i<2 else '>한 잔<')
+            <p class="coupon-hint">코코나라에서 받은 종이 쿠폰은 주문 전에 내세요.</p>
+            <div class="share-taste" hidden>
+            <button type="button" class="link" data-share-taste="{item['id']}" aria-label="{e(item['name'])} 메뉴와 가격 복사" aria-describedby="{anchor}-copied">메뉴와 가격 복사</button>
+            <span id="{anchor}-copied" role="status"></span>
+            <textarea readonly rows="5" aria-label="{e(item['name'])} 공유 내용" hidden></textarea></div></div></article>""".replace('>한 잔<','>한 컵<' if i<2 else '>한 잔<')
         ui=f'''<div class="flavors" role="group" aria-label="메뉴 선택" hidden>{options}</div>
-        <div class="flavor-board" aria-live="polite" aria-atomic="true">{choices}</div>
+        <div class="flavor-board" aria-live="polite" aria-atomic="false">{choices}</div>
         <p class="fine menu-note"><a href="{menu["source"]}">네이버 플레이스</a> {menu["checkedAt"]} 표시 가격 기준 · {public["notice"]}</p>'''
         source=source.replace('{{TASTE}}',ui)
     for key,val in [('ADDRESS',store['address']),('PHONE',store['phone']),('HOURS',store['hours']),('WEATHER',store['weatherNote']),

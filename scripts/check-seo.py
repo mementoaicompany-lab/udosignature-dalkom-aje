@@ -39,3 +39,14 @@ print(f'SEO verification: {count} pages, visible FAQ parity, canonical graph, 2 
 # Parse the exact discovery payload, including its file terminator, before publishing.
 guide=json.loads((R/'docs/guide.json').read_text())
 assert guide['url']==C['baseUrl'] and guide['language']=='ko'
+
+# A shared menu link must land on the same priced item without running JavaScript.
+for prefix,filename in [('taste-','index.html'),('','menu/index.html')]:
+ page=(R/'docs'/filename).read_text()
+ for item in guide['menu']['items']:
+  anchor=prefix+item['id']
+  article=re.search(f'<article id="{anchor}"(.*?)</article>',page,re.S)[1]
+  assert item['name'] in article and f'data-share-taste="{item["id"]}"' in article
+  assert f'id="{anchor}-copied"' in article
+  for price in [item['price'],item['price']*(100-guide['menu']['coupon']['percent'])//100]:
+   assert f'{price:,}원' in article, (filename,anchor)

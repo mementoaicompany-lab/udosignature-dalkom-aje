@@ -141,6 +141,13 @@ h3{font-size:clamp(28px,3vw,42px)}
 .price dd{font-size:24px;font-weight:800;letter-spacing:-.02em}
 .price div+div{color:var(--accent);font-weight:800}
 .menu-note{margin-top:20px}
+.share-taste{display:flex;align-items:center;gap:0 14px;flex-wrap:wrap;margin-top:5px}
+.share-taste button{font-size:15px;font-weight:800;min-height:44px}
+.share-taste [role=status]{color:var(--muted);font-size:14px}
+.share-taste textarea{flex:1 0 100%;min-width:0;width:100%;font:inherit;font-size:16px;line-height:1.5;background:white;color:var(--ink);padding:10px 12px;border:1px solid var(--ink);border-radius:8px}
+.flavor{scroll-margin-top:12px}
+/* Keep the flavor selector in view when following a menu fragment. */
+.menu:not(.all) .flavor{scroll-margin-top:82px}
 .coupon{background:var(--butter);border-block:2px solid var(--ink)}
 .voucher{grid-template-columns:.8fr 1.2fr;padding-block:46px;gap:clamp(20px,4vw,64px)}
 .offer{border-right:2px dashed #a16832}
@@ -214,11 +221,16 @@ footer .action:hover{background:white;color:var(--ink)}
   h2{font-size:30px}
   .flavors{gap:6px;margin:18px 0 22px}
   .flavors button{padding:9px 4px;flex:1;min-height:46px;font-size:clamp(13px,3.7vw,16px)}
-  .flavor{padding-block:22px}
+  .flavor{padding-block:15px 22px;gap:16px}
+  .menu:not(.all) .flavor{scroll-margin-top:68px}
+  .flavor .season{margin-bottom:5px}
+  .recipe p{margin-top:10px}
+  .recipe p.coupon-hint{margin-top:12px}
+  .recipe .price{padding-block:10px;margin-top:12px}
+  .menu:not(.all) .flavor.latte img{max-height:clamp(220px,33svh,355px);object-position:50% 25%}
   .flavor h3{font-size:27px}
   .flavor.latte img{aspect-ratio:1.13}
   .price dd{font-size:20px}
-  .price{margin-top:16px}
   .coupon-hint{font-size:14px}
   .offer{border:none;border-bottom:2px dashed #a16832;padding-bottom:15px}
   .voucher{padding-block:32px}
