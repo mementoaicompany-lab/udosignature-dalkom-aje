@@ -58,7 +58,7 @@ def graph_entities(route,c,p,public):
 def prepare(source,route,public,picture):
     if not route.endswith('404.html') and route!='privacy/':
         rows=[f'<p class="store-day" hidden data-closed="{x["date"]}">{x["date"].replace("-",".")} 달콤아재 휴무 · <a href="{e(x["source"])}">네이버 영업일 확인</a></p>' for x in public['store']['closures']]
-        source=''.join(rows)+source
+        source=''.join(rows)+'<!-- OPENING -->'+source
     source=source.replace('{{COUPON}}',(Path(__file__).parent/'src/coupon.html').read_text())
     source=source.replace('{{CREDIT}}','<figcaption>제주콘텐츠진흥원(2023) <a href="https://www.kogl.or.kr/recommend/recommendDivView.do?division=video&amp;recommendIdx=61461">우도(여름 드론영상) 19</a> 중 한 장면 · <a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a> · 화면에 맞춰 자름</figcaption>')
     menu=public['menu']
@@ -115,11 +115,11 @@ def prepare(source,route,public,picture):
         note=f'''<p class="fine menu-note">가격은 <a href="{menu["source"]}">네이버 플레이스</a> {menu["checkedAt"]} 확인 기준입니다. {public["notice"]}</p>''' if route else ''
         counter=' data-counter' if not route else ''
         ui=f'''<div class="flavor-board"{counter}>{controls}<div class="recipes" aria-live="polite" aria-atomic="false">{choices}</div></div>{note}'''
-        source=source.replace('{{TASTE}}',ui)
+
     for key,val in [('ADDRESS',store['address']),('PHONE',store['phone']),('HOURS',store['hours']),('WEATHER',store['weatherNote']),
                     ('TERMS',coupon['conditions']),('PRICE',f'{prices[0]["price"]:,}원')]:
         source=source.replace('{{'+key+'}}',e(val))
     if route in ('','menu/'):
-        source+='<script id="menu-data" type="application/json">'+json.dumps({'menu':menu,'store':store,'notice':public['notice']},ensure_ascii=False).replace('<','\\u003c')+'</script>'
-        return source,[],['menu.js']
+        data='<script id="menu-data" type="application/json">'+json.dumps({'menu':menu,'store':store,'notice':public['notice']},ensure_ascii=False).replace('<','\\u003c')+'</script>'
+        return source.replace('{{TASTE}}',ui+data+'<!-- SELECTOR -->'),[],['menu.js']
     return source,[],[]
