@@ -272,3 +272,5 @@ footer .action:hover{background:white;color:var(--ink)}
 }
 
 .ui-icon{flex:none;vertical-align:middle;width:1em;height:1em}
+.store-day{padding:8px 16px;margin:0;text-align:center;background:#fff0c9;color:#6a340b;font-weight:800;font-size:14px}
+.store-day a{display:inline-block;min-height:24px}

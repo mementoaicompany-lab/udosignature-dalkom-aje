@@ -28,10 +28,17 @@
   "postalCode": "63365",
   "phone": "0507-1322-3829",
   "map": "https://map.naver.com/p/entry/place/1497457696",
-  "hours": "매일 09:00–16:30",
-  "hoursChecked": "2026-12-19",
+  "hours": "기본 영업시간 09:00–16:30",
+  "hoursChecked": "2026-12-26",
   "weatherNote": "해상 풍랑주의보로 도항선이 운항하지 않으면 쉬어요. 출발 전에 당일 영업 여부를 확인해 주세요.",
   "color": "#fff9ed",
   "icon": "dalkom-face.png",
-  "displayFont": "ScoopTitle-Regular.woff2"
+  "displayFont": "ScoopTitle-Regular.woff2",
+  "closures": [
+    {
+      "date": "2026-12-26",
+      "source": "https://m.place.naver.com/place/1497457696/home",
+      "checkedAt": "2026-12-26"
+    }
+  ]
 }

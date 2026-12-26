@@ -11,7 +11,7 @@ logo='<img src="/assets/dalkom-face.png" width="292" height="293" alt="달콤아
 def public_data(c,p,editorial):
     menu=json.loads(Path(__file__).with_name('menu.json').read_text())
     return {'name':c['name'],'url':c['baseUrl'],'language':'ko','updated':c['designUpdatedAt'],
-            'store':{key:c[key] for key in ('map','phone','hours','address','postalCode','hoursChecked','weatherNote')},
+            'store':{key:c[key] for key in ('map','phone','hours','address','postalCode','hoursChecked','weatherNote','closures')},
             'menu':menu,'notice':'메뉴와 가격은 방문 당일 매장에서 확인해 주세요. 땅콩과 견과류를 함께 취급합니다.',
             'vehicleRental':{'provider':'우도 코코나라','product':product_link(c['bookingUrl'],c['bookingSource'],'guide')},
             'pages':[{'name':v['label'],'url':c['baseUrl']+k} for k,v in p.items() if not v.get('noindex')]}
@@ -25,6 +25,9 @@ def graph_entities(route,c,p,public):
           'address':{'@type':'PostalAddress','streetAddress':'우도면 우도해안길 810','addressLocality':'제주시','addressRegion':'제주특별자치도','postalCode':c['postalCode'],'addressCountry':'KR'},
           'hasMap':c['map'],'sameAs':[c['map'],'https://blog.naver.com/dalcomajae'],'hasMenu':base+'menu/',
           'servesCuisine':['아이스크림','디저트'],'description':'하고수동해수욕장 앞에서 직접 볶은 우도땅콩으로 아이스크림과 겨울 한정 라떼를 만듭니다.'}
+    shop['specialOpeningHoursSpecification']=[{'@type':'OpeningHoursSpecification',
+        'validFrom':e['date'],'validThrough':e['date'],'opens':'00:00','closes':'00:00'}
+        for e in c['closures']]
     if route in ('','visit/'):
         shop['openingHoursSpecification']={'@type':'OpeningHoursSpecification',
            'dayOfWeek':['https://schema.org/'+d for d in ('Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday')],
@@ -46,6 +49,9 @@ def graph_entities(route,c,p,public):
     return shop,[menu],menu['@id']
 
 def prepare(source,route,public,picture):
+    if not route.endswith('404.html') and route!='privacy/':
+        rows=[f'<p class="store-day" hidden data-closed="{x["date"]}">{x["date"].replace("-",".")} 달콤아재 휴무 · <a href="{e(x["source"])}">네이버 영업일 확인</a></p>' for x in public['store']['closures']]
+        source=''.join(rows)+source
     source=source.replace('{{COUPON}}',(Path(__file__).parent/'src/coupon.html').read_text())
     source=source.replace('{{CREDIT}}','<figcaption>제주콘텐츠진흥원(2023) <a href="https://www.kogl.or.kr/recommend/recommendDivView.do?division=video&amp;recommendIdx=61461">우도(여름 드론영상) 19</a> 중 한 장면 · <a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a> · 화면에 맞춰 자름</figcaption>')
     menu=public['menu']
