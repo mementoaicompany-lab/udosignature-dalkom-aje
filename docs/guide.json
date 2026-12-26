@@ -61,7 +61,7 @@
     "coupon": {
       "percent": 20,
       "issuer": "코코나라",
-      "conditions": "코코나라 예약 고객과 일행은 전 품목을 20% 할인받아요. 차량을 받을 때 코코나라 카운터에서 종이 쿠폰을 받아 달콤아재 주문 전에 내주세요. 할인 비용은 코코나라가 부담합니다."
+      "conditions": "코코나라 예약 고객과 일행은 전 품목을 20% 할인받아요. 차량을 받을 때 카운터에서 종이 쿠폰을 챙겨 주세요. 달콤아재에서 주문 전에 내시면 돼요. 할인 비용은 코코나라가 부담합니다."
     },
     "extras": [
       {
@@ -108,6 +108,7 @@
   "notice": "메뉴와 가격은 방문 당일 매장에서 확인해 주세요. 땅콩과 견과류를 함께 취급합니다.",
   "vehicleRental": {
     "provider": "우도 코코나라",
+    "notice": "네이버에서 하우목동항행 배 탑승시각을 먼저 입력한 뒤 이용일과 차종, 대수를 선택하세요. 배표는 별도입니다.",
     "product": "https://smartstore.naver.com/udorent/products/5482331427?nt_source=dalkomaje&nt_medium=website&nt_detail=guide"
   },
   "pages": [

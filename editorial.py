@@ -13,7 +13,7 @@ def public_data(c,p,editorial):
     return {'name':c['name'],'url':c['baseUrl'],'language':'ko','updated':c['designUpdatedAt'],
             'store':{key:c[key] for key in ('map','phone','hours','address','postalCode','hoursChecked','weatherNote','closures')},
             'menu':menu,'notice':'메뉴와 가격은 방문 당일 매장에서 확인해 주세요. 땅콩과 견과류를 함께 취급합니다.',
-            'vehicleRental':{'provider':'우도 코코나라','product':product_link(c['bookingUrl'],c['bookingSource'],'guide')},
+            'vehicleRental':{'provider':'우도 코코나라','notice':'네이버에서 하우목동항행 배 탑승시각을 먼저 입력한 뒤 이용일과 차종, 대수를 선택하세요. 배표는 별도입니다.','product':product_link(c['bookingUrl'],c['bookingSource'],'guide')},
             'pages':[{'name':v['label'],'url':c['baseUrl']+k} for k,v in p.items() if not v.get('noindex')]}
 
 def graph_entities(route,c,p,public):
