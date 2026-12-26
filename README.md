@@ -4,6 +4,12 @@
 저장소: https://github.com/mementoaicompany-lab/udosignature-dalkom-aje
 배포: GitHub Pages, main 브랜치 /docs 폴더. docs/CNAME은 이 브랜드 도메인만 가리킵니다.
 
+## 2026-12-26 메뉴판과 매장 안내
+
+대표 메뉴 3종은 `menu.json`의 `items`, 커피와 과자는 `extras`, 마그넷은 `souvenirs`에서 관리합니다. 매장 가격 범위는 먹거리 기준입니다. 할인가와 기념품을 섞지 않습니다. `/menu/#gifts`는 본문과 함께 내려오는 마그넷 가격표입니다. `site.config.json`의 `closures`에 있는 임시 휴무일은 한국시간 기준으로 지나면 자동으로 숨겨집니다.
+
+커밋 전 `python3 build.py`, `python3 scripts/check.py`로 정적 페이지, 공유용 데이터, 방문 집계, 영업 정보 및 가격 일치 여부를 확인하세요. 아이콘과 화면 전환 라이브러리는 저장소에 포함했고 출처는 `assets/library-notices.txt`에 있습니다.
+
 ## 2026-12-19 여행 안내와 예약 경로
 
 `menu.json`의 메뉴명·가격·시즌·사진과 확인일을 네이버 플레이스와 대조합니다. 운영 시간과 지도 링크는 `site.config.json`에 있습니다. `show_dalkom_menu`는 메뉴와 종이 쿠폰을 냈을 때의 예시 금액, 매장 정보를 보여줍니다. 차량 예약 버튼은 코코나라 상품으로 연결합니다.

@@ -2,7 +2,7 @@
   "name": "달콤아재",
   "url": "https://dalkom-aje.udosignature.com/",
   "language": "ko",
-  "updated": "2026-12-19",
+  "updated": "2026-12-26",
   "store": {
     "map": "https://map.naver.com/p/entry/place/1497457696",
     "phone": "0507-1322-3829",
@@ -21,39 +21,39 @@
   },
   "menu": {
     "source": "https://m.place.naver.com/restaurant/1497457696/menu/list",
-    "checkedAt": "2026-12-19",
+    "checkedAt": "2026-12-26",
     "currency": "KRW",
     "items": [
       {
         "id": "peanut",
         "name": "우도땅콩 아이스크림",
-        "flavor": "고소한 땅콩",
+        "flavor": "우도땅콩",
         "price": 6500,
-        "description": "직접 볶아 간 우도땅콩에 통땅콩과 고소한 견과를 얹어요. 안녕우도 쿠키와 땅콩쌀뻥과자를 곁들여 한입마다 바삭해요.",
-        "photo": "dal-3.webp",
-        "alt": "안녕우도 쿠키와 땅콩쌀뻥과자를 올린 오른쪽 컵과 한라봉 아이스크림"
+        "description": "우도에서 직접 기른 땅콩을 볶아 곱게 갈았어요. 한 숟갈 뜨면 통땅콩과 바삭한 쌀뻥과자가 함께 씹혀요.",
+        "photo": "dal-1.webp",
+        "alt": "하고수동해변 앞 두 컵 중 오른쪽의 우도땅콩 아이스크림과 안녕우도 쿠키"
       },
       {
         "id": "hallabong",
         "name": "한라봉 아이스크림",
-        "flavor": "상큼한 한라봉",
+        "flavor": "한라봉",
         "price": 6500,
-        "description": "직접 짠 한라봉 과즙으로 만들어요. 수제 퓨레와 젤리의 새콤한 맛에 우도 모양 땅콩쿠키가 잘 어울려요.",
-        "photo": "dal-1.webp",
-        "alt": "하고수동해변의 한라봉 아이스크림과 우도땅콩 아이스크림"
+        "description": "직접 짠 한라봉 과즙에 수제 퓌레와 젤리를 더했어요. 상큼한 아이스크림에 고소한 땅콩쿠키를 곁들여 보세요.",
+        "photo": "dal-3.webp",
+        "alt": "왼쪽의 한라봉 아이스크림 위에 얹은 과일과 우도 모양 땅콩쿠키"
       },
       {
         "id": "latte",
         "name": "우도 땅콩크림 라떼",
         "alternateName": "우도땅콩라떼",
-        "flavor": "겨울 땅콩라떼",
+        "flavor": "땅콩라떼",
         "price": 8000,
         "season": "겨울 한정",
         "temperatures": [
           "HOT",
           "ICED"
         ],
-        "description": "직접 재배해 볶은 우도땅콩으로 만든 크림을 우유와 에스프레소 위에 올려요. 한 모금 마시기 전에 직접 구운 땅콩빵을 크림에 콕 찍어 보세요.",
+        "description": "우유와 에스프레소 위에 우도땅콩 크림을 얹어요. 직접 구운 땅콩빵 두 개를 크림에 콕 찍어 드세요.",
         "photo": "latte.webp",
         "alt": "하얀 땅콩크림에 직접 구운 땅콩 모양 빵 두 개를 올린 아이스 우도땅콩라떼"
       }
@@ -61,8 +61,49 @@
     "coupon": {
       "percent": 20,
       "issuer": "코코나라",
-      "conditions": "코코나라 예약 고객과 일행이 대상입니다. 코코나라 카운터에서 받은 종이 쿠폰을 달콤아재에 주문 전에 제시해 주세요. 전 품목에 적용되며 할인 비용은 코코나라가 부담해요."
-    }
+      "conditions": "코코나라 예약 고객과 일행은 전 품목을 20% 할인받아요. 차량을 받을 때 코코나라 카운터에서 종이 쿠폰을 받아 달콤아재 주문 전에 내주세요. 할인 비용은 코코나라가 부담합니다."
+    },
+    "extras": [
+      {
+        "id": "rice",
+        "name": "우도땅콩뻥과자",
+        "price": 3000,
+        "note": "쌀과 우도땅콩으로 만든 과자"
+      },
+      {
+        "id": "coffee",
+        "name": "커피",
+        "price": 5000,
+        "priceTo": 6000,
+        "note": "하소로커피 원두 사용"
+      }
+    ],
+    "souvenirs": [
+      {
+        "name": "안녕우도 쿠키 · 아이스크림",
+        "price": 8000,
+        "note": "우도 모양 쿠키, 땅콩 또는 한라봉 아이스크림 모양"
+      },
+      {
+        "name": "우도 배표 · 이정표 · 갈매기",
+        "price": 9000,
+        "note": "고급 우도 우드 마그넷도 같은 가격"
+      },
+      {
+        "name": "달콤아재 포토존 · 우도도항선",
+        "price": 10000
+      },
+      {
+        "name": "수제 우도 마그넷",
+        "price": 15000,
+        "note": "우도 모양으로 깎은 나무를 연마한 뒤 레진으로 마감"
+      },
+      {
+        "name": "우드 마그넷 3종 세트",
+        "price": 25000,
+        "note": "세트용 마그넷 3개 선택, 상자 포장 포함"
+      }
+    ]
   },
   "notice": "메뉴와 가격은 방문 당일 매장에서 확인해 주세요. 땅콩과 견과류를 함께 취급합니다.",
   "vehicleRental": {
@@ -75,11 +116,11 @@
       "url": "https://dalkom-aje.udosignature.com/"
     },
     {
-      "name": "아이스크림",
+      "name": "메뉴와 가격",
       "url": "https://dalkom-aje.udosignature.com/menu/"
     },
     {
-      "name": "달콤한 이야기",
+      "name": "아재 이야기",
       "url": "https://dalkom-aje.udosignature.com/story/"
     },
     {

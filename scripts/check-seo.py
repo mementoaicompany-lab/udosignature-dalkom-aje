@@ -27,7 +27,19 @@ for route,p in P.items():
   owner=next(x for x in g if x.get('@id')==web['publisher']['@id'])
   assert owner['address']['postalCode']=='63365' and '63365' in visible,route+' postal code'
   assert owner['telephone'] in visible and owner['name'] in visible,route+' publisher identity'
-  prices=[v['price'] for v in json.loads((R/'menu.json').read_text())['items']]
+  menu=json.loads((R/'menu.json').read_text())
+  prices=[v['price'] for category in ('items','extras') for v in menu[category]]
+  if route=='menu/':
+   for item in menu['extras']+menu['souvenirs']:
+    assert item['name'] in visible and format(item['price'],',') in visible, 'shelf price mismatch'
+    if item.get('priceTo'):assert format(item['priceTo'],',') in visible
+   schema_menu=next(o for o in g if o['@type']=='Menu')
+   items=[i for section in schema_menu['hasMenuSection'] for i in section['hasMenuItem']]
+   assert len(items)==len(menu['items'])+len(menu['extras'])
+   for shown,record in zip(items,menu['items']+menu['extras']):
+    price=shown['offers']
+    assert shown['name']==record['name'] and price.get('price',price.get('lowPrice'))==record['price']
+    assert price.get('highPrice')==record.get('priceTo')
   assert owner['priceRange']==f'₩{min(prices):,}–₩{max(prices):,}',route+' menu price range'
  assert web['name']==p['title'] and web['description']==p['description'],route+' snippet/schema drift'
  for q,a in E.get(route,{}).get('faq',[]):assert q in visible and a in visible,route+' hidden FAQ'

@@ -5,8 +5,10 @@
   const {store,menu,notice} = JSON.parse(data.textContent);
   const controls = document.querySelector('.flavors');
   const all = document.querySelector('.menu.all');
-  const buttons = [...controls.querySelectorAll('button')];
+  const buttons = controls ? [...controls.querySelectorAll('button')] : [];
   const articles = [...document.querySelectorAll('[data-item]')];
+  const counter = document.querySelector('[data-counter]');
+  let current;
   const show = id => {
     const item = menu.items.find(item => item.id === id);
     if (!item) throw new Error('Choose peanut, hallabong, or latte.');
@@ -18,6 +20,13 @@
           a.querySelector('textarea').hidden=true;
         }
       });
+      if (current && current !== id) {
+        const active = articles.find(a => a.dataset.item === id);
+        window.islandReveal?.(active.querySelector('img'),'photo');
+        window.islandReveal?.(active.querySelector('.recipe'),'panel');
+      }
+      current = id;
+      if (counter) counter.dataset.choice=id;
       buttons.forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.flavor === id)); });
     }
     return item;
@@ -32,7 +41,7 @@
       const item=fromLink();
       if (!item) return;
       show(item.id);
-      controls.scrollIntoView({block:'start'});
+      (counter || controls).scrollIntoView({block:'start'});
     };
     show(fromLink()?.id || 'peanut');
     controls.hidden = false;
@@ -80,7 +89,7 @@
     async execute(args){
       if (!args || Object.keys(args).some(k=>k!=='item')) throw new Error('Unexpected fields');
       const item=show(args.item);
-      articles.find(a=>a.dataset.item===item.id).scrollIntoView({block:'center'});
+      (counter || articles.find(a=>a.dataset.item===item.id)).scrollIntoView({block:'center'});
       const {name,description,price,season,temperatures}=item;
       return {name,description,price,currency:menu.currency,season,temperatures,
         withPaperCoupon:priceAfterCoupon(item),coupon:menu.coupon,checkedAt:menu.checkedAt,source:menu.source,

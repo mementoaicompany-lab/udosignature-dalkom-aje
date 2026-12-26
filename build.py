@@ -7,6 +7,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlparse
 from channel import product_link
+from symbols import symbols
 from editorial import prepare, graph_entities, public_data, nav_items, logo
 from visitor_widget import widget
 
@@ -91,6 +92,7 @@ def render(route,page):
         content=content.replace('{{'+key+'}}',value)
     content=re.sub(r'\{\{IMG:([^|}]+)\|([^|}]+)(?:\|(eager))?\}\}',lambda m:picture(m[1],m[2],bool(m[3])),content)
     content=re.sub(r'\{\{BOOK:([^|}]+)\|([a-z-]+)\}\}',lambda m:reserve(route,m[1],m[2]),content)
+    content=symbols(content)
     def dimensions(m):
         if 'width=' in m[0]: return m[0]
         name=re.search(r'src="/assets/([^"]+)"',m[0])[1]
@@ -98,7 +100,7 @@ def render(route,page):
         return m[0].rstrip('/>')+f' width="{iw}" height="{ih}">'
     content=re.sub('<img\\b[^>]*>',dimensions,content)
     css=''.join(f'<link rel="stylesheet" href="{asset(s)}">' for s in ['visitor-count.css','brand.css',*styles])
-    defer=''.join(f'<script src="{asset(s)}" defer></script>' for s in ['visitor-count.js','brand.js','island.js',*scripts])
+    defer=''.join(f'<script src="{asset(s)}" defer></script>' for s in ['visitor-count.js','navigation.js','brand.js','island.js','reveal.js',*scripts])
     robots='noindex,nofollow' if C['private'] else 'noindex,follow' if page.get('noindex') else 'index,follow,max-image-preview:large'
     assert '{{' not in content,route
     return f"""<!doctype html>
@@ -107,6 +109,7 @@ def render(route,page):
 <link rel="canonical" href="{canonical}"><link rel="alternate" type="application/json" title="{e(C['name'])} 공개 안내" href="/guide.json">
 <meta name="naver-site-verification" content="{C["naverVerification"]}"><meta name="google-site-verification" content="{C["googleVerification"]}">
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="{e(C['name'])}">
+<link rel="alternate" type="application/json" title="달콤아재 메뉴와 방문 정보" href="/guide.json">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{photo}"><meta property="og:image:width" content="{w}"><meta property="og:image:height" content="{h}">
 <meta property="og:image:alt" content="{e(alt)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{photo}"><meta name="twitter:image:alt" content="{e(alt)}">

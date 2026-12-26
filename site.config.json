@@ -6,8 +6,8 @@
   "project": "udosignature-dalkom-aje",
   "private": false,
   "naverVerification": "76b24f34c8a190f65f4dd120ed2547f8404f1d90",
-  "checkedAt": "2026-12-19",
-  "designUpdatedAt": "2026-12-19",
+  "checkedAt": "2026-12-26",
+  "designUpdatedAt": "2026-12-26",
   "googleVerification": "AedKNPnwqrZI4KSU5c2gBuaA5LTw18pU-zRB1LiMn2k",
   "alternateName": [
     "우도 달콤아재",
@@ -31,7 +31,7 @@
   "hours": "기본 영업시간 09:00–16:30",
   "hoursChecked": "2026-12-26",
   "weatherNote": "해상 풍랑주의보로 도항선이 운항하지 않으면 쉬어요. 출발 전에 당일 영업 여부를 확인해 주세요.",
-  "color": "#fff9ed",
+  "color": "#fffbf3",
   "icon": "dalkom-face.png",
   "displayFont": "ScoopTitle-Regular.woff2",
   "closures": [
