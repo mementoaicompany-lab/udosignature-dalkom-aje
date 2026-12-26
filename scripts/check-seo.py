@@ -73,3 +73,17 @@ for prefix,filename in [('taste-','index.html'),('','menu/index.html')]:
   assert f'id="{anchor}-copied"' in article
   for price in [item['price'],item['price']*(100-guide['menu']['coupon']['percent'])//100]:
    assert f'{price:,}원' in article, (filename,anchor)
+
+# Check that different customer questions no longer share one preview.
+previews=set()
+for route,meta in P.items():
+ if meta.get('noindex') or meta.get('redirect'):continue
+ source=(R/'docs'/route/'index.html').read_text()
+ link=re.findall(r'<meta property="og:image" content="([^"]+)">',source)
+ assert len(link)==1 and link[0] not in previews,route+' needs its own preview'
+ previews.add(link[0])
+ filename=R/'docs'/link[0].removeprefix(C['baseUrl'])
+ assert filename.stat().st_size>5000 and filename.suffix in {'.webp','.jpg'}
+ mime='image/webp' if filename.suffix=='.webp' else 'image/jpeg'
+ assert f'property="og:image:type" content="{mime}"' in source
+ assert f'name="twitter:image" content="{link[0]}"' in source

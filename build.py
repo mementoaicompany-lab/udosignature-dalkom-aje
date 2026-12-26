@@ -58,6 +58,7 @@ def render(route,page):
     img=page.get('image',P['']['image'])
     w,h=IMAGES[img]
     photo=BASE+'assets/'+img
+    mime={'webp':'image/webp','jpg':'image/jpeg'}[img.rsplit('.',1)[1]]
     alt=page.get('alt',P['']['alt'])
     questions=EDITORIAL.get(route,{}).get('faq',[])
     org,entities,main=graph_entities(route,C,P,PUBLIC)
@@ -65,7 +66,7 @@ def render(route,page):
              'inLanguage':'ko-KR','publisher':{'@id':org['@id']}}
     webpage={'@type':'WebPage','@id':canonical+'#webpage','name':page['title'],'description':page['description'],'url':canonical,
              'inLanguage':'ko-KR','isPartOf':{'@id':website['@id']},'publisher':{'@id':org['@id']},'dateModified':date,
-             'primaryImageOfPage':{'@type':'ImageObject','url':photo,'width':w,'height':h,'caption':alt},'about':{'@id':org['@id']}}
+             'primaryImageOfPage':{'@type':'ImageObject','url':photo,'encodingFormat':mime,'width':w,'height':h,'caption':alt},'about':{'@id':org['@id']}}
     if main: webpage['mainEntity']={'@id':main}
     if route and not page.get('noindex'):
         entities.append({'@type':'BreadcrumbList','@id':canonical+'#navigation','itemListElement':[
@@ -111,7 +112,7 @@ def render(route,page):
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="{e(C['name'])}">
 <link rel="alternate" type="application/json" title="달콤아재 메뉴와 방문 정보" href="/guide.json">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{photo}"><meta property="og:image:width" content="{w}"><meta property="og:image:height" content="{h}">
+<meta property="og:image" content="{photo}"><meta property="og:image:type" content="{mime}"><meta property="og:image:width" content="{w}"><meta property="og:image:height" content="{h}">
 <meta property="og:image:alt" content="{e(alt)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{photo}"><meta name="twitter:image:alt" content="{e(alt)}">
 <meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="theme-color" content="{C['color']}">
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 96x96 192x192" href="/favicon.ico"><link rel="preload" href="/assets/fonts/{C['displayFont']}" as="font" type="font/woff2" crossorigin>
