@@ -7,8 +7,12 @@ R=Path(__file__).resolve().parents[1];C=json.loads((R/'site.config.json').read_t
 P=json.loads((R/('seo.pages.json' if (R/'seo.pages.json').exists() else 'pages.json')).read_text())
 E=json.loads((R/'seo.content.json').read_text());count=0
 class Text(HTMLParser):
- def __init__(self,s):super().__init__();self.parts=[];self.skip=0;self.feed(s)
+ def __init__(self,s):super().__init__();self.parts=[];self.guides=[];self.skip=0;self.feed(s)
  def handle_starttag(self,t,a):
+  if t=='link':
+   a=dict(a)
+   if 'alternate' in a.get('rel','').split() and a.get('type')=='application/json':
+    self.guides.append(a.get('href'))
   if t in ['script','style']:self.skip+=1
  def handle_endtag(self,t):
   if t in ['script','style']:self.skip-=1
@@ -18,12 +22,13 @@ assert (R/'docs/favicon.ico').read_bytes().startswith(b'\x00\x00\x01\x00'), 'Mis
 for route,p in P.items():
  if p.get('redirect'):continue
  f=R/'docs'/route if route.endswith('.html') else R/'docs'/route/'index.html'
- s=f.read_text();visible=' '.join(Text(s).parts)
+ s=f.read_text();page=Text(s);visible=' '.join(page.parts)
  assert f'name="google-site-verification" content="{C["googleVerification"]}"' in s,route+' Google proof'
  assert f'name="naver-site-verification" content="{C["naverVerification"]}"' in s,route+' Naver proof'
  g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',s)[1])['@graph']
  web=next(x for x in g if x['@type']=='WebPage');assert web['url']==C['baseUrl']+route
  if not p.get('noindex'):
+  assert page.guides==['/guide.json'],route+' one public guide for agents'
   owner=next(x for x in g if x.get('@id')==web['publisher']['@id'])
   assert owner['address']['postalCode']=='63365' and '63365' in visible,route+' postal code'
   assert owner['telephone'] in visible and owner['name'] in visible,route+' publisher identity'

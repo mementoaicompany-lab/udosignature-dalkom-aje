@@ -87,7 +87,7 @@ def render(route,page):
     if not page.get('noindex'):
         body+=faq+f'<p class="wrap signature-date">{C["name"]} · <time datetime="{date}">{date}</time> 수정</p>'
     content=html('layout.html').replace('{{BODY}}',body)
-    for key,value in [('ROOT','/'),('NAV',nav),('LOGO',logo),('VISITS',widget(C['visitorCounter']['site'],'/',route=='404.html')),
+    for key,value in [('ROOT','/'),('NAV',nav),('COUPON_HREF','/#coupon' if page.get('noindex') else '#coupon'),('LOGO',logo),('VISITS',widget(C['visitorCounter']['site'],'/',route=='404.html')),
                       ('TALK',C['talkUrl']),('FERRY',C['ferryUrl']),('MAP',C.get('map',''))]:
         content=content.replace('{{'+key+'}}',value)
     content=re.sub(r'\{\{IMG:([^|}]+)\|([^|}]+)(?:\|(eager))?\}\}',lambda m:picture(m[1],m[2],bool(m[3])),content)
@@ -106,7 +106,7 @@ def render(route,page):
     return f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="{robots}">
-<link rel="canonical" href="{canonical}"><link rel="alternate" type="application/json" title="{e(C['name'])} 공개 안내" href="/guide.json">
+<link rel="canonical" href="{canonical}">
 <meta name="naver-site-verification" content="{C["naverVerification"]}"><meta name="google-site-verification" content="{C["googleVerification"]}">
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="{e(C['name'])}">
 <link rel="alternate" type="application/json" title="달콤아재 메뉴와 방문 정보" href="/guide.json">

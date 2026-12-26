@@ -110,7 +110,7 @@ def prepare(source,route,public,picture):
                 <textarea readonly rows="5" aria-label="{e(item['name'])} 공유 내용" hidden></textarea>
               </div>{detail}
             </div></div></article>'''
-        controls='' if route else f'''<div class="menu-top"><h1>[[icon:map-pin]] 하고수동해수욕장 앞 · 달콤아재</h1>
+        controls='' if route else f'''<div class="menu-top"><h1>[[icon:map-pin]] 우도 달콤아재 · 하고수동해수욕장 앞</h1>
             <div class="flavors" role="group" aria-label="메뉴 선택" hidden>{buttons}</div></div>'''
         note=f'''<p class="fine menu-note">가격은 <a href="{menu["source"]}">네이버 플레이스</a> {menu["checkedAt"]} 확인 기준입니다. {public["notice"]}</p>''' if route else ''
         counter=' data-counter' if not route else ''
