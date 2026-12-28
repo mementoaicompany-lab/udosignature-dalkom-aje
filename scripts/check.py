@@ -99,8 +99,15 @@ for f in (D/'assets').glob('*.js'):
   check(body.count(allowed)==1 and "const storageKey = 'dalkom:souvenirs:v1';" in body,'Unexpected cart storage')
   check(not re.search(r'fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|innerHTML',body),'Unexpected cart transport')
   body=body.replace(allowed,'')
+ music=f.read_text()
+ if f.name=='island-family.js':
+  for choice in ("window.localStorage.setItem('udo:music:v1', enabled ? 'on' : 'off')",
+                 "window.sessionStorage.setItem('udo:music-position:v1', String(audio.currentTime))"):
+   check(music.count(choice)==1,'Only the music switch and tab playback time may persist')
+   music=music.replace(choice,'')
+  check(not re.search(r'fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|\.setItem\s*\(', music), 'Unexpected music storage or network write')
  for token in ['firebase.initializeApp','firebase.database','firebase.auth','.setItem(','method:\'POST\'','method:\'PUT\'','method:\'PATCH\'','method:\'DELETE\'']:
-  check(token not in body,'Unapproved writes in '+f.name)
+  check(token not in (music if f.name=='island-family.js' else body),'Unapproved writes in '+f.name)
 report=dict(site=C.get('project'),pages=len(files),indexed=len(sm),localReferences=refs,publicBytes=sum(f.stat().st_size for f in D.rglob('*') if f.is_file()),errors=errors)
 import runpy,subprocess
 check(subprocess.run(["node",str(R/"scripts/check-visitors.cjs")],cwd=R).returncode==0,"Visitor counter tests")

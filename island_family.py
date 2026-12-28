@@ -63,6 +63,14 @@ GUIDE = {
     'zh-TW': ('牛島指南', '渡輪時刻、票價與牛島旅遊地圖', '暫停動畫', '播放動畫'),
     'zh-HK': ('牛島指南', '渡輪時間、票價及牛島旅遊地圖', '暫停動畫', '播放動畫'),
 }
+MUSIC = {
+    'ko': ('배경 음악', '음악 켜기', '음악 끄기', '음악을 재생하지 못했어요. 다시 눌러 주세요.'),
+    'en': ('Background music', 'Play music', 'Mute music', 'Music could not play. Tap to retry.'),
+    'ms': ('Muzik latar', 'Mainkan muzik', 'Senyapkan muzik', 'Muzik tidak dapat dimainkan. Ketik untuk cuba lagi.'),
+    'ja': ('BGM', '音楽を再生する', '音楽を止める', '音楽を再生できませんでした。もう一度押してください。'),
+    'zh-TW': ('背景音樂', '播放音樂', '關閉音樂', '無法播放音樂。請再點一次。'),
+    'zh-HK': ('背景音樂', '播放音樂', '關閉音樂', '未能播放音樂。請再按一次。'),
+}
 SUN = '''<svg class="udo-sun" viewBox="-8 -8 116 116" aria-hidden="true" width="64" height="64">
 <path fill="none" stroke="#ffae13" stroke-linecap="round" stroke-width="8" d="M50 0V9M50 91V100M0 50H9M91 50H100M14.6 14.6L21 21M79 79L85.4 85.4M14.6 85.4L21 79M79 21L85.4 14.6"/>
 <circle cx="50" cy="50" r="31" fill="#ffc31c"/><path fill="none" stroke="#0a3a83" stroke-width="4.8" stroke-linecap="round" d="M40 39v5m19-5v5M36 55q14 18 28 0"/></svg>'''
@@ -70,6 +78,7 @@ SUN = '''<svg class="udo-sun" viewBox="-8 -8 116 116" aria-hidden="true" width="
 
 def family(site, opening, lang='ko'):
     name, pitch, pause, play = GUIDE[lang]
+    music, listen, mute, error = MUSIC[lang]
     title, subtitle = (name, pitch) if site == 'ferry' else STORIES[site]
     if site == 'hundertwasser':
         title = '훈데르트<b class="udo-park-tail">바서파크</b>'
@@ -118,6 +127,14 @@ def family(site, opening, lang='ko'):
         {rider}<div class="udo-guest"><img width="{width}" height="250" src="{scene}-still.webp" data-wave="{scene}-wave.webp" alt="{character[site]}" decoding="async"></div></div>
       </div>
     </div>
+    <button type="button" class="udo-music" hidden aria-label="{music}" aria-pressed="false" data-play="{listen}" data-mute="{mute}" data-error="{error}">
+      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 18V6l12-3v12M8 10l12-3"/>
+        <g fill="currentColor"><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></g>
+        <g><path d="M2 2l20 20" stroke="var(--music-disc)" stroke-width="5"/><path d="M2 2l20 20"/></g>
+      </svg>
+    </button>
+    <span class="udo-music-status" role="status"></span>
     <button type="button" class="udo-motion" hidden aria-label="{pause}" data-play="{play}" data-pause="{pause}">
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/><path d="M4 1v14l10-7z"/></svg>
     </button></div>'''

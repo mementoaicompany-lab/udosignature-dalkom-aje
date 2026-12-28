@@ -248,3 +248,32 @@
 @media(min-width:851px){
  .udo-family .udo-words span{background:#fffdf0df;text-shadow:none;padding:5px 13px;width:fit-content;border-radius:12px;margin-left:.1em}
 }
+
+/* Keep the radio separate from both animation pause and the shop menu. */
+.udo-family .udo-music{
+ --music-disc:white;
+ position:absolute;z-index:2;bottom:14px;right:calc(max(2.4%,(100% - 1480px)/2) + 50px);
+ width:40px;height:40px;min-height:0;margin:0;padding:0;border-radius:50%;border:0;
+ display:grid;place-items:center;background:var(--music-disc);color:var(--udo-blue);
+ box-shadow:0 3px 8px #0742771a;cursor:pointer;touch-action:manipulation;
+ transition:background-color .22s,scale .16s;
+}
+.udo-family .udo-music::before{content:"";position:absolute;inset:-5px}
+.udo-family .udo-music:focus-visible{outline:3px solid #08397c;outline-offset:2px;box-shadow:0 0 0 3px white}
+.udo-family .udo-music:active{scale:.93}
+.udo-family .udo-music[aria-pressed="true"]{--music-disc:#ffda58}
+.udo-music[aria-pressed="true"] svg>g:last-child{display:none}
+.udo-family .udo-music-status{position:absolute;right:2%;bottom:66px;z-index:2;max-width:80%;border-radius:12px;padding:8px 12px;box-shadow:0 3px 12px #0742771a;color:var(--udo-blue);background:#fff;font-size:14px;pointer-events:none}
+.udo-family .udo-music-status:empty{display:none}
+@media(hover:hover){.udo-family .udo-music:hover{--music-disc:#ffedac}}
+@media(max-width:1100px){
+ .udo-family .udo-music{right:2.4%;bottom:64px}
+ .udo-family .udo-music-status{bottom:16px;right:calc(2.4% + 50px)}
+}
+@media(max-width:940px){
+ .udo-family .udo-music{right:2%;bottom:58px}
+}
+@media(max-width:690px){
+ .udo-family .udo-music{bottom:49px;width:34px;height:34px}
+ .udo-family .udo-music svg{width:18px;height:18px}
+}
