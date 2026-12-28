@@ -1,4 +1,54 @@
 """The same brand panorama appears on the home page and every article."""
+from html import escape
+
+DESTINATIONS = {
+    'coco': 'https://coconara.udosignature.com/',
+    'cafe': 'https://dalkom-aje.udosignature.com/',
+    'seomsonai': 'https://seomsonai.udosignature.com/',
+    'hundertwasser': 'https://hundertwasser.udosignature.com/',
+    'ferry': 'https://trip.udosignature.com/?lang=ko',
+}
+# The second line is used in the compact menu, never in the local store menu.
+ROUTES = {
+    'ko': ('우도 시그니처','홈','가맹점 둘러보기','코코나라','달콤아재','섬소나이','훈데르트','우도 안내',
+           '전기차와 스쿠터','땅콩 아이스크림과 라떼','톳 짬뽕과 소섬피자','미술관과 산책길','배시간표와 여행 지도'),
+    'en': ('Udo Signature','Home','Explore Udo','Coconara','Dalkom Ajae','Seomsonai','Hundertwasser','Udo Guide',
+           'Electric cars and scooters','Peanut ice cream and lattes','Seafood noodles and pizza','Museum and walks','Ferries and island map'),
+    'ms': ('Udo Signature','Utama','Terokai Udo','Coconara','Dalkom Ajae','Seomsonai','Hundertwasser','Panduan Udo',
+           'Kereta elektrik dan skuter','Aiskrim dan latte kacang','Mi makanan laut dan piza','Muzium dan laluan pejalan kaki','Jadual feri dan peta'),
+    'ja': ('牛島シグネチャー','ホーム','旅先を選ぶ','ココナラ','ダルコムアジェ','ソムソナイ','フンデルトヴァッサー','牛島ガイド',
+           '電気自動車とスクーター','ピーナッツアイスとラテ','ひじき麺のちゃんぽんとピザ','美術館と散策路','船の時刻表と地図'),
+    'zh-TW': ('Udo Signature','首頁','探索牛島','Coconara','Dalkom Ajae','Seomsonai','Hundertwasser','牛島指南',
+              '電動車與機車','花生冰淇淋與拿鐵','海鮮湯麵與披薩','美術館與步道','船班時刻表與地圖'),
+    'zh-HK': ('Udo Signature','首頁','探索牛島','Coconara','Dalkom Ajae','Seomsonai','Hundertwasser','牛島指南',
+              '電動車與電單車','花生雪糕與咖啡','海鮮湯麵與薄餅','美術館與步道','船期與地圖'),
+}
+SMILE = '<svg viewBox="0 0 54 49" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true" width="40" height="36"><path d="M4 20C8 48 41 50 48 20M43 15q4 6 9 5" stroke-width="4"/><path d="M16 8l-1 5m18-8-1 5" stroke-width="6"/></svg>'
+# Matching hand-drawn route symbols for the five stops.
+ICONS = {
+    'coco': 'M2.5 16v-4l2-1.6L6.6 5h10.8l2.1 5.4 2 1.6v5H2.5Zm2-5.6h15M5 17v2.8M19 17v2.8M6 13.7h1.4m9.2 0H18',
+    'cafe': 'M6 11a3 3 0 0 1 .7-5.9 5.5 5.5 0 0 1 10.6.1A3 3 0 0 1 18 11H6Zm.2 0L12 22l5.8-11M8.3 15.1l5.9-4',
+    'seomsonai': 'M2 11h20c-.9 5-4.8 8-10 8S2.9 16 2 11Zm6 10h8M14 11l6-9M17 11l6-6M6 8c2-2-2-3 0-5m4 5c2-2-2-3 0-5',
+    'hundertwasser': 'M3 21h18M5 21v-9h14v9M9 12c-4-4 1-5 3-9 2 4 7 5 3 9m-3-9V1m-3 20v-3a3 3 0 0 1 6 0v3M2 8v4m-2-2h4m17-6v4m-2-2h4',
+    'ferry': 'M5 11V5h14v6M12 5V2M9 2h6M2 13l10-4 10 4-2.5 5M4.5 18 2 13m10-4v8M2 20q2 2 5 0t5 0 5 0 5 0',
+}
+
+def navigation(site, opening, lang):
+    home, back, menu, *rows = ROUTES[lang]
+    links=[]
+    for j,(key,url) in enumerate(DESTINATIONS.items()):
+        if key=='ferry' and lang!='ko':
+            url='https://trip.udosignature.com/'+lang.lower()+'/'
+        active=(' aria-current="page"' if opening else ' aria-current="true"') if site==key else ''
+        links.append(f'''<a class="udo-stop udo-to-{key}" href="{url}"{active}>
+            <svg aria-hidden="true" width="20" height="20" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="{ICONS[key]}"/></svg>
+            <span>{escape(rows[j])}</span><small>{escape(rows[j+5])}</small></a>''')
+    return f'''<nav class="udo-route" aria-label="{home}">
+      <a class="udo-home" href="https://udosignature.com/">{SMILE}<b>{home}</b><span>{back}</span></a>
+      <button class="udo-toggle" type="button" aria-controls="udo-stops" aria-expanded="false" hidden>{menu}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 5 5 5-5"/></svg></button>
+      <div class="udo-stops" id="udo-stops">{''.join(links)}</div>
+    </nav>'''
+
 STORIES = {
     'coco': ('코코나라', '하우목동항에서 전기차와 스쿠터 대여'),
     'cafe': ('달콤아재', '하고수동 바다 앞 우도땅콩 아이스크림'),
@@ -35,14 +85,17 @@ def family(site, opening, lang='ko'):
     character = {'coco': '분홍 코코를 탄 똘똘씨', 'cafe': '아이스크림을 먹는 똘똘씨',
                  'seomsonai': '짬뽕을 먹는 똘똘씨', 'hundertwasser': '커피를 마시는 똘똘씨', 'ferry': boat}
     scene = '/assets/udo/' + site
+    rider = ('<img class="udo-islander" width="280" height="250" src="/assets/udo/islander.webp" alt="Ttolttol">' if site=='ferry' else '')
     width = 346 if site == 'ferry' else 280
     return f'''<div class="udo-family udo-{site}">
+    {navigation(site,opening,lang)}
     <div class="udo-panorama" aria-hidden="true">
       <div class="udo-waters"></div><i></i><i></i><i></i><i></i>
+      <svg class="udo-gulls" width="86" height="40" viewBox="0 0 86 40" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><path d="M2 13q10-2 16 5 3-8 14-9m4 21q6-3 12 2 3-6 10-6m1-17q7-3 12 2 3-6 11-7"/></svg>
       <div class="udo-coast">
         <div class="udo-words"><div class="udo-title">{title}{SUN}</div><span>{subtitle}</span></div>
         <div class="udo-land"><img class="udo-plate" width="1152" height="508" src="{scene}-isle.webp" fetchpriority="high" alt="{island}">
-        <div class="udo-guest"><img width="{width}" height="250" src="{scene}-still.webp" data-wave="{scene}-wave.webp" alt="{character[site]}" decoding="async"></div></div>
+        {rider}<div class="udo-guest"><img width="{width}" height="250" src="{scene}-still.webp" data-wave="{scene}-wave.webp" alt="{character[site]}" decoding="async"></div></div>
       </div>
     </div>
     <button type="button" class="udo-motion" hidden aria-label="{pause}" data-play="{play}" data-pause="{pause}">

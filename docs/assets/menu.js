@@ -26,7 +26,10 @@
         window.islandReveal?.(active.querySelector('.recipe'),'panel');
       }
       current = id;
-      if (counter) counter.dataset.choice=id;
+      if (counter && counter.dataset.choice!==id) {
+        counter.dataset.choice=id;
+        counter.dispatchEvent(new Event('flavorchange'));
+      }
       buttons.forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.flavor === id)); });
     }
     return item;

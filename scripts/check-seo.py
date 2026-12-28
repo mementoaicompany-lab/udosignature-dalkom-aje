@@ -76,7 +76,8 @@ assert 'vehicleRental' not in guide and 'coupon' not in guide['menu']
 assert guide['menu']==dict(json.loads((R/'menu.json').read_text()),souvenirs=catalog)
 assert guide['magnetShop']['onlineOrders'] is False
 for path in [R/'docs/guide.json', *(R/'docs').rglob('*.html'), R/'docs/assets/menu.js']:
- assert not re.search(r'코코나라|섬소나이|훈데르트|우도 시그니처|종이 쿠폰|smartstore[.]naver[.]com|withPaperCoupon',path.read_text()),path
+ body=re.sub(r'<nav class="udo-route"[^>]*>.*?</nav>', '',path.read_text(), flags=re.S)
+ assert not re.search(r'코코나라|섬소나이|훈데르트|우도 시그니처|종이 쿠폰|smartstore[.]naver[.]com|withPaperCoupon',body),path
 
 # A shared menu link must land on the same priced item without running JavaScript.
 for prefix,filename in [('taste-','index.html'),('','menu/index.html')]:

@@ -7,13 +7,20 @@ R=Path(__file__).resolve().parents[1];D=R/'docs';C=json.loads((R/'site.config.js
 meta=json.loads((R/('pages.json' if (R/'pages.json').exists() else 'seo.pages.json')).read_text());errors=[]
 class Page(HTMLParser):
  def __init__(self,s):super().__init__();self.tags=[];self.ids=[];self.feed(s)
+ def handle_endtag(self,t):
+  if t=='nav':self.tags.append(('/nav',{}))
  def handle_starttag(self,t,attrs):
   a=dict(attrs);self.tags.append((t,a))
   if a.get('id'):self.ids.append(a['id'])
 def check(test,message):
  if not test:errors.append(message)
 files={p:Page(p.read_text()) for p in D.rglob('*.html')};titles=[];descs=[];refs=0
-# Only the shop, its public profiles and mandatory image credits are outbound destinations.
+# Outside the shared island route, only the shop and its reference sources are allowed.
+family_links={
+ 'https://udosignature.com/','https://coconara.udosignature.com/',BASE,
+ 'https://seomsonai.udosignature.com/','https://hundertwasser.udosignature.com/',
+ 'https://trip.udosignature.com/?lang=ko'
+}
 external_links={
  BASE,'tel:'+C['phone'],C['map'],'https://blog.naver.com/dalcomajae',
  json.loads((R/'menu.json').read_text())['source'],
@@ -40,15 +47,22 @@ for route,m in meta.items():
   frames=[a for t,a in p.tags if t=='img' and a.get('data-wave')]
   check(len(frames)==1 and frames[0]['data-wave']=='/assets/udo/cafe-wave.webp',route+': shop banner missing')
   check(s.count('class="udo-panorama"')==1 and s.index('class="udo-panorama"')<s.index('<header class="mast">'),route+': banner placement')
+ in_route=False
  for t,a in p.tags:
+  if t=='/nav':in_route=False
+  if t=='nav': in_route='udo-route' in a.get('class','').split()
   if t=='img':check(bool(a.get('alt')) and bool(a.get('width')) and bool(a.get('height')),route+': image metadata')
   check(t!='iframe',route+': unexpected embedded site')
   if t=='a':
    href=a.get('href','')
    u=urlparse(href)
    if u.scheme or u.netloc:
-    check(href in external_links,route+': unknown external link '+href)
-  links=[a[k] for k in ['href','src','data-wave'] if a.get(k)]
+    check(href in (family_links if in_route else external_links),route+': unknown external link '+href)
+  if t=='video':
+   film=a.get('data-film','')
+   expected=route=='' and film.startswith('/assets/scoop-') or route=='story/' and film=='/assets/roast.mp4'
+   check(expected and 'muted' in a and 'playsinline' in a and a.get('preload')=='none' and 'src' not in a,route+': invalid film')
+  links=[a[k] for k in ['href','src','data-wave','data-film'] if a.get(k)]
   if a.get('srcset'):links += [v.strip().split()[0] for v in a['srcset'].split(',')]
   for href in links:
    u=urlparse(href)

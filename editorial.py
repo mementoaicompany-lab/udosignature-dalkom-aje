@@ -8,10 +8,15 @@ from shop import CATALOG, product_list, tiles
 nav_items=[('/menu/','메뉴와 가격'),('/shop/','마그넷 숍'),('/story/','아재 이야기'),('/visit/','오시는 길')]
 logo='<img src="/assets/dalkom-face.png" width="292" height="293" alt="달콤아재 얼굴 로고"><b>달콤아재</b>'
 
+FILM_BUTTON='''<button type="button" class="flavor-film" hidden>
+            <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M4 2l13 8-13 8Z"/><path d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg>
+            <span>영상 보기</span></button>'''
+
 def public_data(c,p,editorial):
     menu=json.loads(Path(__file__).with_name('menu.json').read_text())
     menu['souvenirs']=CATALOG
     return {'name':c['name'],'url':c['baseUrl'],'language':'ko','updated':c['designUpdatedAt'],
+            'imageNote':'대표 메뉴 사진과 영상은 실제 메뉴를 바탕으로 AI로 연출했으며 매장 제공 모습과 다를 수 있습니다.',
             'store':{key:c[key] for key in ('map','phone','hours','address','postalCode','hoursChecked','weatherNote','closures')},
             'magnetShop':{'url':c['baseUrl']+'shop/','onlineOrders':False,'notice':'매장 가격으로 합계만 계산할 수 있습니다. 온라인 주문과 결제는 준비 중입니다.'},
             'menu':menu,'notice':'메뉴와 가격은 방문 당일 매장에서 확인해 주세요. 땅콩과 견과류를 함께 취급합니다.',
@@ -83,7 +88,7 @@ def prepare(source,route,public,picture):
         # One readable HTML list even when JavaScript and the choice controls aren't available.
         files=Path(__file__).parent/'src'
         ingredients=(files/'flavors.html').read_text().splitlines()
-        sun=(files/'sun.html').read_text()
+        clip_button=FILM_BUTTON if not route else ''
         def ingredient(id):
             import re
             group=re.search('<g id="'+id+'-mark".*?</g>','\n'.join(ingredients),re.S)[0]
@@ -98,9 +103,9 @@ def prepare(source,route,public,picture):
             unit='한 잔' if 'season' in item else '한 컵'
             extra='<p class="alias">우도땅콩라떼는 겨울에만 판매해요. 방문 전 판매 여부를 확인해 주세요.</p>' if route and 'season' in item else ''
             detail='' if route else '<a href="/menu/">전체 메뉴 [[icon:arrow-right]]</a>'
-            art=sun if i==0 and not route else ''
+            clip='' if route else f'<video data-film="/assets/scoop-{item["id"]}.mp4" aria-hidden="true" muted playsinline preload="none" disablepictureinpicture></video>'
             choices+=f'''<article id="{anchor}" class="flavor {item['id']}" data-item="{item['id']}">
-            <figure>{picture(item["photo"],item["alt"],i==0)}{art}</figure>
+            <figure>{picture(item["photo"],item["alt"],i==0)}{clip}<figcaption>AI 연출</figcaption></figure>
             <div class="recipe">{label}<h2>{e(item['name'])}</h2><p class="words">{e(item['description'])}</p>{extra}
             <dl class="price"><dt>{unit}</dt><dd>{price:,}원</dd></dl>
             <div class="tray">{detail}
@@ -114,13 +119,15 @@ def prepare(source,route,public,picture):
             <div class="flavors" role="group" aria-label="메뉴 선택" hidden>{buttons}</div></div>'''
         note=f'''<p class="fine menu-note">가격은 <a href="{menu["source"]}">네이버 플레이스</a> {menu["checkedAt"]} 확인 기준입니다. {public["notice"]}</p>''' if route else ''
         counter=' data-counter' if not route else ''
-        ui=f'''<div class="flavor-board"{counter}>{controls}<div class="recipes" aria-live="polite" aria-atomic="false">{choices}</div></div>{note}'''
+        ui=f'''<div class="flavor-board"{counter}>{controls}<div class="recipes" aria-live="polite" aria-atomic="false">{choices}</div>{clip_button}</div>{note}'''
 
     for key,val in [('ADDRESS',store['address']),('PHONE',store['phone']),('HOURS',store['hours']),('WEATHER',store['weatherNote'])]:
         source=source.replace('{{'+key+'}}',e(val))
     if route in ('','menu/'):
         data='<script id="menu-data" type="application/json">'+json.dumps({'menu':menu,'store':store,'notice':public['notice']},ensure_ascii=False).replace('<','\\u003c')+'</script>'
-        return source.replace('{{TASTE}}',ui+data+'<!-- SELECTOR -->'),[],['menu.js']
+        return source.replace('{{TASTE}}',ui+data+'<!-- SELECTOR -->'),[],['menu.js']+([] if route else ['scoops.js'])
+    if route=='story/':
+        return source.replace('{{FILM_BUTTON}}',FILM_BUTTON),[],['scoops.js']
     if route=='shop/':
         return source.replace('{{MAGNETS}}',tiles(picture)),['shop.css'],['shop.js']
     return source,[],[]

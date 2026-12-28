@@ -2,6 +2,35 @@
 (() => {
   const root = document.querySelector('.udo-family');
   if (!root || !window.matchMedia) return;
+  const menu = root.querySelector('.udo-route');
+  const toggle = menu.querySelector('.udo-toggle');
+  const links = menu.querySelector('.udo-stops');
+  const compact = matchMedia('(max-width:1030px)');
+  function expand(value) {
+    const open = value && compact.matches;
+    toggle.hidden = !compact.matches;
+    toggle.setAttribute('aria-expanded', String(open));
+    links.hidden = compact.matches && !open;
+    root.classList.toggle('udo-expanded', open);
+  }
+  const expanded = () => toggle.getAttribute('aria-expanded') === 'true';
+  const closeMenu = () => expand(false);
+  toggle.addEventListener('click', () => expand(!expanded()));
+  links.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && expanded()) {
+      closeMenu();
+      toggle.focus({preventScroll:true});
+    }
+  });
+  for (const event of ['pointerdown','focusin']) {
+    document.addEventListener(event, e => {
+      if (expanded() && !menu.contains(e.target)) closeMenu();
+    });
+  }
+  compact.addEventListener?.('change', closeMenu);
+  window.addEventListener('pageshow', closeMenu);
+  closeMenu();
   const control = root.querySelector('.udo-motion');
   if (!control) return;
   const guest = root.querySelector('[data-wave]');

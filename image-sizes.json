@@ -138,5 +138,33 @@
   "magnets/ice.jpg": [
     576,
     576
+  ],
+  "scoop-peanut.webp": [
+    1024,
+    1280
+  ],
+  "scoop-hallabong.webp": [
+    1024,
+    1280
+  ],
+  "scoop-latte.webp": [
+    1024,
+    1280
+  ],
+  "hello-cookie.webp": [
+    880,
+    1100
+  ],
+  "hello-magnet.webp": [
+    880,
+    1100
+  ],
+  "hello-coast.webp": [
+    1456,
+    820
+  ],
+  "roast.webp": [
+    768,
+    650
   ]
 }
