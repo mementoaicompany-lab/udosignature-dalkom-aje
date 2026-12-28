@@ -103,12 +103,12 @@ def prepare(source,route,public,picture):
             <div class="recipe">{label}<h2>{e(item['name'])}</h2><p class="words">{e(item['description'])}</p>{extra}
             <dl class="price"><div><dt>{unit}</dt><dd>{price:,}원</dd></div><div><dt>[[icon:ticket-percent]] 20% 쿠폰가</dt><dd>{price-saving:,}원</dd></div></dl>
             <p class="coupon-hint">코코나라 예약 고객과 일행 · <a href="#coupon">종이 쿠폰 사용법</a></p>
-            <div class="tray">
+            <div class="tray">{detail}
               <div class="share-taste" hidden>
                 <button type="button" class="link" data-share-taste="{item['id']}" aria-label="{e(item['name'])} 메뉴와 가격 복사" aria-describedby="{anchor}-copied">[[icon:copy]] 메뉴와 가격 복사</button>
                 <span id="{anchor}-copied" role="status"></span>
                 <textarea readonly rows="5" aria-label="{e(item['name'])} 공유 내용" hidden></textarea>
-              </div>{detail}
+              </div>
             </div></div></article>'''
         controls='' if route else f'''<div class="menu-top"><h1>[[icon:map-pin]] 우도 달콤아재 · 하고수동해수욕장 앞</h1>
             <div class="flavors" role="group" aria-label="메뉴 선택" hidden>{buttons}</div></div>'''

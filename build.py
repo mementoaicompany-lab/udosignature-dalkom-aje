@@ -5,6 +5,7 @@ import re
 import shutil
 from html import escape
 from pathlib import Path
+from island_family import family
 from urllib.parse import urlparse
 from channel import product_link
 from symbols import symbols
@@ -112,7 +113,9 @@ def render(route,page):
     content=content.replace('</header>','</header>'+inline_ui('navigation.js'),1)
     opening=inline_ui('brand.js')
     content=content.replace('<!-- OPENING -->',opening) if '<!-- OPENING -->' in content else content+opening
-    late=['visitor-count.js','reveal.js']
+    content=content.replace('<header class="mast">',family('cafe', not route)+'<header class="mast">',1)
+    css+=f'<link rel="stylesheet" href="{asset("island-family.css")}">'
+    late=['island-family.js','visitor-count.js','reveal.js']
     if 'menu.js' in scripts:
         assert content.count('<!-- SELECTOR -->')==1
         content=content.replace('<!-- SELECTOR -->',inline_ui('island.js','menu.js'))
