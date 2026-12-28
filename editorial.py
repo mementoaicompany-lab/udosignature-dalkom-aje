@@ -3,7 +3,7 @@ structured data, the supported browser tool and the plain JSON guide."""
 import json
 from html import escape as e
 from pathlib import Path
-from shop import CATALOG, product_list, tiles
+from shop import CATALOG, DESIGNS, product_list, tiles
 
 nav_items=[('/menu/','메뉴와 가격'),('/shop/','마그넷 숍'),('/story/','아재 이야기'),('/visit/','오시는 길')]
 logo='<img src="/assets/dalkom-face.png" width="292" height="293" alt="달콤아재 얼굴 로고"><b>달콤아재</b>'
@@ -64,6 +64,19 @@ def graph_entities(route,c,p,public):
     shop['hasMenu']={'@id':menu['@id']}
     return shop,[menu],menu['@id']
 
+def flavour_seal(item, ingredient):
+    """An illustrated stamp on the seam of the menu and the photograph."""
+    title={'peanut':'UDO PEANUT', 'hallabong':'HALLABONG', 'latte':'WINTER LATTE'}[item]
+    art=ingredient.replace('id="'+item+'-mark"', '')
+    return f'''<div class="flavour-seal" aria-hidden="true">
+        <svg class="stamp-type" viewBox="0 0 120 120" width="120" height="120">
+            <circle cx="60" cy="60" r="57" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <path id="ring-{item}" fill="none" d="M16 60a44 44 0 1 1 88 0 44 44 0 1 1-88 0"/>
+            <text fill="currentColor"><textPath href="#ring-{item}" startOffset="25%" text-anchor="middle">{title}</textPath></text>
+            <text fill="currentColor"><textPath href="#ring-{item}" startOffset="75%" text-anchor="middle">DALKOM AJE</textPath></text>
+            <g fill="currentColor"><path d="m12 54 1.8 4.2 4.2 1.8-4.2 1.8L12 66l-1.8-4.2L6 60l4.2-1.8Z"/><path d="m108 54 1.8 4.2 4.2 1.8-4.2 1.8L108 66l-1.8-4.2L102 60l4.2-1.8Z"/></g>
+        </svg>{art}</div>'''
+
 def prepare(source,route,public,picture):
     if not route.endswith('404.html') and route!='privacy/':
         rows=[f'<p class="store-day" hidden data-closed="{x["date"]}">{x["date"].replace("-",".")} 달콤아재 휴무 · <a href="{e(x["source"])}">네이버 영업일 확인</a></p>' for x in public['store']['closures']]
@@ -84,6 +97,14 @@ def prepare(source,route,public,picture):
         return '<dl class="counter-list">'+''.join(rows)+'</dl>'
     source=source.replace('{{EXTRAS}}',shelf('extras')).replace('{{GIFTS}}',shelf('souvenirs'))
     source=source.replace('{{SOURCE}}',menu['source']).replace('{{CHECKED}}',menu['checkedAt'])
+    if '{{SOUVENIR_ROW}}' in source:
+        strip=[]
+        for item in CATALOG:
+            key=item['id']
+            photo=picture('magnets/'+key+'.jpg',DESIGNS[key])
+            strip.append(f'''<li><a href="/shop/#magnet-{key}">{photo}
+                <span>{e(item['name'])}</span><b>{item['price']:,}원</b></a></li>''')
+        source=source.replace('{{SOUVENIR_ROW}}',''.join(strip))
     if '{{TASTE}}' in source:
         # One readable HTML list even when JavaScript and the choice controls aren't available.
         files=Path(__file__).parent/'src'
@@ -96,6 +117,11 @@ def prepare(source,route,public,picture):
         buttons=''.join(f'<button type="button" data-flavor="{item["id"]}" aria-pressed="{str(i==0).lower()}">{ingredient(item["id"])}{e(item["flavor"])}</button>'
                         for i,item in enumerate(prices))
         choices=''
+        steps='''<div class="taste-steps" hidden>
+          <button type="button" aria-label="이전 메뉴">[[icon:arrow-left]]</button>
+          <span aria-hidden="true" class="taste-count"></span>
+          <button type="button" aria-label="다음 메뉴">[[icon:arrow-right]]</button>
+        </div>''' if not route else ''
         for i,item in enumerate(prices):
             price=item['price']
             anchor=item['id'] if route else 'taste-'+item['id']
@@ -104,9 +130,14 @@ def prepare(source,route,public,picture):
             extra='<p class="alias">우도땅콩라떼는 겨울에만 판매해요. 방문 전 판매 여부를 확인해 주세요.</p>' if route and 'season' in item else ''
             detail='' if route else '<a href="/menu/">전체 메뉴 [[icon:arrow-right]]</a>'
             clip='' if route else f'<video data-film="/assets/scoop-{item["id"]}.mp4" aria-hidden="true" muted playsinline preload="none" disablepictureinpicture></video>'
+            seal='' if route else flavour_seal(item['id'],ingredient(item['id']))
+            title=e(item['name'])
+            if not route:
+                first,last=title.rsplit(' ',1)
+                title=f'<span>{first}</span> <span>{last}</span>'
             choices+=f'''<article id="{anchor}" class="flavor {item['id']}" data-item="{item['id']}">
-            <figure>{picture(item["photo"],item["alt"],i==0)}{clip}<figcaption>AI 연출</figcaption></figure>
-            <div class="recipe">{label}<h2>{e(item['name'])}</h2><p class="words">{e(item['description'])}</p>{extra}
+            <figure>{picture(item["photo"],item["alt"],i==0)}{clip}<figcaption>AI 연출</figcaption></figure>{seal}
+            <div class="recipe">{label}<h2 aria-label="{e(item['name'])}">{title}</h2><p class="words">{e(item['description'])}</p>{extra}
             <dl class="price"><dt>{unit}</dt><dd>{price:,}원</dd></dl>
             <div class="tray">{detail}
               <div class="share-taste" hidden>
@@ -119,13 +150,13 @@ def prepare(source,route,public,picture):
             <div class="flavors" role="group" aria-label="메뉴 선택" hidden>{buttons}</div></div>'''
         note=f'''<p class="fine menu-note">가격은 <a href="{menu["source"]}">네이버 플레이스</a> {menu["checkedAt"]} 확인 기준입니다. {public["notice"]}</p>''' if route else ''
         counter=' data-counter' if not route else ''
-        ui=f'''<div class="flavor-board"{counter}>{controls}<div class="recipes" aria-live="polite" aria-atomic="false">{choices}</div>{clip_button}</div>{note}'''
+        ui=f'''<div class="flavor-board"{counter}>{controls}<div class="recipes" aria-live="polite" aria-atomic="false">{choices}</div>{clip_button}{steps}</div>{note}'''
 
     for key,val in [('ADDRESS',store['address']),('PHONE',store['phone']),('HOURS',store['hours']),('WEATHER',store['weatherNote'])]:
         source=source.replace('{{'+key+'}}',e(val))
     if route in ('','menu/'):
         data='<script id="menu-data" type="application/json">'+json.dumps({'menu':menu,'store':store,'notice':public['notice']},ensure_ascii=False).replace('<','\\u003c')+'</script>'
-        return source.replace('{{TASTE}}',ui+data+'<!-- SELECTOR -->'),[],['menu.js']+([] if route else ['scoops.js'])
+        return source.replace('{{TASTE}}',ui+data+'<!-- SELECTOR -->'),([] if route else ['counter.css']),['menu.js']+([] if route else ['scoops.js'])
     if route=='story/':
         return source.replace('{{FILM_BUTTON}}',FILM_BUTTON),[],['scoops.js']
     if route=='shop/':

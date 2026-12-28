@@ -118,3 +118,30 @@
   });
   activate();
 })();
+
+// A ledge that can be leafed through, swiped or tabbed through without duplicating its links.
+(() => {
+  const row = document.getElementById('souvenir-row');
+  if (!row) return;
+  const flip = document.querySelector('.shelf-flip');
+  const [prev,next] = flip.querySelectorAll('button');
+  function align() {
+    const room = row.scrollWidth - row.clientWidth;
+    prev.disabled = row.scrollLeft < 1;
+    next.disabled = row.scrollLeft >= room - 1;
+    flip.hidden = room <= 1;
+  }
+  function turn(direction) {
+    const width = row.children[1].offsetLeft - row.children[0].offsetLeft;
+    const count = Math.max(1, Math.floor((row.clientWidth - 2 * parseFloat(getComputedStyle(row).paddingLeft)) / width));
+    row.scrollBy({
+      left:direction * width * count,
+      behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
+    });
+  }
+  prev.addEventListener('click',()=>turn(-1));
+  next.addEventListener('click',()=>turn(1));
+  row.addEventListener('scroll',align,{passive:true});
+  window.addEventListener('resize',align);
+  align();
+})();

@@ -90,6 +90,26 @@ def family(site, opening, lang='ko'):
     return f'''<div class="udo-family udo-{site}">
     {navigation(site,opening,lang)}
     <div class="udo-panorama" aria-hidden="true">
+      <div class="udo-haze">
+        <svg viewBox="0 0 380 100" class="udo-peak" fill="currentColor" preserveAspectRatio="none">
+          <path opacity=".35" d="M0 27q29-3 60 20l60 9 73 28 88-1 41 10 58 4v3H0Z"/>
+          <path d="M0 5q39-2 75 4l13 4 25-3 12 5 27-4 18 6 8 23 17 19 14 8 8 10 28-1 16 9 63 15H0Z"/>
+          <path opacity=".28" fill="#fff" d="M152 11l3 26 14 29-9-32 5-15 9 17-4-19zm-60 3 1 27-14 32 9-35zm-41 3-4 20 2 8 11-23-6 6zm60 8 2 15-11 24 23-19-4-24Z"/>
+        </svg>
+        <svg viewBox="0 0 200 42" class="udo-hills" fill="currentColor" preserveAspectRatio="none">
+          <path opacity=".48" d="M0 42Q16 32 41 32Q50 22 73 20C91 18 105 -4 128 9C154 15 157 25 200 10V42Z"/>
+          <path d="M61 42Q98 27 136 26Q148 24 163 17Q184 7 200 7V42Z"/>
+        </svg>
+      </div>
+      <div class="udo-sails">
+        <svg viewBox="0 0 88 68" fill="none" width="70" height="54">
+          <g class="udo-yacht"><path d="M44 6v47" stroke="#376f92" stroke-width="2"/>
+          <path fill="#fffdf3" d="M39 11Q23 33 16 46h23Z"/><path fill="var(--udo-sail)" d="M48 13q21 14 24 34l-24-3Z"/>
+          <path fill="#164e85" d="M12 50h63l-10 7H25Z"/><path fill="#fff" d="M12 50h63l-4 3H17Z"/>
+          <path fill="#f68059" d="M45 6V0l13 4Z"/></g>
+          <path stroke="white" stroke-width="2" stroke-linecap="round" d="M1 58h85M27 63h28"/></svg>
+      </div>
+      <div class="udo-spray"><b></b><b></b><b></b><b></b><b></b><b></b></div>
       <div class="udo-waters"></div><i></i><i></i><i></i><i></i>
       <svg class="udo-gulls" width="86" height="40" viewBox="0 0 86 40" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><path d="M2 13q10-2 16 5 3-8 14-9m4 21q6-3 12 2 3-6 10-6m1-17q7-3 12 2 3-6 11-7"/></svg>
       <div class="udo-coast">

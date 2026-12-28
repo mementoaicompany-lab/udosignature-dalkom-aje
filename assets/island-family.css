@@ -182,3 +182,69 @@
 @media(prefers-reduced-motion:reduce){
  .udo-family *{transition:none!important}
 }
+
+/* One day on the same coast, from the first crossing to the blue and gold domes. */
+.udo-family{--udo-zenith:#5cbcff;--udo-air:#c9f1ff;--udo-shore:#fdf9e7;--udo-sea:#1baceb;--udo-shallow:#22dac7;--udo-sail:#ff6567;--udo-rock:#50a8bf;
+ background:linear-gradient(170deg,transparent 30%,#ffffff27),linear-gradient(var(--udo-zenith),var(--udo-air) 55%,var(--udo-shore) 69%)}
+.udo-ferry{--udo-zenith:#82bdff;--udo-air:#e4ecff;--udo-shore:#ffe1ac;--udo-rock:#769cc4;--udo-sea:#3ea3e2;--udo-shallow:#53d8dd}
+.udo-cafe{--udo-zenith:#6ecbff;--udo-air:#fff5d6;--udo-shore:#ffefd2;--udo-sea:#1bbdde;--udo-shallow:#35debf;--udo-rock:#80bdc0;--udo-sail:#fd9032}
+.udo-seomsonai{--udo-zenith:#5cbbfc;--udo-air:#b8f5ff;--udo-shore:#ffe7b6;--udo-sea:#149ada;--udo-shallow:#22c5c4;--udo-rock:#5194ad}
+.udo-hundertwasser{--udo-zenith:#a4b4ff;--udo-air:#ffdecd;--udo-shore:#ffe9af;--udo-sea:#8a9de7;--udo-shallow:#5fcced;--udo-rock:#8c88b5;--udo-sail:#ffd557}
+.udo-hundertwasser .udo-waters{background:linear-gradient(100deg,transparent 34%,#ffe1ab65 44%,transparent 55%),linear-gradient(transparent,var(--udo-sea) 56%,var(--udo-shallow))}
+.udo-panorama{--udo-look:0;isolation:isolate}
+.udo-panorama .udo-waters{top:57%;background:linear-gradient(#fffce280,transparent 6px),linear-gradient(color-mix(in srgb,var(--udo-sea) 53%,#fff),var(--udo-sea) 36%,var(--udo-shallow))}
+.udo-waters:before,.udo-waters:after{top:0;opacity:.56}
+.udo-haze{position:absolute;inset:24% 0 43%;color:var(--udo-rock);pointer-events:none;opacity:.65}
+.udo-peak,.udo-hills{position:absolute;bottom:-1px;height:60%;width:clamp(122px,17vw,360px);left:-2%}
+.udo-hills{inset:auto -2% -1px auto;width:30%;height:75%}
+.udo-sails{position:absolute;z-index:1;bottom:29%;left:43%;width:clamp(29px,3vw,51px);pointer-events:none}
+.udo-sails svg{display:block;width:100%;height:auto;overflow:visible}
+.udo-spray{position:absolute;inset:60% 0 0;pointer-events:none}
+.udo-spray b{display:block;position:absolute;left:5%;top:21%;width:13px;height:17px;background:#fff;clip-path:polygon(50% 0,62% 35%,100% 50%,62% 61%,50% 100%,38% 61%,0 50%,38% 35%);opacity:.7}
+.udo-spray b:nth-child(2){left:31%;top:52%;animation-delay:-1.6s;width:10px;height:12px}
+.udo-spray b:nth-child(3){left:41%;top:80%;animation-delay:-2.6s}
+.udo-spray b:nth-child(4){left:92%;top:7%;animation-delay:-.9s}
+.udo-spray b:nth-child(5){left:7%;top:72%;width:7px;height:10px;animation-delay:-.2s}
+.udo-spray b:nth-child(6){left:32%;top:44%;width:6px;height:8px;animation-delay:-1.4s}
+.udo-family .udo-coast{z-index:1}
+.udo-family .udo-words span{color:#052e5f;text-shadow:0 0 12px #ffffffdc,0 1px 2px #fff9}
+.udo-family .udo-motion{background:#fffffff2}
+.udo-family .udo-motion:active{scale:.93}
+@media(prefers-reduced-motion:no-preference){
+ .udo-live .udo-coast,.udo-live .udo-haze{transition:translate 780ms cubic-bezier(.12,.78,.25,1)}
+ .udo-live .udo-coast{translate:calc(var(--udo-look) * -17px) 0}
+ .udo-live .udo-haze{translate:calc(var(--udo-look) * 26px) 0}
+ .udo-live .udo-spray b{animation-name:udo-glint;animation-duration:4s;animation-iteration-count:infinite}
+ .udo-live .udo-sails{animation:udo-cross 23s ease-in-out infinite alternate}
+ .udo-live .udo-yacht{transform-origin:50% 80%;animation:udo-rock 2.6s ease-in-out infinite alternate}
+ .udo-live .udo-words .udo-title{animation:udo-title-in .68s cubic-bezier(.16,.74,.18,1.1)}
+ .udo-live .udo-sun path:first-child{transform-origin:50% 50%;animation:udo-rays 28s linear infinite}
+ @keyframes udo-title-in{from{transform:translateY(8px) rotate(1.7deg)}}
+ @keyframes udo-rock{from{transform:rotate(-6deg)}to{transform:rotate(5deg)}}
+ @keyframes udo-rays{to{transform:rotate(360deg)}}
+ @keyframes udo-cross{from{transform:translate(-2.4vw,3px)}to{transform:translate(3.4vw,-6px)}}
+ @keyframes udo-glint{0%,40%,100%{opacity:0;transform:scale(.25)}20%{opacity:.95;transform:scale(1)}}
+}
+@media(max-width:850px){
+ .udo-sails{left:41%;bottom:18%;width:25px}
+ .udo-peak{width:26%;height:36%;opacity:.78}
+ .udo-hills{height:55%}
+ .udo-family .udo-waters{top:60%}
+ .udo-haze{bottom:40%}
+ .udo-spray b:nth-child(1){left:8%;top:70%}
+ .udo-spray b:nth-child(2){left:22%;top:83%}
+ .udo-spray b:nth-child(5),.udo-spray b:nth-child(6){display:none}
+ .udo-spray b:nth-child(3){left:37%;top:74%;width:6px;height:8px}
+ .udo-family .udo-words span{background:#fff9edeb;text-shadow:none;padding:5px 9px;border-radius:9px;line-height:1.32;width:fit-content;max-width:min(41vw,11em);margin-left:-2px}
+}
+@media(max-width:690px){
+ .udo-sails{left:37%;width:19px;bottom:6%}
+ .udo-family .udo-words span{max-width:39vw;box-sizing:border-box;font-size:clamp(12px,3.23vw,15px);letter-spacing:-.05em}
+ .udo-family .udo-land{left:77%;width:69%}
+ .udo-words .udo-title{font-size:8.4vw}
+ .udo-family .udo-motion{right:2%;bottom:5px}
+ .udo-hundertwasser .udo-words .udo-title{font-size:7.2vw}
+}
+@media(min-width:851px){
+ .udo-family .udo-words span{background:#fffdf0df;text-shadow:none;padding:5px 13px;width:fit-content;border-radius:12px;margin-left:.1em}
+}

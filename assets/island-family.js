@@ -46,6 +46,13 @@
       root.style.setProperty('--udo-travel', (d * 30).toFixed(2) + 'px');
     }
   };
+  // The island and distant headlands have separate depths. Never chase touch scroll.
+  const panorama = root.querySelector('.udo-panorama');
+  const drift = value => panorama.style.setProperty('--udo-look', value.toFixed(3));
+  panorama.addEventListener('pointermove', e => {
+    if (running && inView && e.pointerType === 'mouse') drift(e.clientX / innerWidth - .5);
+  }, {passive:true});
+  panorama.addEventListener('pointerleave', () => drift(0));
   function paint() {
     const active = running && inView && !document.hidden;
     const src = active ? guest.dataset.wave : still;
@@ -53,7 +60,7 @@
     root.classList.toggle('udo-live', active);
     control.setAttribute('aria-label', running ? control.dataset.pause : control.dataset.play);
     control.classList.toggle('udo-start', !running);
-    if (!running) root.style.removeProperty('--udo-travel');
+    if (!running) { root.style.removeProperty('--udo-travel'); drift(0); }
     settle();
   }
   control.addEventListener('click', () => { running = !running; paint(); });
