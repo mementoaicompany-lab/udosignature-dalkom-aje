@@ -16,6 +16,7 @@
     });
   }
   if (!button || !window.matchMedia) return;
+  const events = {signal: window.udoPage?.signal};
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const clips = [...board.querySelectorAll('video[data-film]')];
   const visited = new WeakSet();
@@ -104,17 +105,27 @@
     start();
   });
   board.addEventListener('flavorchange', activate);
-  motion.addEventListener?.('change', () => motion.matches ? stop() : settle());
-  document.addEventListener('visibilitychange', settle);
-  window.addEventListener('pagehide', () => { onscreen = false; settle(); });
+  motion.addEventListener?.('change', () => motion.matches ? stop() : settle(), events);
+  document.addEventListener('visibilitychange', settle, events);
+  window.addEventListener('pagehide', () => { onscreen = false; settle(); }, events);
   window.addEventListener('pageshow', event => {
     if (event.persisted && current) {
       observer?.disconnect();
       observer?.observe(current);
     }
-  });
+  }, events);
   document.querySelector('.udo-motion')?.addEventListener('click', event => {
     if (event.currentTarget.classList.contains('udo-start')) stop();
+  }, events);
+  window.udoPage?.dispose(() => {
+    observer?.disconnect();
+    current = null;
+    for (const clip of clips) {
+      if (!clip.hasAttribute('src')) continue;
+      clip.pause();
+      clip.removeAttribute('src');
+      clip.load();
+    }
   });
   activate();
 })();
@@ -142,6 +153,6 @@
   prev.addEventListener('click',()=>turn(-1));
   next.addEventListener('click',()=>turn(1));
   row.addEventListener('scroll',align,{passive:true});
-  window.addEventListener('resize',align);
+  window.addEventListener('resize',align,{signal:window.udoPage?.signal});
   align();
 })();

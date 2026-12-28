@@ -19,7 +19,8 @@
   // Register only where the browser exposes WebMCP. A restored page keeps its registry.
   const registry = document.modelContext || navigator.modelContext;
   const life = new AbortController();
-  window.addEventListener('pagehide', event => { if (!event.persisted) life.abort(); });
+  window.addEventListener('pagehide', event => { if (!event.persisted) life.abort(); }, {signal: life.signal});
+  window.udoPage?.dispose(() => { life.abort(); delete window.islandTool; });
   window.islandTool = spec => {
     if (typeof registry?.registerTool !== 'function') return;
     const unavailable = () => console.info('Optional browser tool unavailable', spec.name);

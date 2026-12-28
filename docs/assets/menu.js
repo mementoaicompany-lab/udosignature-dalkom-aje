@@ -2,6 +2,7 @@
   'use strict';
   const data = document.getElementById('menu-data');
   if (!data) return;
+  const events = {signal: window.udoPage?.signal};
   const {store,menu,notice} = JSON.parse(data.textContent);
   const controls = document.querySelector('.flavors');
   const all = document.querySelector('.menu.all');
@@ -75,8 +76,11 @@
     };
     show(fromLink()?.id || 'peanut');
     controls.hidden = false;
-    if (fromLink()) window.addEventListener('load',()=>requestAnimationFrame(openLink),{once:true});
-    window.addEventListener('hashchange',openLink);
+    if (fromLink()) {
+      if (window.udoPage) window.udoPage.ready(openLink);
+      else window.addEventListener('load',()=>requestAnimationFrame(openLink),{once:true});
+    }
+    window.addEventListener('hashchange',openLink,events);
     const select = (index,direction) => {
       const next=(index+buttons.length)%buttons.length;
       const choice=show(buttons[next].dataset.flavor,direction);
@@ -120,9 +124,10 @@
     if (window.ResizeObserver) {
       const observer=new ResizeObserver(placeMarker);
       [controls,...buttons].forEach(el=>observer.observe(el));
+      window.udoPage?.dispose(()=>observer.disconnect());
     } else {
-      window.addEventListener('resize',placeMarker);
-      document.fonts?.ready.then(placeMarker);
+      window.addEventListener('resize',placeMarker,events);
+      document.fonts?.ready.then(()=>{if (!events.signal?.aborted) placeMarker()});
     }
   }
   for (const article of articles) {
@@ -141,11 +146,11 @@
       ].join('\n');
       try {
         await navigator.clipboard.writeText(content);
-        if (article.hidden) return;
+        if (article.hidden || events.signal?.aborted) return;
         manual.hidden=true;
         status.textContent='이 메뉴의 가격과 링크를 복사했어요.';
       } catch {
-        if (article.hidden) return;
+        if (article.hidden || events.signal?.aborted) return;
         manual.value=content;
         manual.hidden=false;
         status.textContent='아래 내용을 선택해 복사해 주세요.';

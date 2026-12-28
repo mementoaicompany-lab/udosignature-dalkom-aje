@@ -38,7 +38,7 @@ def inline_ui(*names):
     # Only local UI sources. No page data or strings supplied by visitors.
     source='\n'.join((ROOT/'assets'/name).read_text() for name in names)
     assert '</script' not in source.lower()
-    return '<script data-ui="'+' '.join(names)+'">\n'+source+'\n</script>'
+    return '<script data-sources="'+' '.join(map(asset,names))+'" data-ui="'+' '.join(names)+'">\n'+source+'\n</script>'
 
 def asset(name):
     path=ROOT/'assets'/name
@@ -131,7 +131,7 @@ def render(route,page):
 <meta property="og:image:alt" content="{e(alt)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{photo}"><meta name="twitter:image:alt" content="{e(alt)}">
 <meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="theme-color" content="{C['color']}">
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 96x96 192x192" href="/favicon.ico"><link rel="preload" href="/assets/fonts/{C['displayFont']}" as="font" type="font/woff2" crossorigin>
-{css}{defer}<script type="application/ld+json">{graph}</script></head>
+{css}<script src="{asset('route.js')}"></script>{defer}<script type="application/ld+json">{graph}</script></head>
 <body class="{C['theme']}" data-route="{e(route)}" data-site="{e(C['project'])}">{content}</body></html>"""
 
 for route,p in P.items():

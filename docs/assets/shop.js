@@ -169,10 +169,15 @@
     previous = null;
     read(); draw();
   }
+  const events = {signal: window.udoPage?.signal};
   window.addEventListener('storage', event => {
     if (!localOnly && (event.key === storageKey || !event.key)) sync();
+  }, events);
+  window.addEventListener('pageshow', sync, events);
+  window.udoPage?.dispose(() => {
+    clearTimeout(timer);
+    if (drawer?.open) drawer.close();
   });
-  window.addEventListener('pageshow', sync);
   sync();
 
   if (drawer && drawer.showModal) {
@@ -206,6 +211,8 @@
     };
   }
   if (jump && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => jump.classList.toggle('at-basket', entry.isIntersecting)).observe(bag);
+    const observer = new IntersectionObserver(([entry]) => jump.classList.toggle('at-basket', entry.isIntersecting));
+    observer.observe(bag);
+    window.udoPage?.dispose(() => observer.disconnect());
   }
 })();

@@ -201,6 +201,10 @@
   for (const event of ['play','pause','volumechange','ended','emptied']) {
     document.addEventListener(event, mediaChange, true);
   }
+  // Removing a lesson video does not always dispatch pause on the document.
+  window.addEventListener('udo:mount', () => {
+    if (audio.paused && !retry && !foreground()) play();
+  });
   function visibility(next) {
     if (hidden === next) return;
     hidden = next;
