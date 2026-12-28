@@ -1,28 +1,13 @@
 /* An independently cached, shallow version of the island on each destination. */
 @font-face{font-family:UdoRound;src:url(udo/udo-title.woff2) format("woff2");font-weight:800;font-display:swap}
 .udo-family{--udo-blue:#062e62;--udo-sky:#4baeff;--udo-travel:0px;position:relative;isolation:isolate;color:var(--udo-blue);background:linear-gradient(var(--udo-sky),#b7e7ff 39%,#dcfbff 56%);font:800 16px/1.32 Manrope,IslandText,"Apple SD Gothic Neo",system-ui,sans-serif;letter-spacing:-.035em}
-.udo-family.udo-expanded{z-index:90}
-.udo-family.udo-mini{background:linear-gradient(115deg,#9edaff,#cef6ff)}
 .udo-family [hidden]{display:none!important}
-.udo-family :is(a,button){color:inherit;text-decoration:none;cursor:pointer;font:inherit;letter-spacing:inherit;touch-action:manipulation}
-.udo-family :is(a,button):focus-visible{outline:3px solid #08397c;outline-offset:2px;box-shadow:0 0 0 3px white}
-.udo-family .udo-strip{position:relative;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(91%,1330px);min-height:66px;background:none;z-index:2}
-.udo-strip a,.udo-family button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:40px;min-height:42px;white-space:nowrap;gap:8px;padding:7px 15px;transition:background-color .22s,color .22s}
-.udo-strip .udo-home{font-size:clamp(19px,1.7vw,24px);letter-spacing:-.06em;padding:0}
-.udo-strip .udo-home svg{display:block;width:1.7em;height:1.56em;transition:transform .28s}
-.udo-home span{font-size:13px;background:#ffffffab;padding:4px 9px;border-radius:14px;letter-spacing:-.02em}
-.udo-mini .udo-strip{min-height:58px}
-.udo-strip .udo-sites{display:flex;gap:clamp(4px,1.1vw,19px);align-items:center;padding:0;margin:0}
-.udo-strip .udo-sites a[aria-current]{background:#073870;color:white}
-.udo-family .udo-toggle{background:white;font-size:14px;gap:6px;min-height:38px}
-.udo-expanded .udo-toggle svg{transform:rotate(180deg)}
+.udo-family .udo-motion{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;touch-action:manipulation;transition:background-color .22s}
+.udo-motion:focus-visible{outline:3px solid #08397c;outline-offset:2px;box-shadow:0 0 0 3px white}
 .udo-family .udo-motion{position:absolute;right:max(2.4%,(100% - 1480px)/2);bottom:14px;width:40px;height:40px;min-height:0;padding:0;background:#ffffffec;color:#073870;box-shadow:0 3px 8px #0742771a}
 .udo-motion:not(.udo-start) path+path,.udo-motion.udo-start path:first-child{display:none}
-@media(hover:hover){
- .udo-strip .udo-home:hover svg{transform:rotate(-14deg)}
- .udo-strip .udo-sites a:hover,.udo-family button:hover,.udo-home:hover span{background:#ffdb58;color:#062e62}
-}
-.udo-panorama{position:relative;height:clamp(204px,15vw,245px);overflow:hidden;overflow:clip;margin-top:-3px}
+@media(hover:hover){.udo-family .udo-motion:hover{background:#ffdb58}}
+.udo-panorama{position:relative;height:clamp(204px,15vw,245px);overflow:hidden;overflow:clip;padding-top:clamp(10px,1.15vw,20px);box-sizing:content-box}
 .udo-coast{width:min(78%,1120px);height:100%;position:relative;margin:auto;display:flex;align-items:center}
 .udo-words{position:relative;z-index:1;transform:translateY(calc(var(--udo-travel) - 5%)) rotate(-4deg);transform-origin:left center;width:max-content}
 .udo-words .udo-title{position:relative;width:max-content;white-space:nowrap;font:800 clamp(54px,5.6vw,90px)/1.2 UdoRound,IslandText,system-ui,sans-serif;letter-spacing:-.055em;color:white;-webkit-text-stroke:.055em #06448f;paint-order:stroke fill;text-shadow:0 .06em 0 #06448f,0 .1em .18em #155ea44d}
@@ -63,26 +48,16 @@
 @media(max-width:1100px){
  .udo-land{left:74%;height:min(101%,21vw)}
  .udo-coast{width:85%}
- .udo-strip .udo-sites{gap:2px}
 }
 @media(max-width:940px){
- .udo-family .udo-strip{min-height:56px;flex-wrap:wrap;gap:0;width:91%}
- .udo-strip .udo-sites{flex-wrap:wrap;justify-content:center;width:100%;padding:6px}
- .udo-strip .udo-sites a{padding:6px 10px}
- .udo-expanded .udo-strip .udo-sites{position:absolute;right:0;top:calc(100% + 3px);max-width:296px;display:grid;grid-template-columns:1fr;width:max-content;min-width:210px;padding:10px;max-height:calc(100dvh - 78px);overflow:auto;box-shadow:0 12px 40px #00367539;border-radius:23px;background:#fff}
- .udo-expanded .udo-sites a{min-height:44px;justify-content:start;padding-inline:17px}
  .udo-panorama{height:clamp(155px,21vw,195px)}
  .udo-land{height:22vw}
  .udo-words .udo-title{font-size:6.1vw}
  .udo-words span{font-size:clamp(13px,1.76vw,16px)}
  .udo-hundertwasser .udo-title{font-size:4.45vw}
  .udo-family .udo-motion{width:36px;height:36px;bottom:8px;right:2%}
- .udo-strip .udo-home{font-size:18px;gap:5px}
 }
 @media(max-width:690px){
- .udo-strip .udo-home{font-size:17px}
- .udo-family .udo-toggle{padding:6px 11px;gap:2px}
- .udo-mini .udo-strip{min-height:54px}
  .udo-coast{width:91%}
  .udo-land{height:auto;width:71%;left:77%;bottom:5%}
  .udo-words .udo-title{font-size:7.9vw}
@@ -99,28 +74,17 @@
  .udo-family .udo-motion{width:33px;height:33px;bottom:4px;right:1.5%}
  :lang(ms) .udo-words .udo-title,:lang(en) .udo-words .udo-title{font-size:6.25vw;letter-spacing:-.07em}
  :lang(ja) .udo-words .udo-title{font-size:6.75vw}
- :lang(ja) .udo-home span,:lang(ms) .udo-home span,:lang(en) .udo-home span{display:none}
 }
 @media(max-width:375px){
- .udo-home span{display:none}
- .udo-strip .udo-home{font-size:15px}
- .udo-family .udo-toggle{font-size:13px}
  .udo-words span{max-width:9.8em}
  .udo-land{width:76%;left:79%}
 }
 @media print{.udo-family{display:none}}
 /* Keep the wordmark and the shop well clear of the control at phone widths. */
-.udo-strip a,.udo-family .udo-toggle{min-height:44px}
-.udo-family .udo-toggle{background:linear-gradient(white,white) padding-box;border:3px solid transparent;background-clip:padding-box}
-.udo-strip .udo-sites a{min-height:44px}
-.udo-strip .udo-home span{color:#083464}
 .udo-family .udo-motion:before{content:"";position:absolute;inset:-5px}
 .udo-guest:before{bottom:2.5%}
 .udo-hundertwasser .udo-words .udo-title{max-width:none}
 .udo-title .udo-park-tail{display:inline}
-@media(max-width:940px){
- .udo-mini .udo-strip{flex-wrap:wrap}
-}
 @media(max-width:690px){
  .udo-hundertwasser .udo-words .udo-title{white-space:nowrap;width:max-content;word-break:keep-all;letter-spacing:-.06em}
  .udo-title .udo-park-tail{display:block}

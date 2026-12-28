@@ -2,7 +2,7 @@
   "name": "달콤아재",
   "url": "https://dalkom-aje.udosignature.com/",
   "language": "ko",
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "store": {
     "map": "https://map.naver.com/p/entry/place/1497457696",
     "phone": "0507-1322-3829",
@@ -18,6 +18,11 @@
         "checkedAt": "2026-12-26"
       }
     ]
+  },
+  "magnetShop": {
+    "url": "https://dalkom-aje.udosignature.com/shop/",
+    "onlineOrders": false,
+    "notice": "매장 가격으로 합계만 계산할 수 있습니다. 온라인 주문과 결제는 준비 중입니다."
   },
   "menu": {
     "source": "https://m.place.naver.com/restaurant/1497457696/menu/list",
@@ -58,11 +63,6 @@
         "alt": "하얀 땅콩크림에 직접 구운 땅콩 모양 빵 두 개를 올린 아이스 우도땅콩라떼"
       }
     ],
-    "coupon": {
-      "percent": 20,
-      "issuer": "코코나라",
-      "conditions": "코코나라 예약 고객과 일행은 전 품목을 20% 할인받아요. 차량을 받을 때 카운터에서 종이 쿠폰을 챙겨 주세요. 달콤아재에서 주문 전에 내시면 돼요. 할인 비용은 코코나라가 부담합니다."
-    },
     "extras": [
       {
         "id": "rice",
@@ -74,43 +74,58 @@
         "id": "coffee",
         "name": "커피",
         "price": 5000,
-        "priceTo": 6000,
-        "note": "하소로커피 원두 사용"
+        "priceTo": 6000
       }
     ],
     "souvenirs": [
       {
-        "name": "안녕우도 쿠키 · 아이스크림",
-        "price": 8000,
-        "note": "우도 모양 쿠키, 땅콩 또는 한라봉 아이스크림 모양"
+        "id": "cookie",
+        "name": "안녕우도 쿠키 마그넷",
+        "price": 8000
       },
       {
-        "name": "우도 배표 · 이정표 · 갈매기",
-        "price": 9000,
-        "note": "고급 우도 우드 마그넷도 같은 가격"
+        "id": "ice",
+        "name": "아이스크림 마그넷",
+        "price": 8000
       },
       {
-        "name": "달콤아재 포토존 · 우도도항선",
+        "id": "ticket",
+        "name": "우도행 배표 마그넷",
+        "price": 9000
+      },
+      {
+        "id": "sign",
+        "name": "우도 이정표 마그넷",
+        "price": 9000
+      },
+      {
+        "id": "gull",
+        "name": "갈매기 마그넷",
+        "price": 9000
+      },
+      {
+        "id": "photo",
+        "name": "달콤아재 포토존 마그넷",
         "price": 10000
       },
       {
-        "name": "수제 우도 마그넷",
-        "price": 15000,
-        "note": "우도 모양으로 깎은 나무를 연마한 뒤 레진으로 마감"
+        "id": "boat",
+        "name": "우도 도항선 마그넷",
+        "price": 10000
       },
       {
+        "id": "resin",
+        "name": "수제 우도 레진 마그넷",
+        "price": 15000
+      },
+      {
+        "id": "set",
         "name": "우드 마그넷 3종 세트",
-        "price": 25000,
-        "note": "세트용 마그넷 3개 선택, 상자 포장 포함"
+        "price": 25000
       }
     ]
   },
   "notice": "메뉴와 가격은 방문 당일 매장에서 확인해 주세요. 땅콩과 견과류를 함께 취급합니다.",
-  "vehicleRental": {
-    "provider": "우도 코코나라",
-    "notice": "네이버에서 하우목동항행 배 탑승시각을 먼저 입력한 뒤 이용일과 차종, 대수를 선택하세요. 배표는 별도입니다.",
-    "product": "https://smartstore.naver.com/udorent/products/5482331427?nt_source=dalkomaje&nt_medium=website&nt_detail=guide"
-  },
   "pages": [
     {
       "name": "달콤아재",
@@ -127,6 +142,10 @@
     {
       "name": "오시는 길",
       "url": "https://dalkom-aje.udosignature.com/visit/"
+    },
+    {
+      "name": "마그넷 숍",
+      "url": "https://dalkom-aje.udosignature.com/shop/"
     }
   ]
 }

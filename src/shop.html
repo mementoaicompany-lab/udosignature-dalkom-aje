@@ -1,0 +1,21 @@
+<section class="wrap shop" aria-labelledby="shop-title">
+  <div class="shop-intro">
+    <div><h1 id="shop-title">우도 마그넷</h1><b>온라인 주문 준비 중</b></div>
+    <p>배표 한 장부터 아이스크림 위의 쿠키까지. 마음에 드는 디자인을 담아 매장 가격으로 합계를 확인해 보세요.</p>
+    <p class="fine">매장 메뉴를 바탕으로 AI로 연출한 이미지예요. 실제 색상과 글자, 장식은 다를 수 있어요.</p>
+  </div>
+  <div class="shop-layout">
+    <div class="magnet-grid" id="magnets">{{MAGNETS}}</div>
+    <aside id="basket" aria-labelledby="basket-label" tabindex="-1">
+      <h2 id="basket-label">[[icon:shopping-bag]] 장바구니</h2>
+      <p class="empty-bag" id="empty-bag" hidden>디자인 아래의 + 버튼을 눌러 담아보세요.</p>
+      <ul id="bag-lines"></ul>
+      <div class="bag-sum" role="status" aria-atomic="true"><span id="bag-count">총 0개</span><strong id="bag-price">0원</strong></div>
+      <button type="button" id="shop-order" disabled>주문 준비 중</button>
+      <p class="fine">현재는 금액만 계산할 수 있어요. 주문이나 결제는 진행되지 않아요.</p>
+      <button type="button" id="bag-reset" hidden>모두 비우기</button>
+    </aside>
+  </div>
+  <p class="shop-note">매장 가격은 <a href="{{SOURCE}}">네이버 플레이스 메뉴</a> {{CHECKED}} 확인 기준입니다. 당일 가격과 디자인별 재고는 <a href="/visit/">달콤아재 매장</a>에서 확인해 주세요.</p>
+  <a id="bag-jump" href="#basket" hidden>[[icon:shopping-bag]] <span>장바구니 보기</span> <strong></strong> [[icon:arrow-right]]</a>
+</section>

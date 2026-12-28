@@ -31,7 +31,6 @@
     }
     return item;
   };
-  const priceAfterCoupon = item => item.price*(100-menu.coupon.percent)/100;
   const menuURL = item => 'https://dalkom-aje.udosignature.com/menu/#'+item.id;
   const money = price => price.toLocaleString('ko-KR')+'원';
   if (!all) {
@@ -61,8 +60,7 @@
     button.addEventListener('click',async()=>{
       const content=[
         '달콤아재 · '+item.name+(item.season ? ' ('+item.season+' · HOT / ICED)' : ''),
-        '기본 '+money(item.price)+' · 코코나라 종이 쿠폰 '+menu.coupon.percent+'% 적용 시 '+money(priceAfterCoupon(item)),
-        menu.coupon.conditions,
+        (item.season ? '한 잔 ' : '한 컵 ')+money(item.price),
         '하고수동해수욕장 앞 · '+store.address,
         '방문 전에 판매 여부와 가격을 확인해 주세요.',
         menuURL(item)
@@ -84,7 +82,7 @@
   }
   window.islandTool?.({
     name:'show_dalkom_menu',
-    description:'Show one Dalkom Aje dessert in Udo and return its reference price, coupon conditions, shop hours and directions. The latte is winter only. Does not place an order or check inventory.',
+    description:'Show one Dalkom Aje dessert in Udo and return its reference price, shop hours and directions. The latte is winter only. Does not place an order or check inventory.',
     inputSchema:{type:'object',properties:{item:{type:'string',enum:menu.items.map(x=>x.id)}},required:['item'],additionalProperties:false},
     async execute(args){
       if (!args || Object.keys(args).some(k=>k!=='item')) throw new Error('Unexpected fields');
@@ -92,7 +90,7 @@
       (counter || articles.find(a=>a.dataset.item===item.id)).scrollIntoView({block:'center'});
       const {name,description,price,season,temperatures}=item;
       return {name,description,price,currency:menu.currency,season,temperatures,
-        withPaperCoupon:priceAfterCoupon(item),coupon:menu.coupon,checkedAt:menu.checkedAt,source:menu.source,
+        checkedAt:menu.checkedAt,source:menu.source,
         store,notice,menuUrl:menuURL(item)};
     }
   });

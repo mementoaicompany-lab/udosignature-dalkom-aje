@@ -1,0 +1,67 @@
+/* Keep the in-store price preview separate from the café's food menu. */
+.shop{padding-block:clamp(26px,3vw,48px)}
+.shop-intro{margin-bottom:30px}
+.shop-intro>div,.magnet-actions,.bag-sum,#basket h2,#bag-jump,.stepper,#bag-lines li{display:flex;align-items:center}
+.shop-intro>div{gap:12px 18px;flex-wrap:wrap;margin-bottom:12px}
+.shop-intro b{padding:5px 13px;background:#fff0c6;color:#803b0a;border-radius:12px;font-size:15px}
+.shop-intro .fine{margin-top:6px}
+.shop-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(315px,31%);gap:clamp(22px,3vw,42px);align-items:start}
+.magnet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 20px}
+.magnet{min-width:0;display:flex;flex-direction:column}
+.magnet figcaption{display:flex;flex-direction:column;flex:1;margin-top:0}
+.magnet:target img{outline:3px solid var(--sea);outline-offset:3px}
+.magnet img{border-radius:22px;aspect-ratio:1;object-fit:cover;background:#f5ecdc}
+.magnet h2{color:var(--ink);font:800 clamp(16px,1.55vw,20px)/1.35 Manrope,IslandText,sans-serif;letter-spacing:-.04em;margin:14px 0 4px}
+.magnet p{color:var(--quiet);font-size:14px;line-height:1.5;margin:0 0 12px}
+.magnet-actions{justify-content:space-between;gap:7px;flex-wrap:wrap;margin-top:auto;color:var(--ink)}
+.magnet strong{font-size:19px;letter-spacing:-.04em}
+.stepper{background:var(--sky);border-radius:28px}
+.stepper button{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:18px}
+.stepper [data-plus]{background:var(--sun)}
+.stepper button:disabled{color:#7395af;cursor:default}
+.stepper span{font-size:16px;font-weight:800;min-width:24px;text-align:center}
+#basket{background:#eaf8ff;padding:26px 24px;border-radius:26px;scroll-margin-top:12px}
+#basket h2{font-size:28px;gap:10px;margin-bottom:18px}
+#basket h2 .lucide{font-size:21px}
+.empty-bag,.shop-note{font-size:15px;color:var(--quiet);line-height:1.6}
+#bag-lines{padding:0;list-style:none}
+#bag-lines li{align-items:baseline;justify-content:space-between;gap:8px;font-size:15px;line-height:1.5;padding:7px 0}
+#bag-lines a{text-decoration-color:#6aa4c8}
+#bag-lines b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bag-sum{gap:8px;justify-content:space-between;font-weight:800;border-top:1px dashed #82b9de;padding-top:12px;margin:16px 0}
+.bag-sum strong{font-size:26px}
+#shop-order{display:block;width:100%;background:#cbdfea;color:#415c73;border-radius:30px;min-height:52px;cursor:not-allowed;font-weight:800}
+#basket .fine{margin-top:12px}
+#bag-reset{display:block;min-height:44px;margin:6px auto -10px;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.shop-note{margin-top:28px}
+#bag-jump{display:none}
+@media(hover:hover){
+ .stepper button:not(:disabled):hover{background:var(--ink);color:white}
+}
+@media(min-width:901px) and (min-height:800px){
+ #basket{position:sticky;top:18px;max-height:calc(100vh - 38px);overflow:auto}
+}
+@media(max-width:1140px){
+ .magnet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ .shop-layout{grid-template-columns:100%}
+ .magnet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:900px),(max-height:799px){
+ #bag-jump:not(.at-basket){display:flex;position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--ink);color:white;gap:9px;justify-content:center;margin:18px auto 0;min-height:52px;width:min(100%,400px);padding:10px;border-radius:32px;text-decoration:none;font-size:15px;font-weight:800;box-shadow:0 5px 18px #07387030}
+ #bag-jump strong{color:var(--sun)}
+}
+@media(max-width:720px){
+ .shop-intro{margin-bottom:22px}
+ .shop-intro b{font-size:13px;padding:5px 9px}
+ .magnet-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 14px}
+ .magnet h2{margin-top:10px}
+ .magnet img{border-radius:16px}
+ .magnet p{margin-bottom:8px}
+ .magnet-actions{align-items:flex-start;flex-direction:column}
+ .stepper{width:100%;justify-content:space-between}
+ .stepper button{width:44px;height:44px}
+ #basket{padding:22px 18px}
+}
+@media print{#bag-jump,.stepper{display:none!important}}

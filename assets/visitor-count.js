@@ -3,11 +3,7 @@
   'use strict';
   const DAY = 86400000, KST = 32400000;
   const BASE = 'https://coconara-52bc4-default-rtdb.firebaseio.com/brandVisitsV1/';
-  const HOSTS = {
-    signature: 'udosignature.com', coconara: 'coconara.udosignature.com',
-    udo: 'udo.udosignature.com', dalkom: 'dalkom-aje.udosignature.com',
-    peanut: 'udopeanut.udosignature.com', cafe: 'udocafe.udosignature.com'
-  };
+  const HOSTS = Object.freeze({dalkom:'dalkom-aje.udosignature.com'});
   function dayStart(now) { return Math.floor((now + KST) / DAY) * DAY - KST; }
   function valid(value) {
     return value && Number.isSafeInteger(value.total) && value.total >= 1 &&

@@ -7,7 +7,6 @@ from html import escape
 from pathlib import Path
 from island_family import family
 from urllib.parse import urlparse
-from channel import product_link
 from symbols import symbols
 from editorial import prepare, graph_entities, public_data, nav_items, logo
 from visitor_widget import widget
@@ -47,11 +46,6 @@ def picture(name,alt,eager=False):
     w,h=IMAGES[name]
     priority='loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     return f'<img src="/assets/{name}" width="{w}" height="{h}" alt="{e(alt)}" {priority}>'
-def reserve(route,label,placement):
-    source=C['bookingSource']
-    href=product_link(C['bookingUrl'],source,(route.strip('/') or 'home')+'.'+placement)
-    return (f'<a class="action reserve" data-placement="{e(placement)}" href="{e(href)}" target="_blank" rel="noopener noreferrer">'
-            f'{e(label)}<svg class="ui-icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M6 5h13v13"/></svg></a>')
 def render(route,page):
     title,desc=map(e,(page['title'],page['description']))
     if page.get('redirect'):
@@ -95,11 +89,10 @@ def render(route,page):
     if not page.get('noindex'):
         body+=faq+f'<p class="wrap signature-date">{C["name"]} · <time datetime="{date}">{date}</time> 수정</p>'
     content=html('layout.html').replace('{{BODY}}',body)
-    for key,value in [('ROOT','/'),('NAV',nav),('COUPON_HREF','/#coupon' if page.get('noindex') else '#coupon'),('LOGO',logo),('VISITS',widget(C['visitorCounter']['site'],'/',route=='404.html')),
-                      ('TALK',C['talkUrl']),('FERRY',C['ferryUrl']),('MAP',C.get('map',''))]:
+    for key,value in [('NAV',nav),('LOGO',logo),('VISITS',widget(C['visitorCounter']['site'],'/',route=='404.html')),
+                      ('MAP',C['map'])]:
         content=content.replace('{{'+key+'}}',value)
     content=re.sub(r'\{\{IMG:([^|}]+)\|([^|}]+)(?:\|(eager))?\}\}',lambda m:picture(m[1],m[2],bool(m[3])),content)
-    content=re.sub(r'\{\{BOOK:([^|}]+)\|([a-z-]+)\}\}',lambda m:reserve(route,m[1],m[2]),content)
     content=symbols(content)
     def dimensions(m):
         if 'width=' in m[0]: return m[0]

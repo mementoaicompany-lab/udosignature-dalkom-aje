@@ -3,22 +3,22 @@ structured data, the supported browser tool and the plain JSON guide."""
 import json
 from html import escape as e
 from pathlib import Path
-from channel import product_link
+from shop import CATALOG, product_list, tiles
 
-nav_items=[('/menu/','메뉴와 가격'),('/menu/#gifts','우도 기념품'),('/story/','아재 이야기'),('/visit/','오시는 길')]
+nav_items=[('/menu/','메뉴와 가격'),('/shop/','마그넷 숍'),('/story/','아재 이야기'),('/visit/','오시는 길')]
 logo='<img src="/assets/dalkom-face.png" width="292" height="293" alt="달콤아재 얼굴 로고"><b>달콤아재</b>'
 
 def public_data(c,p,editorial):
     menu=json.loads(Path(__file__).with_name('menu.json').read_text())
+    menu['souvenirs']=CATALOG
     return {'name':c['name'],'url':c['baseUrl'],'language':'ko','updated':c['designUpdatedAt'],
             'store':{key:c[key] for key in ('map','phone','hours','address','postalCode','hoursChecked','weatherNote','closures')},
+            'magnetShop':{'url':c['baseUrl']+'shop/','onlineOrders':False,'notice':'매장 가격으로 합계만 계산할 수 있습니다. 온라인 주문과 결제는 준비 중입니다.'},
             'menu':menu,'notice':'메뉴와 가격은 방문 당일 매장에서 확인해 주세요. 땅콩과 견과류를 함께 취급합니다.',
-            'vehicleRental':{'provider':'우도 코코나라','notice':'네이버에서 하우목동항행 배 탑승시각을 먼저 입력한 뒤 이용일과 차종, 대수를 선택하세요. 배표는 별도입니다.','product':product_link(c['bookingUrl'],c['bookingSource'],'guide')},
             'pages':[{'name':v['label'],'url':c['baseUrl']+k} for k,v in p.items() if not v.get('noindex')]}
 
 def graph_entities(route,c,p,public):
     base=c['baseUrl']
-    # Menu list prices only. A paper voucher is a conditional discount.
     prices=[item['price'] for section in ('items','extras') for item in public['menu'][section]]
     shop={'@type':'IceCreamShop','priceRange':f'₩{min(prices):,}–₩{max(prices):,}','@id':base+'#shop','name':c['name'],'url':base,'alternateName':c['alternateName'],
           'logo':base+'assets/dalkom-face.png','image':base+'assets/dal-1.webp','telephone':c['phone'],
@@ -32,6 +32,9 @@ def graph_entities(route,c,p,public):
         shop['openingHoursSpecification']={'@type':'OpeningHoursSpecification',
            'dayOfWeek':['https://schema.org/'+d for d in ('Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday')],
            'opens':'09:00','closes':'16:30','description':c['weatherNote']}
+    if route=='shop/':
+        collection=product_list(base)
+        return shop,[collection],collection['@id']
     if route!='menu/':
         return shop,[],shop['@id']
     def menu_item(item):
@@ -50,7 +53,8 @@ def graph_entities(route,c,p,public):
         price={'@type':'Offer','price':item['price'],'priceCurrency':'KRW'}
         if item.get('priceTo'):
             price={'@type':'AggregateOffer','lowPrice':item['price'],'highPrice':item['priceTo'],'priceCurrency':'KRW'}
-        other.append({'@type':'MenuItem','@id':base+'menu/#'+item['id'],'name':item['name'],'description':item['note'],'offers':price})
+        other.append({'@type':'MenuItem','@id':base+'menu/#'+item['id'],'name':item['name'],'offers':price,
+                      **({'description':item['note']} if item.get('note') else {})})
     menu['hasMenuSection'].append({'@type':'MenuSection','name':'커피와 간식','hasMenuItem':other})
     shop['hasMenu']={'@id':menu['@id']}
     return shop,[menu],menu['@id']
@@ -59,11 +63,9 @@ def prepare(source,route,public,picture):
     if not route.endswith('404.html') and route!='privacy/':
         rows=[f'<p class="store-day" hidden data-closed="{x["date"]}">{x["date"].replace("-",".")} 달콤아재 휴무 · <a href="{e(x["source"])}">네이버 영업일 확인</a></p>' for x in public['store']['closures']]
         source=''.join(rows)+'<!-- OPENING -->'+source
-    source=source.replace('{{COUPON}}',(Path(__file__).parent/'src/coupon.html').read_text())
     source=source.replace('{{CREDIT}}','<figcaption>제주콘텐츠진흥원(2023) <a href="https://www.kogl.or.kr/recommend/recommendDivView.do?division=video&amp;recommendIdx=61461">우도(여름 드론영상) 19</a> 중 한 장면 · <a href="https://www.kogl.or.kr/info/licenseType1.do">공공누리 제1유형</a> · 화면에 맞춰 자름</figcaption>')
     menu=public['menu']
     prices=menu['items']
-    coupon=menu['coupon']
     store=public['store']
     def shelf(series):
         rows=[]
@@ -91,7 +93,6 @@ def prepare(source,route,public,picture):
         choices=''
         for i,item in enumerate(prices):
             price=item['price']
-            saving=price*coupon['percent']//100
             anchor=item['id'] if route else 'taste-'+item['id']
             label='<span class="season">[[icon:snowflake]] 겨울 한정 · HOT / ICED</span>' if 'season' in item else ''
             unit='한 잔' if 'season' in item else '한 컵'
@@ -101,8 +102,7 @@ def prepare(source,route,public,picture):
             choices+=f'''<article id="{anchor}" class="flavor {item['id']}" data-item="{item['id']}">
             <figure>{picture(item["photo"],item["alt"],i==0)}{art}</figure>
             <div class="recipe">{label}<h2>{e(item['name'])}</h2><p class="words">{e(item['description'])}</p>{extra}
-            <dl class="price"><div><dt>{unit}</dt><dd>{price:,}원</dd></div><div><dt>[[icon:ticket-percent]] 20% 쿠폰가</dt><dd>{price-saving:,}원</dd></div></dl>
-            <p class="coupon-hint">코코나라 예약 고객과 일행 · <a href="#coupon">종이 쿠폰 사용법</a></p>
+            <dl class="price"><dt>{unit}</dt><dd>{price:,}원</dd></dl>
             <div class="tray">{detail}
               <div class="share-taste" hidden>
                 <button type="button" class="link" data-share-taste="{item['id']}" aria-label="{e(item['name'])} 메뉴와 가격 복사" aria-describedby="{anchor}-copied">[[icon:copy]] 메뉴와 가격 복사</button>
@@ -116,10 +116,11 @@ def prepare(source,route,public,picture):
         counter=' data-counter' if not route else ''
         ui=f'''<div class="flavor-board"{counter}>{controls}<div class="recipes" aria-live="polite" aria-atomic="false">{choices}</div></div>{note}'''
 
-    for key,val in [('ADDRESS',store['address']),('PHONE',store['phone']),('HOURS',store['hours']),('WEATHER',store['weatherNote']),
-                    ('TERMS',coupon['conditions']),('PRICE',f'{prices[0]["price"]:,}원')]:
+    for key,val in [('ADDRESS',store['address']),('PHONE',store['phone']),('HOURS',store['hours']),('WEATHER',store['weatherNote'])]:
         source=source.replace('{{'+key+'}}',e(val))
     if route in ('','menu/'):
         data='<script id="menu-data" type="application/json">'+json.dumps({'menu':menu,'store':store,'notice':public['notice']},ensure_ascii=False).replace('<','\\u003c')+'</script>'
         return source.replace('{{TASTE}}',ui+data+'<!-- SELECTOR -->'),[],['menu.js']
+    if route=='shop/':
+        return source.replace('{{MAGNETS}}',tiles(picture)),['shop.css'],['shop.js']
     return source,[],[]

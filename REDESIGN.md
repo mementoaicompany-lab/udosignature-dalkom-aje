@@ -1,14 +1,7 @@
-# 2026년 12월 26일 메뉴와 방문 안내
+# 2026년 12월 28일 달콤아재 매장 안내
 
-대표 사진은 실제 제품과 해변을 보여 줍니다. 손님이 우도땅콩·한라봉·겨울 땅콩라떼를 선택하면 제품 사진과 정가, 종이 쿠폰가가 함께 바뀝니다. 메뉴판, 공유 문구와 검색 데이터는 `menu.json`의 값을 사용합니다.
+상단에는 아이스크림을 먹는 똘똘씨와 달콤아재의 미니어처 매장이 나옵니다. 매장 로고는 홈으로 연결됩니다. 상단 메뉴에서 메뉴와 가격, 아재 이야기, 오시는 길로 바로 이동할 수 있습니다.
 
-네이버 지도는 매장 방문용입니다. 네이버 상품은 코코나라 차량 예약에만 연결합니다. 각 페이지의 쿠폰 안내는 같은 페이지에 있고, 결제·쿠폰 발급 기능은 제공하지 않습니다. 판매 시기와 가격 변경은 네이버 플레이스 및 매장 공지를 확인한 뒤 반영합니다.
+홈에서 우도땅콩, 한라봉, 겨울 땅콩라떼를 고르면 해당 사진과 설명, 한 컵 또는 한 잔의 가격이 바뀝니다. 메뉴판, 공유 문구와 검색 데이터는 `menu.json`의 가격을 사용합니다. 메뉴판 안에서는 기념품 가격표로 바로 갈 수 있습니다.
 
-## 이전 기록
-
-### 2026-09-23 redesign
-Reference layouts were reviewed visually; implementation uses Udo brand content and independent code.
-Preserves existing SEO routes, canonical origin, Naver verification and static HTML.
-Reduced-motion support, keyboard access and progressive enhancement are included.
-Ferry data (where used) remain read-only and retain freshness checks.
-Do not deploy any of these sources to the original coconara customer guide repository.
+네이버 지도와 전화는 달콤아재 매장으로 연결합니다. 가격과 영업 정보는 매장 공지와 네이버 플레이스를 확인한 뒤 갱신합니다.

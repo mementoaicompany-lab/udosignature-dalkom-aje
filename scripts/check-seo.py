@@ -5,6 +5,8 @@ from html import unescape
 import json,re
 R=Path(__file__).resolve().parents[1];C=json.loads((R/'site.config.json').read_text())
 P=json.loads((R/('seo.pages.json' if (R/'seo.pages.json').exists() else 'pages.json')).read_text())
+catalog=json.loads((R/'shop-catalog.json').read_text())
+assert len({item['id'] for item in catalog})==len(catalog)
 E=json.loads((R/'seo.content.json').read_text());count=0
 class Text(HTMLParser):
  def __init__(self,s):super().__init__();self.parts=[];self.guides=[];self.skip=0;self.feed(s)
@@ -34,8 +36,16 @@ for route,p in P.items():
   assert owner['telephone'] in visible and owner['name'] in visible,route+' publisher identity'
   menu=json.loads((R/'menu.json').read_text())
   prices=[v['price'] for category in ('items','extras') for v in menu[category]]
+  if route=='shop/':
+   collection=next(o for o in g if o['@type']=='ItemList')
+   assert [item['name'] for item in collection['itemListElement']]==[item['name'] for item in catalog]
+   for item in catalog:
+    assert item['name'] in visible and format(item['price'],',') in visible
+    assert f'data-magnet="{item["id"]}" data-price="{item["price"]}"' in s
+   assert 'id="shop-order" disabled' in s and '온라인 주문 준비 중' in visible
+   assert '<form' not in s and '<input' not in s and 'checkout.js' not in s
   if route=='menu/':
-   for item in menu['extras']+menu['souvenirs']:
+   for item in menu['extras']+catalog:
     assert item['name'] in visible and format(item['price'],',') in visible, 'shelf price mismatch'
     if item.get('priceTo'):assert format(item['priceTo'],',') in visible
    schema_menu=next(o for o in g if o['@type']=='Menu')
@@ -62,6 +72,11 @@ print(f'SEO verification: {count} pages, visible FAQ parity, canonical graph, 2 
 # Parse the exact discovery payload, including its file terminator, before publishing.
 guide=json.loads((R/'docs/guide.json').read_text())
 assert guide['url']==C['baseUrl'] and guide['language']=='ko'
+assert 'vehicleRental' not in guide and 'coupon' not in guide['menu']
+assert guide['menu']==dict(json.loads((R/'menu.json').read_text()),souvenirs=catalog)
+assert guide['magnetShop']['onlineOrders'] is False
+for path in [R/'docs/guide.json', *(R/'docs').rglob('*.html'), R/'docs/assets/menu.js']:
+ assert not re.search(r'코코나라|섬소나이|훈데르트|우도 시그니처|종이 쿠폰|smartstore[.]naver[.]com|withPaperCoupon',path.read_text()),path
 
 # A shared menu link must land on the same priced item without running JavaScript.
 for prefix,filename in [('taste-','index.html'),('','menu/index.html')]:
@@ -71,8 +86,7 @@ for prefix,filename in [('taste-','index.html'),('','menu/index.html')]:
   article=re.search(f'<article id="{anchor}"(.*?)</article>',page,re.S)[1]
   assert item['name'] in article and f'data-share-taste="{item["id"]}"' in article
   assert f'id="{anchor}-copied"' in article
-  for price in [item['price'],item['price']*(100-guide['menu']['coupon']['percent'])//100]:
-   assert f'{price:,}원' in article, (filename,anchor)
+  assert re.findall(r'<dd>([^<]+)</dd>',article)==[f'{item["price"]:,}원'],(filename,anchor)
 
 # Check that different customer questions no longer share one preview.
 previews=set()

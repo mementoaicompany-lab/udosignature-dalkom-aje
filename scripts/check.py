@@ -13,6 +13,15 @@ class Page(HTMLParser):
 def check(test,message):
  if not test:errors.append(message)
 files={p:Page(p.read_text()) for p in D.rglob('*.html')};titles=[];descs=[];refs=0
+# Only the shop, its public profiles and mandatory image credits are outbound destinations.
+external_links={
+ BASE,'tel:'+C['phone'],C['map'],'https://blog.naver.com/dalcomajae',
+ json.loads((R/'menu.json').read_text())['source'],
+ 'https://m.place.naver.com/restaurant/1497457696/home',
+ 'https://www.kogl.or.kr/recommend/recommendDivView.do?division=video&recommendIdx=61461',
+ 'https://www.kogl.or.kr/info/licenseType1.do',
+ *(day['source'] for day in C['closures'])
+}
 for route,m in meta.items():
  path=D/route if route.endswith('.html') else D/route/'index.html';check(path.exists(),'Missing route: '+route)
  if not path.exists():continue
@@ -27,10 +36,19 @@ for route,m in meta.items():
  else:
   schema=re.findall(r'<script type="application/ld\+json">(.*?)</script>',s);check(bool(schema),route+': structured data')
   for payload in schema:check(json.loads(payload).get('@context')=='https://schema.org',route+': schema JSON')
+ if not redirect and not m.get('noindex'):
+  frames=[a for t,a in p.tags if t=='img' and a.get('data-wave')]
+  check(len(frames)==1 and frames[0]['data-wave']=='/assets/udo/cafe-wave.webp',route+': shop banner missing')
+  check(s.count('class="udo-panorama"')==1 and s.index('class="udo-panorama"')<s.index('<header class="mast">'),route+': banner placement')
  for t,a in p.tags:
   if t=='img':check(bool(a.get('alt')) and bool(a.get('width')) and bool(a.get('height')),route+': image metadata')
-  if t=='iframe':check(a.get('src')=='https://guide.udosignature.com/',route+': unauthorized iframe')
-  links=[a[k] for k in ['href','src'] if a.get(k)]
+  check(t!='iframe',route+': unexpected embedded site')
+  if t=='a':
+   href=a.get('href','')
+   u=urlparse(href)
+   if u.scheme or u.netloc:
+    check(href in external_links,route+': unknown external link '+href)
+  links=[a[k] for k in ['href','src','data-wave'] if a.get(k)]
   if a.get('srcset'):links += [v.strip().split()[0] for v in a['srcset'].split(',')]
   for href in links:
    u=urlparse(href)
@@ -58,7 +76,6 @@ for f in (D/'assets').glob('*.js'):
   continue
  for token in ['firebase.initializeApp','firebase.database','firebase.auth','.setItem(','method:\'POST\'','method:\'PUT\'','method:\'PATCH\'','method:\'DELETE\'']:
   check(token not in f.read_text(),'Unapproved writes in '+f.name)
-if (R/'assets/ferry.js').exists():check("method:'GET'" in (R/'assets/ferry.js').read_text(),'Ferry must remain read-only')
 report=dict(site=C.get('project'),pages=len(files),indexed=len(sm),localReferences=refs,publicBytes=sum(f.stat().st_size for f in D.rglob('*') if f.is_file()),errors=errors)
 import runpy,subprocess
 check(subprocess.run(["node",str(R/"scripts/check-visitors.cjs")],cwd=R).returncode==0,"Visitor counter tests")

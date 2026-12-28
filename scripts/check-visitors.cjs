@@ -14,7 +14,7 @@ assert.throws(()=>next({total:20,today:8,day:day+DAY},day));assertions++;
 // Execute the exact Firebase expressions against snapshot-shaped test data.
 const rule=JSON.parse(fs.readFileSync(__dirname+'/../firebase/brand-visitor.rules.json')).$site;
 function snap(v){return{val:()=>v,exists:()=>v!==null&&v!==undefined,isNumber:()=>typeof v==='number',child:k=>snap(v?.[k]),hasChildren:ks=>ks.every(k=>v?.[k]!==undefined)}}
-function allowed(previous,value,time=now,site='coconara'){
+function allowed(previous,value,time=now,site='dalkom'){
  const exec=expression=>new Function('data','newData','now','$site','return '+expression)(snap(previous),snap(value),time,site);
  return exec(rule['.write'])&&exec(rule['.validate'])&&Object.keys(value).every(k=>Object.hasOwn(rule,k));
 }
@@ -33,7 +33,7 @@ function server(){
  let value=null,version=0,writes=0,conflicts=0;
  return {get value(){return value},get writes(){return writes},get conflicts(){return conflicts},
   fetch:async(url,opts)=>{
-   assert.match(url,/\/brandVisitsV1\/(signature|coconara|udo|dalkom|peanut|cafe)\.json$/);
+   assert.match(url,/\/brandVisitsV1\/dalkom\.json$/);
    equal(opts.credentials,'omit');equal(opts.referrerPolicy,'no-referrer');
    if(opts.method==='GET'){const snapshot=value&&{...value},etag=String(version);return{ok:true,status:200,headers:{get:()=>etag},json:async()=>snapshot};}
    if(opts.headers['if-match']!==String(version)){conflicts++;return{ok:false,status:412};}
@@ -41,8 +41,10 @@ function server(){
    return{ok:true,status:200,json:async()=>({...value})};
   }};
 }
-function client(db,storage=memory(),extra={}) {return createClient({site:'coconara',host:HOSTS.coconara,storage,fetch:db.fetch,now:()=>now,...extra});}
+function client(db,storage=memory(),extra={}) {return createClient({site:'dalkom',host:HOSTS.dalkom,storage,fetch:db.fetch,now:()=>now,...extra});}
 (async()=>{
+ equal(HOSTS,{dalkom:'dalkom-aje.udosignature.com'});
+ assert.throws(()=>client(server(),memory(),{site:'coconara'}),/Unknown site/); assertions++;
  const db=server(),storage=memory();
  equal(await client(db,storage).refresh(),{today:1,total:1});
  equal(await client(db,storage).refresh(),{today:1,total:1});equal(db.writes,1);
@@ -61,5 +63,5 @@ function client(db,storage=memory(),extra={}) {return createClient({site:'cocona
  await client(uncertain,mark,{fetch:flaky}).refresh();equal(uncertain.writes,1);
  const broken={fetch:async()=>({ok:false,status:503})};await assert.rejects(()=>client(broken).refresh());assertions++;
  for(const site of Object.keys(HOSTS)){const scoped=server();await createClient({site,host:HOSTS[site],storage:memory(),fetch:scoped.fetch,now:()=>now}).refresh();equal(scoped.writes,1);}
- console.log(JSON.stringify({assertions,status:'PASS',scenarios:'KST midnight; browser/day dedupe; cross-tab lock; ETag conflict; lost response; storage disabled; local/DNT read-only; six brand paths; unchanged legacy rules; monotonic rule validation'}));
+ console.log(JSON.stringify({assertions,status:'PASS',scenarios:'KST midnight; browser/day dedupe; cross-tab lock; ETag conflict; lost response; storage disabled; local/DNT read-only; shop-only write path; unchanged legacy rules; monotonic rule validation'}));
 })().catch(e=>{console.error(e);process.exitCode=1;});
