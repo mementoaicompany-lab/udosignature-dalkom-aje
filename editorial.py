@@ -3,9 +3,9 @@ structured data, the supported browser tool and the plain JSON guide."""
 import json
 from html import escape as e
 from pathlib import Path
-from shop import CATALOG, DESIGNS, product_list, tiles
+from shop import CATALOG, DESIGNS, product_list, tiles, picker
 
-nav_items=[('/menu/','메뉴와 가격'),('/shop/','마그넷 숍'),('/story/','아재 이야기'),('/visit/','오시는 길')]
+nav_items=[('/','홈'),('/shop/','소품 숍'),('/menu/','메뉴'),('/story/','이야기'),('/visit/','오시는 길')]
 logo='<img src="/assets/dalkom-face.png" width="292" height="293" alt="달콤아재 얼굴 로고"><b>달콤아재</b>'
 
 FILM_BUTTON='''<button type="button" class="flavor-film" hidden>
@@ -18,7 +18,7 @@ def public_data(c,p,editorial):
     return {'name':c['name'],'url':c['baseUrl'],'language':'ko','updated':c['designUpdatedAt'],
             'imageNote':'대표 메뉴 사진과 영상은 실제 메뉴를 바탕으로 AI로 연출했으며 매장 제공 모습과 다를 수 있습니다.',
             'store':{key:c[key] for key in ('map','phone','hours','address','postalCode','hoursChecked','weatherNote','closures')},
-            'magnetShop':{'url':c['baseUrl']+'shop/','onlineOrders':False,'notice':'매장 가격으로 합계만 계산할 수 있습니다. 온라인 주문과 결제는 준비 중입니다.'},
+            'magnetShop':{'url':c['baseUrl']+'shop/','onlineOrders':False,'notice':'장바구니는 이 브라우저에만 보관하며 상품 합계는 매장 가격 기준입니다. 택배 배송비는 미정이며 주문과 결제는 준비 중입니다.'},
             'menu':menu,'notice':'메뉴와 가격은 방문 당일 매장에서 확인해 주세요. 땅콩과 견과류를 함께 취급합니다.',
             'pages':[{'name':v['label'],'url':c['baseUrl']+k} for k,v in p.items() if not v.get('noindex')]}
 
@@ -103,7 +103,7 @@ def prepare(source,route,public,picture):
             key=item['id']
             photo=picture('magnets/'+key+'.jpg',DESIGNS[key])
             strip.append(f'''<li><a href="/shop/#magnet-{key}">{photo}
-                <span>{e(item['name'])}</span><b>{item['price']:,}원</b></a></li>''')
+                <span>{e(item['name'])}</span><b>{item['price']:,}원</b></a>{picker(item)}</li>''')
         source=source.replace('{{SOUVENIR_ROW}}',''.join(strip))
     if '{{TASTE}}' in source:
         # One readable HTML list even when JavaScript and the choice controls aren't available.
@@ -160,5 +160,5 @@ def prepare(source,route,public,picture):
     if route=='story/':
         return source.replace('{{FILM_BUTTON}}',FILM_BUTTON),[],['scoops.js']
     if route=='shop/':
-        return source.replace('{{MAGNETS}}',tiles(picture)),['shop.css'],['shop.js']
+        return source.replace('{{MAGNETS}}',tiles(picture)),['shop.css'],[]
     return source,[],[]

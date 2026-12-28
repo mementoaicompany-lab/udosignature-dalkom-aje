@@ -1,14 +1,16 @@
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="mast"><div class="wrap mast-bar">
   <a href="/" class="logo" aria-label="달콤아재 홈">{{LOGO}}</a>
-  <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="메뉴 열기" hidden>[[icon:menu]][[icon:x]]</button>
-  <nav id="site-nav" aria-label="주 메뉴">{{NAV}}</nav>
-  <div class="header-links"><a class="call" aria-label="달콤아재 매장 전화" href="tel:0507-1322-3829">[[icon:phone]]</a><a class="action" href="{{MAP}}" aria-label="달콤아재 네이버 지도">[[icon:map-pin]] <span><span class="map-brand">네이버 </span>지도</span></a></div>
+  <nav id="site-nav" aria-label="달콤아재 메뉴">{{NAV}}</nav>
+  <div class="header-links"><a class="call" aria-label="달콤아재 매장 전화" href="tel:0507-1322-3829">[[icon:phone]]</a><a class="call" href="{{MAP}}" aria-label="달콤아재 네이버 지도">[[icon:map-pin]]</a>
+    <a class="action bag-link" href="/shop/#basket">[[icon:shopping-bag]] 장바구니 <span id="cart-count" hidden>0</span></a></div>
 </div></header>
 <main id="main" tabindex="-1">{{BODY}}</main>
+{{DRAWER}}
+<div class="gift-toast" role="status" aria-atomic="true"></div>
 <footer><div class="wrap footer-grid">
   <div class="footer-brand"><a href="/" class="logo" aria-label="달콤아재 홈">{{LOGO}}</a>{{VISITS}}</div>
-  <nav aria-label="달콤아재 정보"><a href="/menu/">메뉴와 가격</a><a href="/shop/">마그넷 숍</a><a href="/story/">아재 이야기</a><a href="/visit/">매장 위치</a><a href="https://blog.naver.com/dalcomajae">달콤아재 블로그</a><a href="/privacy/">개인정보 안내</a></nav>
+  <nav aria-label="달콤아재 정보"><a href="/menu/">메뉴와 가격</a><a href="/shop/">소품 숍</a><a href="/story/">아재 이야기</a><a href="/visit/">매장 위치</a><a href="https://blog.naver.com/dalcomajae">달콤아재 블로그</a><a href="/privacy/">개인정보 안내</a></nav>
   <div class="details">
     <p>달콤아재 · 제주특별자치도 제주시 우도면 우도해안길 810 (63365)<br>매장 전화 <a href="tel:0507-1322-3829">0507-1322-3829</a></p>
   </div>

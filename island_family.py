@@ -10,17 +10,17 @@ DESTINATIONS = {
 }
 # The second line is used in the compact menu, never in the local store menu.
 ROUTES = {
-    'ko': ('우도 시그니처','홈','가맹점 둘러보기','코코나라','달콤아재','섬소나이','훈데르트','우도 안내',
+    'ko': ('우도 시그니처','메인','가맹점 둘러보기','코코나라','달콤아재','섬소나이','훈데르트','우도 안내',
            '전기차와 스쿠터','땅콩 아이스크림과 라떼','톳 짬뽕과 소섬피자','미술관과 산책길','배시간표와 여행 지도'),
-    'en': ('Udo Signature','Home','Explore Udo','Coconara','Dalkom Ajae','Seomsonai','Hundertwasser','Udo Guide',
+    'en': ('Udo Signature','Main','Explore Udo','Coconara','Dalkom Ajae','Seomsonai','Hundertwasser','Udo Guide',
            'Electric cars and scooters','Peanut ice cream and lattes','Seafood noodles and pizza','Museum and walks','Ferries and island map'),
     'ms': ('Udo Signature','Utama','Terokai Udo','Coconara','Dalkom Ajae','Seomsonai','Hundertwasser','Panduan Udo',
            'Kereta elektrik dan skuter','Aiskrim dan latte kacang','Mi makanan laut dan piza','Muzium dan laluan pejalan kaki','Jadual feri dan peta'),
-    'ja': ('牛島シグネチャー','ホーム','旅先を選ぶ','ココナラ','ダルコムアジェ','ソムソナイ','フンデルトヴァッサー','牛島ガイド',
+    'ja': ('牛島シグネチャー','メイン','旅先を選ぶ','ココナラ','ダルコムアジェ','ソムソナイ','フンデルトヴァッサー','牛島ガイド',
            '電気自動車とスクーター','ピーナッツアイスとラテ','ひじき麺のちゃんぽんとピザ','美術館と散策路','船の時刻表と地図'),
-    'zh-TW': ('Udo Signature','首頁','探索牛島','Coconara','Dalkom Ajae','Seomsonai','Hundertwasser','牛島指南',
+    'zh-TW': ('Udo Signature','主站','探索牛島','Coconara','Dalkom Ajae','Seomsonai','Hundertwasser','牛島指南',
               '電動車與機車','花生冰淇淋與拿鐵','海鮮湯麵與披薩','美術館與步道','船班時刻表與地圖'),
-    'zh-HK': ('Udo Signature','首頁','探索牛島','Coconara','Dalkom Ajae','Seomsonai','Hundertwasser','牛島指南',
+    'zh-HK': ('Udo Signature','主站','探索牛島','Coconara','Dalkom Ajae','Seomsonai','Hundertwasser','牛島指南',
               '電動車與電單車','花生雪糕與咖啡','海鮮湯麵與薄餅','美術館與步道','船期與地圖'),
 }
 SMILE = '<svg viewBox="0 0 54 49" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true" width="40" height="36"><path d="M4 20C8 48 41 50 48 20M43 15q4 6 9 5" stroke-width="4"/><path d="M16 8l-1 5m18-8-1 5" stroke-width="6"/></svg>'

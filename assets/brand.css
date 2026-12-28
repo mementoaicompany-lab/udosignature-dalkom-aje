@@ -48,17 +48,25 @@ main a:active,.mast a:active,button:active{transform:scale(.98)}
 :is(.mast,footer) .logo b{font:500 25px/1 var(--round);letter-spacing:-.055em}
 :is(.mast,footer) .logo img{width:43px;height:43px;background:white;border-radius:50%}
 .mast-bar nav{justify-content:center;column-gap:clamp(16px,2.6vw,40px)}
-.mast-bar nav>a,.menu-toggle{min-height:44px;gap:6px;font-size:16px;font-weight:800;text-decoration:none}
-.mast-bar nav>a{position:relative}
+.mast-bar nav>a{min-height:44px;gap:6px;font-size:16px;font-weight:800;text-decoration:none}
+.mast-bar nav>a{position:relative;min-width:38px;justify-content:center}
 .mast-bar nav>a:after{content:"";position:absolute;inset:auto 0 1px;height:4px;background:var(--sea);border-radius:4px;transform:scaleX(0);transition:transform .22s}
 .mast-bar nav>a:is(:hover,[aria-current=page]):after{transform:scaleX(1)}
 .header-links{gap:9px}
 .header-links .action{font-size:15px;padding:10px 18px;min-height:44px}
-.menu-toggle,.call{width:44px;min-height:44px;display:grid;place-items:center;border-radius:50%;flex:none}
+.call{width:44px;min-height:44px;display:grid;place-items:center;border-radius:50%;flex:none}
 .call{background:var(--sky);font-size:17px}
-.menu-toggle{background:var(--sky)}
-.menu-toggle .lucide{width:23px;height:23px}
-.menu-toggle[aria-expanded=true] .lucide-menu,.menu-toggle[aria-expanded=false] .lucide-x{display:none}
+.header-links .bag-link{white-space:nowrap}
+#cart-count{display:inline-grid;place-items:center;min-width:23px;height:23px;padding-inline:5px;border-radius:20px;color:#092c59;background:var(--sun);font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:410px){
+ .mast-bar .header-links{gap:3px}
+ .mast-bar .call{background:transparent;width:38px}
+ .mast-bar .bag-link{font-size:14px;gap:4px;padding:8px 9px}
+}
+@media(max-width:360px){
+ .mast-bar .bag-link .lucide{display:none}
+ .mast-bar .call{width:34px}
+}
 .store-day{margin:0;text-align:center;color:#823812;background:#ffefb9;padding:9px var(--gutter);font-size:14px;font-weight:800}
 
 /* The scalloped awning ties the real menu photos to the miniature storefront. */
@@ -177,7 +185,7 @@ footer .visitor-count .visitor-today,footer .visitor-today strong{color:var(--su
 @media(hover:hover){
  .actions :is(button,a):not(.action):hover,footer a:not(.logo):hover{text-decoration:underline}
  .actions a.action:hover,.tray>a:hover,.header-links .action:hover{transform:translateY(-2px);background:#075697}
- .visit-line a:hover,.call:hover,.menu-toggle:hover,.jump a:hover,.tray button:hover{background:var(--sun);color:var(--ink)}
+ .visit-line a:hover,.call:hover,.jump a:hover,.tray button:hover{background:var(--sun);color:var(--ink)}
 }
 @media(max-width:1100px){
  :root{--gutter:4.5vw}
@@ -190,15 +198,12 @@ footer .visitor-count .visitor-today,footer .visitor-today strong{color:var(--su
  .visit-line :is(h2,span,a){font-size:16px}
 }
 @media(max-width:940px){
- .mast-bar{min-height:66px;flex-wrap:wrap;gap:8px 10px}
- .mast-bar nav{order:4;flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding:8px 0 20px}
- .mast-bar nav>a{height:auto;min-height:48px;display:flex;border-top:1px solid var(--line);font-size:16px}
- .mast-bar nav>a:after{display:none}
- .mast-bar nav [aria-current=page]{color:#076781;text-decoration:underline}
+ .mast-bar{flex-wrap:wrap;gap:0;padding-top:9px}
+ .mast-bar nav{order:3;flex-basis:100%;margin-top:6px;display:flex;justify-content:space-between;gap:2px;border-top:1px solid #e5eff6}
+ .mast-bar nav>a{justify-content:center;padding-inline:clamp(3px,2vw,22px);font-size:clamp(14px,3.95vw,16px);white-space:nowrap}
+ .mast-bar nav>a:after{bottom:-1px;height:3px}
  .mast-bar .logo{margin-right:auto}
  .mast-bar .header-links{order:2}
- .mast-bar .menu-toggle{order:3}
- .mast.is-open .mast-bar{padding-top:10px}
  .footer-grid{grid-template-columns:1fr}
  .flavors{gap:6px}
  .flavors button{flex:1 1 auto;min-width:0;font-size:14px;padding:5px 7px;gap:3px}
@@ -214,7 +219,7 @@ footer .visitor-count .visitor-today,footer .visitor-today strong{color:var(--su
 @media(max-width:760px){
  :root{--gutter:5vw;--section:40px;--radius:24px}
  body{font-size:16px}
- .mast-bar{min-height:62px;gap:6px}
+ .mast-bar{min-height:62px;}
  .mast .logo{gap:6px}
  .mast .logo b{font-size:21px}
  .mast .logo img{width:36px;height:36px}
@@ -259,14 +264,14 @@ footer .visitor-count .visitor-today,footer .visitor-today strong{color:var(--su
  .footer-grid .details{display:grid}
 }
 @media(max-width:389px){
- .map-brand{display:none}
+ .mast-bar nav>a{padding-inline:clamp(4px,1.7vw,7px)}
 }
 @media(max-width:375px){
  :root{--gutter:15px}
  .header-links .action{font-size:14px;min-height:42px;padding:9px 12px}
  .mast .logo b{font-size:19px}
  .mast .logo img{width:34px;height:34px}
- .call,.menu-toggle{width:42px;min-height:42px}
+ .call{width:42px;min-height:42px}
  .flavors button{font-size:14px;gap:3px;min-height:44px;padding:5px}
  .flavors .ingredient{width:23px;height:23px}
  .tray button,.tray>a{padding-inline:11px;gap:5px}

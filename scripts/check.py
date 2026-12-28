@@ -47,6 +47,10 @@ for route,m in meta.items():
   frames=[a for t,a in p.tags if t=='img' and a.get('data-wave')]
   check(len(frames)==1 and frames[0]['data-wave']=='/assets/udo/cafe-wave.webp',route+': shop banner missing')
   check(s.count('class="udo-panorama"')==1 and s.index('class="udo-panorama"')<s.index('<header class="mast">'),route+': banner placement')
+ check('<nav id="site-nav"' in s and re.search(r'<a href="/"[^>]*>홈</a>',s),route+': local home')
+ check(s.count('id="cart-count"')==1 and 'href="/shop/#basket"' in s,route+': basket link')
+ check('id="shop-order" disabled' in s and '배송비 미정' in s,route+': shipping order lock')
+ check('id="gift-catalog"' in s and '/assets/shop.js?v=' in s,route+': catalog missing')
  in_route=False
  for t,a in p.tags:
   if t=='/nav':in_route=False
@@ -88,8 +92,15 @@ for f in (D/'assets').glob('*.js'):
   text=f.read_text();check('/brandVisitsV1/' in text and '/visitors/' not in text and '/ferryStatus' not in text,'Visitor write isolation')
   check('if-match' in text and 'host === HOSTS[site]' in text,'Visitor concurrency and host checks')
   continue
+ body=f.read_text()
+ if f.name=='shop.js':
+  # Sole exception for the local, quantity-only cart. It has no network permission.
+  allowed='window.localStorage.setItem(storageKey, JSON.stringify(quantities))'
+  check(body.count(allowed)==1 and "const storageKey = 'dalkom:souvenirs:v1';" in body,'Unexpected cart storage')
+  check(not re.search(r'fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|innerHTML',body),'Unexpected cart transport')
+  body=body.replace(allowed,'')
  for token in ['firebase.initializeApp','firebase.database','firebase.auth','.setItem(','method:\'POST\'','method:\'PUT\'','method:\'PATCH\'','method:\'DELETE\'']:
-  check(token not in f.read_text(),'Unapproved writes in '+f.name)
+  check(token not in body,'Unapproved writes in '+f.name)
 report=dict(site=C.get('project'),pages=len(files),indexed=len(sm),localReferences=refs,publicBytes=sum(f.stat().st_size for f in D.rglob('*') if f.is_file()),errors=errors)
 import runpy,subprocess
 check(subprocess.run(["node",str(R/"scripts/check-visitors.cjs")],cwd=R).returncode==0,"Visitor counter tests")

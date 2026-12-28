@@ -6,6 +6,7 @@ import shutil
 from html import escape
 from pathlib import Path
 from island_family import family
+from shop import bag_lines
 from urllib.parse import urlparse
 from symbols import symbols
 from editorial import prepare, graph_entities, public_data, nav_items, logo
@@ -89,6 +90,9 @@ def render(route,page):
     if not page.get('noindex'):
         body+=faq+f'<p class="wrap signature-date">{C["name"]} · <time datetime="{date}">{date}</time> 수정</p>'
     content=html('layout.html').replace('{{BODY}}',body)
+    drawer='' if route=='shop/' else '<dialog class="gift-drawer" aria-labelledby="basket-label">{{BASKET}}</dialog>'
+    basket=html('basket.html').replace('{{BAG_LINES}}',bag_lines())
+    content=content.replace('{{DRAWER}}',drawer).replace('{{BASKET}}',basket)
     for key,value in [('NAV',nav),('LOGO',logo),('VISITS',widget(C['visitorCounter']['site'],'/',route=='404.html')),
                       ('MAP',C['map'])]:
         content=content.replace('{{'+key+'}}',value)
@@ -100,15 +104,12 @@ def render(route,page):
         iw,ih=IMAGES[name]
         return m[0].rstrip('/>')+f' width="{iw}" height="{ih}">'
     content=re.sub('<img\\b[^>]*>',dimensions,content)
-    css=''.join(f'<link rel="stylesheet" href="{asset(s)}">' for s in ['visitor-count.css','brand.css',*styles])
-    # Activate the navigation and first selector when their HTML is parsed,
-    # before the browser paints the expanded, script-free fallback.
-    content=content.replace('</header>','</header>'+inline_ui('navigation.js'),1)
+    css=''.join(f'<link rel="stylesheet" href="{asset(s)}">' for s in ['visitor-count.css','brand.css','basket.css',*styles])
     opening=inline_ui('brand.js')
     content=content.replace('<!-- OPENING -->',opening) if '<!-- OPENING -->' in content else content+opening
     content=content.replace('<header class="mast">',family('cafe', not route)+'<header class="mast">',1)
     css+=f'<link rel="stylesheet" href="{asset("island-family.css")}">'
-    late=['island-family.js','visitor-count.js','reveal.js']
+    late=['island-family.js','visitor-count.js','reveal.js','shop.js']
     if 'menu.js' in scripts:
         assert content.count('<!-- SELECTOR -->')==1
         content=content.replace('<!-- SELECTOR -->',inline_ui('island.js','menu.js'))

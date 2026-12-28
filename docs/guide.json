@@ -23,7 +23,7 @@
   "magnetShop": {
     "url": "https://dalkom-aje.udosignature.com/shop/",
     "onlineOrders": false,
-    "notice": "매장 가격으로 합계만 계산할 수 있습니다. 온라인 주문과 결제는 준비 중입니다."
+    "notice": "장바구니는 이 브라우저에만 보관하며 상품 합계는 매장 가격 기준입니다. 택배 배송비는 미정이며 주문과 결제는 준비 중입니다."
   },
   "menu": {
     "source": "https://m.place.naver.com/restaurant/1497457696/menu/list",
@@ -145,7 +145,7 @@
       "url": "https://dalkom-aje.udosignature.com/visit/"
     },
     {
-      "name": "마그넷 숍",
+      "name": "소품 숍",
       "url": "https://dalkom-aje.udosignature.com/shop/"
     }
   ]

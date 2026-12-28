@@ -22,6 +22,38 @@ def product_list(base):
                 'url':base+'shop/#magnet-'+item['id'],'name':item['name']}
                for i,item in enumerate(CATALOG,1)]}
 
+def picker(item):
+    key,name=item['id'],e(item['name'])
+    return f'''<div class="gift-picker" data-pick="{key}" hidden>
+      <button type="button" class="gift-add" aria-label="{name} 장바구니에 담기">[[icon:shopping-bag]] 담기</button>
+      <div class="stepper" role="group" aria-label="{name} 수량" hidden>
+        <button type="button" data-minus aria-label="{name} 하나 빼기">[[icon:minus]]</button>
+        <span data-count>0</span>
+        <button type="button" data-plus aria-label="{name} 하나 담기">[[icon:plus]]</button>
+      </div>
+    </div>'''
+
+def bag_lines():
+    # The same price list feeds the shelf, shop, structured data and cart.
+    data=json.dumps(CATALOG,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+    return f'''<script type="application/json" id="gift-catalog">{data}</script>
+    <template id="gift-line">
+      <li>
+        <div class="line-info">
+          <a><img alt="선택한 소품" width="54" height="54" loading="lazy"><span></span></a>
+          <button type="button" data-remove>[[icon:x]]</button>
+        </div>
+        <div class="line-cost">
+          <div class="stepper" role="group">
+            <button type="button" data-minus>[[icon:minus]]</button>
+            <span data-count>0</span>
+            <button type="button" data-plus>[[icon:plus]]</button>
+          </div>
+          <b></b>
+        </div>
+      </li>
+    </template>'''
+
 def tiles(picture):
     cards=[]
     for i,item in enumerate(CATALOG):
@@ -31,9 +63,5 @@ def tiles(picture):
           {image}
           <figcaption><h2>{name}</h2><p>{DESIGNS[key]}</p>
           <div class="magnet-actions"><strong>{price:,}원</strong>
-          <div class="stepper" hidden role="group" aria-label="{name} 수량">
-            <button type="button" data-minus aria-label="{name} 하나 빼기" disabled>[[icon:minus]]</button>
-            <span data-count>0</span>
-            <button type="button" data-plus aria-label="{name} 하나 담기">[[icon:plus]]</button>
-          </div></div></figcaption></figure>''')
+          {picker(item)}</div></figcaption></figure>''')
     return ''.join(cards)

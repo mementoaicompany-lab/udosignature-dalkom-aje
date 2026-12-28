@@ -1,21 +1,35 @@
-<section class="wrap shop" aria-labelledby="shop-title">
-  <div class="shop-intro">
-    <div><h1 id="shop-title">우도 마그넷</h1><b>온라인 주문 준비 중</b></div>
-    <p>배표 한 장부터 아이스크림 위의 쿠키까지. 마음에 드는 디자인을 담아 매장 가격으로 합계를 확인해 보세요.</p>
-    <p class="fine">매장 메뉴를 바탕으로 AI로 연출한 이미지예요. 실제 색상과 글자, 장식은 다를 수 있어요.</p>
+<section class="shop" aria-labelledby="shop-title">
+  <div class="shop-intro"><div class="wrap">
+    <div>
+      <p class="gift-kicker">달콤아재 소품 숍</p>
+      <h1 id="shop-title">우도 마그넷</h1>
+      <p>노란 배표부터 아이스크림 위의 쿠키까지.<br>우도에서 만난 아홉 가지 장면을 담아 가세요.</p>
+    </div>
+    <div class="parcel-stamp" aria-hidden="true">
+      <svg viewBox="0 0 190 118" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 96h177m-20-7c0-12 14-16 18-10M15 71h29M8 80h27M42 60H29" />
+        <g class="parcel-car">
+          <path d="M43 34h76v53H43z" fill="#ffd567"/>
+          <path d="M43 34h76L109 14H56Z" fill="#fff4cb"/>
+          <path d="m76 14-2 20v14l6-3 6 3V34l-1-20Z" fill="#ff774f"/>
+          <path d="M119 44h18q6 0 9 5l12 18v20h-39z" fill="#ff865f"/>
+          <path d="M128 51h11l9 14h-20Z" fill="#d1f8f3"/>
+          <path d="M71 67q10 11 20 0M62 61v3m38-3v3"/>
+          <circle cx="62" cy="84" r="12" fill="#fffaf0"/><circle cx="62" cy="84" r="4" fill="#ff774f"/>
+          <circle cx="138" cy="84" r="12" fill="#fffaf0"/><circle cx="138" cy="84" r="4" fill="#ff774f"/>
+          <path d="M161 17q0 10 9 10-9 0-9 10 0-10-9-10 9 0 9-10Z" fill="#ffbd38"/>
+        </g>
+      </svg>
+    </div>
+  </div></div>
+  <div class="wrap shop-info">
+    <b>온라인 주문 준비 중</b>
+    <p>매장 가격 기준이에요. AI로 연출한 사진은 실제 색상이나 장식과 다를 수 있어요.</p>
   </div>
-  <div class="shop-layout">
-    <div class="magnet-grid" id="magnets">{{MAGNETS}}</div>
-    <aside id="basket" aria-labelledby="basket-label" tabindex="-1">
-      <h2 id="basket-label">[[icon:shopping-bag]] 장바구니</h2>
-      <p class="empty-bag" id="empty-bag" hidden>디자인 아래의 + 버튼을 눌러 담아보세요.</p>
-      <ul id="bag-lines"></ul>
-      <div class="bag-sum" role="status" aria-atomic="true"><span id="bag-count">총 0개</span><strong id="bag-price">0원</strong></div>
-      <button type="button" id="shop-order" disabled>주문 준비 중</button>
-      <p class="fine">현재는 금액만 계산할 수 있어요. 주문이나 결제는 진행되지 않아요.</p>
-      <button type="button" id="bag-reset" hidden>모두 비우기</button>
-    </aside>
+  <div class="wrap shop-layout">
+    <div class="magnet-grid" id="magnets" tabindex="-1">{{MAGNETS}}</div>
+    {{BASKET}}
   </div>
-  <p class="shop-note">매장 가격은 <a href="{{SOURCE}}">네이버 플레이스 메뉴</a> {{CHECKED}} 확인 기준입니다. 당일 가격과 디자인별 재고는 <a href="/visit/">달콤아재 매장</a>에서 확인해 주세요.</p>
+  <p class="wrap shop-note">매장 가격은 <a href="{{SOURCE}}">네이버 플레이스 메뉴</a> {{CHECKED}} 확인 기준입니다. 당일 가격과 디자인별 재고는 <a href="/visit/">달콤아재 매장</a>에서 확인해 주세요.</p>
   <a id="bag-jump" href="#basket" hidden>[[icon:shopping-bag]] <span>장바구니 보기</span> <strong></strong> [[icon:arrow-right]]</a>
 </section>
