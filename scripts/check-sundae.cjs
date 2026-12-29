@@ -1,10 +1,11 @@
 const {JSDOM} = require('jsdom');
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const read=name=>fs.readFileSync(__dirname+'/../docs/'+name,'utf8');
-for (const item of JSON.parse(read('guide.json')).menu.items) {
-  const w=new JSDOM(read('menu/index.html'),{runScripts:'outside-only',url:'https://dalkom-aje.udosignature.com/menu/#'+item.id}).window;
+for (const route of ['','menu/']) for (const item of JSON.parse(read('guide.json')).menu.items) {
+  const w=new JSDOM(read(route+'index.html'),{runScripts:'outside-only',url:'https://dalkom-aje.udosignature.com/'+route+(route?'#':'#taste-')+item.id}).window;
   const d=w.document,q=s=>d.querySelector(s);
   let played=false;
+  w.HTMLElement.prototype.scrollIntoView=()=>{};
   w.matchMedia=()=>({matches:true});
   w.HTMLMediaElement.prototype.pause=()=>{};
   w.HTMLMediaElement.prototype.play=async()=>{played=true};
@@ -36,4 +37,4 @@ for (const item of JSON.parse(read('guide.json')).menu.items) {
   assert.notEqual(selected(),item.id);
   w.close();
 }
-console.log('Menu stage OK: 3 direct links, prices, muted video lifecycle, arrows, keyboard and swipe.');
+console.log('Menu stage OK: 6 direct links, prices, muted video lifecycle, arrows, keyboard and swipe.');

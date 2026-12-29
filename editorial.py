@@ -5,7 +5,7 @@ from html import escape as e
 from pathlib import Path
 from shop import CATALOG, product_list, tiles
 
-nav_items=[('/','홈'),('/reservation/','예약'),('/shop/','소품 숍'),('/menu/','메뉴'),('/story/','이야기'),('/visit/','오시는 길')]
+nav_items=[('/','홈'),('/reservation/','메뉴·예약'),('/shop/','온라인샵'),('/visit/','오시는 길')]
 logo='<img src="/assets/dalkom-face.png" width="292" height="293" alt="달콤아재 얼굴 로고"><b>달콤아재</b>'
 
 FILM_BUTTON='''<button type="button" class="flavor-film" hidden>
@@ -65,19 +65,6 @@ def graph_entities(route,c,p,public):
     shop['hasMenu']={'@id':menu['@id']}
     return shop,[menu],menu['@id']
 
-def flavour_seal(item, ingredient):
-    """An illustrated stamp on the seam of the menu and the photograph."""
-    title={'peanut':'UDO PEANUT', 'hallabong':'HALLABONG', 'latte':'WINTER LATTE'}[item]
-    art=ingredient.replace('id="'+item+'-mark"', '')
-    return f'''<div class="flavour-seal" aria-hidden="true">
-        <svg class="stamp-type" viewBox="0 0 120 120" width="120" height="120">
-            <circle cx="60" cy="60" r="57" stroke="currentColor" stroke-width="1.8" fill="none"/>
-            <path id="ring-{item}" fill="none" d="M16 60a44 44 0 1 1 88 0 44 44 0 1 1-88 0"/>
-            <text fill="currentColor"><textPath href="#ring-{item}" startOffset="25%" text-anchor="middle">{title}</textPath></text>
-            <text fill="currentColor"><textPath href="#ring-{item}" startOffset="75%" text-anchor="middle">DALKOM AJE</textPath></text>
-            <g fill="currentColor"><path d="m12 54 1.8 4.2 4.2 1.8-4.2 1.8L12 66l-1.8-4.2L6 60l4.2-1.8Z"/><path d="m108 54 1.8 4.2 4.2 1.8-4.2 1.8L108 66l-1.8-4.2L102 60l4.2-1.8Z"/></g>
-        </svg>{art}</div>'''
-
 def prepare(source,route,public,picture):
     if not route.endswith('404.html') and route!='privacy/':
         rows=[f'<p class="store-day" hidden data-closed="{x["date"]}">{x["date"].replace("-",".")} 달콤아재 휴무 · <a href="{e(x["source"])}">네이버 영업일 확인</a></p>' for x in public['store']['closures']]
@@ -101,41 +88,26 @@ def prepare(source,route,public,picture):
     if '{{MAGNET_FAN}}' in source:
         from magnet_fan import fan
         source=source.replace('{{MAGNET_FAN}}',fan(route))
-    if '{{TASTE}}' in source:
-        # One readable HTML list even when JavaScript and the choice controls aren't available.
-        files=Path(__file__).parent/'src'
-        ingredients=(files/'flavors.html').read_text().splitlines()
-        clip_button=FILM_BUTTON if not route else ''
+    if '{{SUNDAE}}' in source:
+        from sundae import stage
+        import re
+        ingredients=(Path(__file__).parent/'src'/'flavors.html').read_text().splitlines()
         def ingredient(id):
-            import re
-            group=re.search('<g id="'+id+'-mark".*?</g>','\n'.join(ingredients),re.S)[0]
+            group=re.search('<g id="'+id+'-mark".*?</g>',chr(10).join(ingredients),re.S)[0]
             return ingredients[0]+group+ingredients[-1]
-        buttons=''.join(f'<button type="button" data-flavor="{item["id"]}" aria-pressed="{str(i==0).lower()}">{ingredient(item["id"])}{e(item["flavor"])}</button>'
-                        for i,item in enumerate(prices))
-        if route=='menu/':
-            from sundae import stage
-            source=source.replace('{{SUNDAE}}',stage(prices,ingredient))
+        source=source.replace('{{SUNDAE}}',stage(prices,ingredient,home=not route))
+    if '{{TASTE}}' in source:
         choices=''
-        steps='''<div class="taste-steps" hidden>
-          <button type="button" aria-label="이전 메뉴">[[icon:arrow-left]]</button>
-          <span aria-hidden="true" class="taste-count"></span>
-          <button type="button" aria-label="다음 메뉴">[[icon:arrow-right]]</button>
-        </div>''' if not route else ''
-        for i,item in enumerate(prices):
+        for item in prices:
             price=item['price']
-            anchor=item['id'] if route else 'taste-'+item['id']
+            anchor=item['id']
             label='<span class="season">[[icon:snowflake]] 겨울 한정 · HOT / ICED</span>' if 'season' in item else ''
             unit='한 잔' if 'season' in item else '한 컵'
             extra='<p class="alias">우도땅콩라떼는 겨울에만 판매해요. 방문 전 판매 여부를 확인해 주세요.</p>' if route and 'season' in item else ''
-            detail='' if route else '<a href="/menu/">전체 메뉴 [[icon:arrow-right]]</a>'
-            clip='' if route else f'<video data-film="/assets/scoop-{item["id"]}.mp4" aria-hidden="true" muted playsinline preload="none" disablepictureinpicture></video>'
-            seal='' if route else flavour_seal(item['id'],ingredient(item['id']))
             title=e(item['name'])
-            if not route:
-                first,last=title.rsplit(' ',1)
-                title=f'<span>{first}</span> <span>{last}</span>'
+            detail='<a class="menu-pass" href="/reservation/#visit-pass">방문일별 할인 보기 [[icon:arrow-right]]</a>'
             choices+=f'''<article id="{anchor}" class="flavor {item['id']}" data-item="{item['id']}">
-            <figure>{picture(item["photo"],item["alt"],i==0)}{clip}<figcaption>AI 연출</figcaption></figure>{seal}
+            <figure>{picture(item["photo"],item["alt"],False)}<figcaption>AI 연출</figcaption></figure>
             <div class="recipe">{label}<h2 aria-label="{e(item['name'])}">{title}</h2><p class="words">{e(item['description'])}</p>{extra}
             <dl class="price"><dt>{unit}</dt><dd>{price:,}원</dd></dl>
             <div class="tray">{detail}
@@ -145,20 +117,23 @@ def prepare(source,route,public,picture):
                 <textarea readonly rows="5" aria-label="{e(item['name'])} 공유 내용" hidden></textarea>
               </div>
             </div></div></article>'''
-        controls='' if route else f'''<div class="menu-top"><h1>[[icon:map-pin]] 우도 달콤아재 · 하고수동해수욕장 앞</h1>
-            <div class="flavors" role="group" aria-label="메뉴 선택" hidden>{buttons}</div></div>'''
-        note=f'''<p class="fine menu-note">가격은 <a href="{menu["source"]}">네이버 플레이스</a> {menu["checkedAt"]} 확인 기준입니다. {public["notice"]}</p>''' if route else ''
-        counter=' data-counter' if not route else ''
-        ui=f'''<div class="flavor-board"{counter}>{controls}<div class="recipes" aria-live="polite" aria-atomic="false">{choices}</div>{clip_button}{steps}</div>{note}'''
-
+        note=f'<p class="fine menu-note">{public["notice"]}</p>'
+        ui=f'<div class="flavor-board"><div class="recipes">{choices}</div></div>{note}'
+        source=source.replace('{{TASTE}}',ui)
     for key,val in [('ADDRESS',store['address']),('PHONE',store['phone']),('HOURS',store['hours']),('WEATHER',store['weatherNote'])]:
         source=source.replace('{{'+key+'}}',e(val))
-    if route in ('','menu/'):
-        data='<script id="menu-data" type="application/json">'+json.dumps({'menu':menu,'store':store,'notice':public['notice']},ensure_ascii=False).replace('<','\\u003c')+'</script>'
-        return source.replace('{{TASTE}}',ui+data+'<!-- SELECTOR -->'),['sundae.css' if route else 'counter.css','magnet-fan.css'],['menu.js','scoops.js','magnet-fan.js']
-    if route=='reservation/':
-        data={'hours':store['hours'],'closures':store['closures'],'items':prices,'policy':public['visitPass']['policy']}
-        return source.replace('@@VISIT_CONFIG@@',json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')),['visit.css'],['visit.js']
+    if route in ('','menu/','reservation/'):
+        data='<script id="menu-data" type="application/json">'+json.dumps({'menu':menu,'store':store,'notice':public['notice']},ensure_ascii=False).replace('<',r'\u003c')+'</script>'
+        source+=data+'<!-- SELECTOR -->'
+        if route=='reservation/':
+            cfg={'hours':store['hours'],'closures':store['closures'],'policy':public['visitPass']['policy']}
+            return source.replace('@@VISIT_CONFIG@@',json.dumps(cfg,ensure_ascii=False).replace('<',r'\u003c')),['sundae.css','visit.css'],['menu.js','visit.js']
+        styles=['sundae.css','magnet-fan.css']
+        scripts=['menu.js','scoops.js','magnet-fan.js']
+        if not route:
+            styles.extend(['counter.css','reel.css','brand-story.css'])
+            scripts.append('reel.js')
+        return source,styles,scripts
     if route=='story/':
         return source.replace('{{FILM_BUTTON}}',FILM_BUTTON),[],['scoops.js']
     if route=='shop/':

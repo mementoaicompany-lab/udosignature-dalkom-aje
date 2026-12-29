@@ -415,18 +415,69 @@ footer .visitor-count .visitor-today,footer .visitor-today strong{color:var(--su
 /* Keep the six store sections on a single line, including small phones. */
 @media (max-width:1050px){.mast-bar nav{column-gap:12px}.mast-bar nav>a{white-space:nowrap}}
 @media (max-width:940px){.mast-bar{flex-wrap:wrap;gap:0;padding-top:8px}.mast-bar nav{order:3;flex:1 0 100%;margin-top:5px;justify-content:space-between;gap:1px;border-top:1px solid #f0ebe7}.mast-bar nav>a{padding-inline:clamp(1px,1.2vw,10px);font-size:clamp(13px,3.72vw,16px);min-width:28px}}
-.pass-tease{background:#fffaf0;padding:18px 0}
-.pass-tease>.wrap{background:#fff0ca;display:grid;grid-template-columns:auto 1fr auto;align-items:center;color:#522e1d;border-radius:20px;padding:16px clamp(16px,3vw,44px);gap:clamp(15px,2.3vw,35px);line-height:1.45}
-.pass-stub{position:relative;padding-right:clamp(16px,3vw,44px);border-right:2px dashed #d7af78;display:grid;text-align:center;align-content:center;align-self:stretch}
-.pass-stub:before,.pass-stub:after{content:"";position:absolute;right:-11px;top:-27px;width:20px;height:20px;background:#fffaf0;border-radius:50%}
-.pass-stub:after{top:auto;bottom:-27px}
-.pass-stub span{font-size:14px;font-weight:800}
-.pass-stub b{color:#006657;font:500 clamp(30px,3.3vw,48px)/1.2 var(--round);white-space:nowrap;letter-spacing:-.045em}
-.pass-message strong{font-size:clamp(17px,1.5vw,22px)}
-.pass-message p{font-size:14px;line-height:1.55;margin:3px 0 0}
-.pass-entry{display:grid;gap:6px;text-align:center}
-.pass-entry a{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#005c50;color:white;font-size:16px;font-weight:800;text-decoration:none;border-radius:30px;padding:13px 19px;min-height:48px}
-.pass-entry a:hover{background:#004840}
-.pass-entry small{font-size:13px}
-@media(max-width:850px){.pass-tease>.wrap{grid-template-columns:auto 1fr;gap:12px 24px}.pass-stub{grid-row:span 2}.pass-entry{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.pass-entry a{font-size:15px}}
-@media(max-width:605px){.pass-tease{padding:12px 0}.pass-tease>.wrap{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:17px}.pass-stub{display:flex;align-items:center;gap:8px;border:0;border-bottom:2px dashed #d7af78;padding:0 0 9px;justify-content:space-between}.pass-stub:before,.pass-stub:after{top:auto;bottom:-10px;right:-27px}.pass-stub:before{left:-27px}.pass-message strong{display:none}.pass-message p{margin:0;font-size:clamp(13px,3.68vw,15px)}.pass-entry{display:grid;gap:5px}.pass-entry a{font-size:16px}}
+
+/* A short offer beside the date picker link, visible across store categories. */
+@media screen {
+ html{scroll-padding-top:88px}
+ .mast{position:sticky;top:0;z-index:35}
+ #basket:target,.menu.all article:target{scroll-margin-top:6px}
+ .shop-layout #basket{top:90px;max-height:calc(100dvh - 110px)}
+}
+.pass-spark{display:inline-block;position:relative;overflow:hidden;border-radius:7px;padding:4px 7px;background:#b22e14;color:#fff;font:800 13px/1.2 Manrope,IslandText,sans-serif;white-space:nowrap;letter-spacing:-.02em}
+.pass-strip{background:#fff3cf;color:#432116;line-height:1.35}
+.pass-strip>.wrap{display:flex;align-items:center;gap:clamp(16px,2.6vw,36px);text-decoration:none;padding:12px 0;justify-content:space-between}
+.pass-rate,.pass-date,.pass-promise{display:grid;gap:4px}
+.pass-rate{color:#005e4f;font:500 clamp(24px,2.45vw,36px)/1.05 var(--round);text-align:center;letter-spacing:-.042em;white-space:nowrap;padding-right:clamp(16px,2.8vw,40px);border-right:2px dashed #ddbc7c}
+.pass-strip small{font:500 14px/1.4 Manrope,IslandText,sans-serif;letter-spacing:-.02em}
+.pass-rate small{color:#563322;font-weight:800}
+.pass-promise{flex:1;gap:5px}
+.pass-promise strong{font-size:clamp(18px,1.64vw,24px);letter-spacing:-.04em}
+.pass-promise b{color:#005e4f}
+.pass-date{text-align:center}
+.pass-date strong{display:inline-flex;align-items:center;justify-content:center;gap:12px;color:#fff;background:#006050;border-radius:30px;font-size:16px;min-height:44px;padding:10px 22px}
+.pass-date small{font-size:12px}
+.pass-strip a:hover .pass-date strong,.tray>a.menu-pass:hover{background:#004538}
+.tray>a.menu-pass{background:#006050;color:white;border:0}
+@media(prefers-reduced-motion:no-preference){
+ .pass-spark:before{content:"";position:absolute;inset:-6px auto -6px 0;width:43%;background:linear-gradient(90deg,transparent,#fff9,transparent);animation:pass-shine 4.5s ease-in-out infinite}
+ @keyframes pass-shine{0%,68%{transform:translateX(-140%) skewX(-27deg)}90%,100%{transform:translateX(350%) skewX(-27deg)}}
+ body:has(.udo-start) .pass-spark:before{animation:none;display:none}
+}
+@media screen and (max-width:940px){
+ html{scroll-padding-top:118px}
+ .shop-layout #basket{top:116px;max-height:calc(100dvh - 136px)}
+}
+@media(max-width:900px){.shop-layout #basket{max-height:none;top:auto}}
+@media(max-width:800px){
+ .pass-strip>.wrap{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;padding:14px 0}
+ .pass-rate{font-size:clamp(21px,4vw,28px)}
+ .pass-promise strong{font-size:16px}
+ .pass-strip small{font-size:13px}
+ .pass-date{display:flex;align-items:center;justify-content:center;gap:14px;grid-column:1/-1}
+ .pass-date strong{font-size:15px;min-height:38px;padding:8px 18px}
+}
+@media(max-width:600px){
+ .mast-bar nav>a{padding:0;gap:4px}
+ .pass-spark{font-size:11px;padding:4px}
+ .pass-strip>.wrap{gap:5px 8px;grid-template-columns:1fr auto;padding-block:13px}
+ .pass-rate{display:block;text-align:left;font-size:23px;line-height:1.25;border:0;padding:0}
+ .pass-rate small{display:block}
+ .pass-promise{display:contents}
+ .pass-promise strong,.pass-promise small{grid-column:1/-1}
+ .pass-promise small{font-size:12px}
+ .pass-date{display:grid;grid-area:1/2;gap:4px}
+ .pass-date strong{font-size:14px;min-height:36px;padding:8px 12px;gap:6px}
+ .pass-date small{font-size:11px}
+ .shop-layout #basket{max-height:none;top:auto}
+}
+@media(max-width:370px){
+ .mast-bar nav>a{font-size:13px;gap:3px}
+ .pass-spark{font-size:10px}
+ .pass-promise strong{font-size:15px}
+}
+@media screen and (max-height:480px){
+ .mast{position:static}
+ html{scroll-padding-top:14px}
+ .shop-layout #basket{top:16px;max-height:none}
+}
+@media print{.pass-strip{display:none}}

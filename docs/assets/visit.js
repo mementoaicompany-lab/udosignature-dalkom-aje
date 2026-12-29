@@ -10,7 +10,6 @@
   const days = '일월화수목금토';
   const label = day => Number(day.slice(5,7))+'월 '+Number(day.slice(8))+'일 ('+days[new Date(day).getUTCDay()]+')';
   const won = n => n.toLocaleString('ko-KR')+'원';
-  const safe = s => String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
   function nowKst(ms) {
     const kst = new Date(ms+9*3600000);
     return {day:iso(kst),minute:kst.getUTCHours()*60+kst.getUTCMinutes()};
@@ -33,13 +32,14 @@
     });
     return {today,base,slots,earliest,closing};
   }
-  function totals(gross,rate,deposit) {
-    const discount=Math.floor(gross*rate/100);
-    const total=gross-discount;
-    return {discount,total,due:total<deposit ? null : total-deposit};
+  function firstAdvance(day,closures) {
+    const closed=new Set(closures.map(c=>c.date));
+    let date=dayAt(day,1);
+    while(closed.has(date)) date=dayAt(date,1);
+    return date;
   }
   if(typeof module==='object' && module.exports && typeof document==='undefined') {
-    module.exports={nowKst,benefits,totals,dayAt};
+    module.exports={nowKst,benefits,firstAdvance,dayAt};
     return;
   }
   const root=document.getElementById('visit-pass');
@@ -48,20 +48,26 @@
   const q=s=>root.querySelector(s);
   const config=JSON.parse(q('#vp-config').textContent);
   const {policy:p}=config;
-  const categories={peanut:'icecream',hallabong:'icecream',latte:'drink'};
-  const items=config.items.filter(item=>p.eligible.includes(categories[item.id]));
-  const counts=items.map((_,i)=>i===0?1:0);
   const dialog=q('#vp-dialog');
   const grid=q('#vp-grid');
   let now=nowKst(Date.now());
-  let selected=dayAt(now.day,1);
+  let selected=firstAdvance(now.day,config.closures);
   let month=selected.slice(0,7);
   let quote;
-  const advanceText='전날까지 결제하면 기본 '+p.advance+'%, 얼리·레이트에는 총 '+(p.advance+p.bonus)+'%예요.';
-  const sameText='당일에는 결제 승인 '+p.waitHours+'시간 뒤부터 기본 '+p.sameDay+'%, 얼리·레이트에는 총 '+(p.sameDay+p.bonus)+'%예요.';
-  q('#vp-hours').textContent=config.hours+' · 한국 시간';
-  q('#vp-policy').textContent='얼리타임은 '+p.earlyEnd+' 전, 레이트타임은 '+p.lateStart+'부터예요. 현장 일반 주문은 정상가예요.';
-  q('#vp-terms').innerHTML='예약금 <b>'+won(p.deposit)+'</b>은 할인 후 한 번만 빼요.<br>미사용 시 전액 환불 예정이에요.';
+  const deposit=won(p.deposit);
+  const terms='예약금 <b>'+deposit+'</b>은 매장에서 할인 후 한 번 차감해요.<br><strong>방문하지 않거나 할인권을 쓰지 않으면 예약금을 전액 돌려드려요.</strong>';
+  q('#vp-hours').textContent=config.hours;
+  q('#vp-advance').textContent=p.advance+'~'+(p.advance+p.bonus)+'% 할인';
+  const todayRate=p.sameDay+'~'+(p.sameDay+p.bonus)+'% 할인';
+  q('#vp-deposit').textContent='예약금 '+deposit;
+  q('.vp-benefits').hidden=false;
+  q('#vp-policy').textContent='얼리타임은 '+p.earlyEnd+' 전, 레이트타임은 '+p.lateStart+'부터예요. 당일권은 결제 승인 '+p.waitHours+'시간 후부터 이용할 수 있어요.';
+  q('#vp-terms').innerHTML=terms;
+  function clock(){
+    const time=q('#vp-now');
+    time.dateTime=now.day+'T'+hm(now.minute)+'+09:00';
+    time.textContent=hm(now.minute);
+  }
 
   function calendar() {
     const start=new Date(month+'-01');
@@ -86,65 +92,36 @@
   function slotList() {
     return '<div class="vp-slots">'+quote.slots.map(s=>
       '<div class="'+(!s.available?'vp-off':s.rate===quote.base?'':'vp-bonus')+'"><b>'+s.name+'</b>'+
-      (s.available?'<strong>'+s.rate+'%</strong><small>'+hm(s.start)+'–'+hm(s.end)+'</small>':'<strong>이용 불가</strong><small>해당 시간 없음</small>')+
+      (s.available?'<strong>'+s.rate+'%</strong><small>'+hm(s.start)+'–'+hm(s.end)+'</small>':'<strong>마감</strong><small>이용 불가</small>')+
       '</div>').join('')+'</div>';
   }
   function visitLabel() {
     return (now.day.slice(0,4)===selected.slice(0,4)?'':selected.slice(0,4)+'년 ')+label(selected);
   }
+  function benefitDetails(){
+    if(quote.error) return '<p class="vp-start">할인권 이용 불가</p><p>'+quote.error+' 다른 방문일을 골라 주세요.</p>';
+    const first=hm(quote.earliest);
+    const timing=quote.today
+      ? '당일권은 결제 승인 '+p.waitHours+'시간 뒤부터 쓸 수 있어요.'
+      : '시간은 미리 정하지 않아도 돼요.';
+    return '<p class="vp-start">'+first+'부터 사용 가능'+(quote.today?' 예상':'')+'</p>'+
+      '<p class="vp-caption">'+timing+'</p>'+slotList();
+  }
   function renderQuote() {
     quote=benefits(selected,now,config);
     const closed=!!quote.error;
-    const heading='<h2>'+visitLabel()+' 방문</h2>';
+    q('#vp-today').textContent=closed && selected===now.day ? '오늘 이용 불가' : todayRate;
     q('#vp-check').hidden=closed;
     q('#vp-reset').hidden=!closed;
     q('#vp-terms').hidden=closed;
-    q('.vp-quote').hidden=closed;
-    q('#vp-result').innerHTML=heading+(closed?
-      '<p class="vp-start">할인권 이용 불가</p><p>'+quote.error+' 다른 방문일을 골라 주세요.</p>':
-      '<p class="vp-start">'+hm(quote.earliest)+'부터 사용 가능'+(quote.today?' 예상':'')+'</p>'+
-      '<p>'+(quote.today?sameText:advanceText)+'</p>'+slotList()+
-      '<p class="vp-caption">'+(quote.today?'지금 결제한다고 가정한 시각이에요. 실제 사용은 승인 '+p.waitHours+'시간 뒤부터예요.':'매장에서 사용을 확정할 때의 할인율 하나만 적용돼요.')+'</p>');
-    if(!closed) bill();
+    q('#vp-result').innerHTML='<h2>'+visitLabel()+' 방문</h2>'+benefitDetails();
     if(dialog.open) summary();
-  }
-  function menu() {
-    q('#vp-list').innerHTML=items.map((item,i)=>{
-      const text=safe(item.name);
-      return '<div class="vp-item"><img src="/assets/'+safe(item.photo)+'" alt="" width="1024" height="1280" loading="lazy">'+
-        '<div><b>'+text+'</b><small>'+won(item.price)+(item.season?' · '+safe(item.season):'')+'</small></div>'+
-        '<div class="vp-count"><button type="button" data-item="'+i+'" data-delta="-1" aria-label="'+text+' 수량 줄이기">−</button>'+
-        '<b></b><button type="button" data-item="'+i+'" data-delta="1" aria-label="'+text+' 수량 늘리기">+</button></div></div>';
-    }).join('');
-  }
-  function bill() {
-    let gross=0;
-    root.querySelectorAll('.vp-count').forEach((row,i)=>{
-      row.querySelector('b').textContent=counts[i];
-      row.firstElementChild.disabled=!counts[i];
-      row.lastElementChild.disabled=counts[i]>=99;
-      gross+=counts[i]*items[i].price;
-    });
-    const rates=[...new Set(quote.slots.filter(s=>s.available).map(s=>s.rate))].sort((a,b)=>a-b);
-    const estimates=rates.map(rate=>totals(gross,rate,p.deposit));
-    const row=(label,values)=>'<div><span>'+label+'</span>'+values.map(v=>'<b>'+v+'</b>').join('')+'</div>';
-    const title='<h3>'+visitLabel()+' 예상 금액</h3>';
-    q('.vp-bill').innerHTML=title+(estimates.some(entry=>entry.due===null)?
-      '<p>할인 대상 메뉴를 골라 주세요.</p>':
-      row('할인율',rates.map(rate=>rate+'%'))+
-      row('메뉴 정가',rates.map(()=>won(gross)))+
-      row('할인 금액',estimates.map(e=>'−'+won(e.discount)))+
-      row('할인 후 합계',estimates.map(e=>won(e.total)))+
-      row('이미 낸 예약금',rates.map(()=>'−'+won(p.deposit)))+
-      row('매장에서 낼 돈',estimates.map(e=>won(e.due))));
   }
   function summary() {
     q('.vp-disabled').hidden=!!quote.error;
-    q('#vp-summary').innerHTML='<h3>'+visitLabel()+'</h3>'+(quote.error?'<p>'+quote.error+'</p>':
-      '<b>'+hm(quote.earliest)+'부터 사용 가능'+(quote.today?' 예상':'')+'</b>'+slotList()+
-      '<p>'+(quote.today?sameText:advanceText)+' 직원이 사용을 확정하는 시각을 기준으로 해요.</p>'+
-      '<p>아이스크림·음료만 할인돼요. 다른 할인과 중복되지 않아요.</p>'+
-      '<p>예약금 <b>'+won(p.deposit)+'</b>은 매장에서 할인 후 한 번 차감해요. 사용 전에는 직접 취소할 수 있고, 미사용 시 전액 환불 예정이에요.</p>');
+    q('#vp-summary').innerHTML='<h3>'+visitLabel()+'</h3>'+benefitDetails()+(quote.error?'':
+      '<p>아이스크림과 음료를 주문할 때 직원에게 할인권을 보여 주세요. 사용을 확정한 시각에 따라 할인율이 정해져요.</p>'+
+      '<p>다른 할인과 함께 쓸 수 없어요. 미사용 할인권은 직접 취소할 수 있어요.</p><p>'+terms+'</p>');
   }
   function selectDay(day, focus) {
     selected=day;
@@ -158,6 +135,7 @@
     const changed=current.day!==now.day;
     if(!changed && now.minute===current.minute)return;
     now=current;
+    clock();
     if(changed){
       if(month<now.day.slice(0,7))month=now.day.slice(0,7);
       calendar();
@@ -170,7 +148,7 @@
     const button=event.target.closest('button');
     if(!button||button.disabled)return;
     tick();
-    const {day,step,quick,item,delta}=button.dataset;
+    const {day,step,quick}=button.dataset;
     if(day&&day>=now.day)selectDay(day,true);
     if(quick!=null)selectDay(dayAt(now.day,+quick),false);
     if(step) {
@@ -178,10 +156,6 @@
       next.setUTCMonth(next.getUTCMonth()+Number(step));
       month=iso(next).slice(0,7);
       calendar();
-    }
-    if(item!=null){
-      counts[item]=Math.max(0,Math.min(99,counts[item]+Number(delta)));
-      if(!quote.error)bill();
     }
     if(button.id==='vp-check'&&!quote.error){summary();dialog.showModal();}
     if(button.classList.contains('vp-x'))dialog.close();
@@ -194,7 +168,7 @@
       q('.vp-calendar').scrollIntoView({block:'center'});
     }
   },options);
-  menu();
+  clock();
   calendar();
   renderQuote();
   const timer=window.setInterval(()=>{if(!document.hidden)tick();},10000);

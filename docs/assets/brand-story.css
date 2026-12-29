@@ -1,0 +1,102 @@
+/* The shop owner's former craft frames a real photograph from the beach. */
+.aje-story {
+  --cocoa:#48291d;
+  --marmalade:#993710;
+  color:var(--cocoa);
+  background:linear-gradient(#fff,#fffbf1 48%,#fffaf0);
+  padding-block:clamp(34px,4.5vw,70px);
+}
+.aje-layout {
+  display:grid;
+  align-items:center;
+  grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);
+  grid-template-areas:"flavours next" "picture title" "picture letter";
+  gap:0 clamp(36px,6vw,92px);
+}
+.aje-heading {grid-area:title;align-self:end}
+.aje-heading p {color:var(--marmalade);font-size:16px;font-weight:800;letter-spacing:-.03em}
+.aje-heading h2 {margin-block:10px 20px;font-size:clamp(29px,3.32vw,48px);line-height:1.2;letter-spacing:-.05em}
+.aje-heading h2 em {
+  color:var(--marmalade);
+  font-style:normal;
+  background:linear-gradient(transparent 74%,#ffe097 74% 93%,transparent 93%);
+}
+.aje-tv {
+  grid-area:picture;
+  position:relative;
+  aspect-ratio:600/510;
+  isolation:isolate;
+  width:100%;
+}
+.aje-cabinet {display:block;width:100%;height:100%;filter:drop-shadow(0 6px 0 #74472b15)}
+.aje-screen {
+  position:absolute;
+  z-index:1;
+  inset:22.25% 21.8% 15.7% 7.8%;
+  overflow:hidden;
+  border-radius:10% 9% 8% 9% / 13% 11% 9% 12%;
+  transform:rotate(-.4deg);
+  background:#efe2cb;
+}
+.aje-screen img {height:100%;object-fit:cover;object-position:center 68%}
+.aje-screen::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  box-shadow:inset 0 3px 12px #3c221947,inset 0 0 0 2px #3c221961;
+}
+.aje-sky {position:absolute;top:0;left:0;width:100%;height:auto}
+.aje-letter {grid-area:letter;align-self:start;line-height:1.78;text-wrap:pretty}
+.aje-sign {display:flex;align-items:center;gap:12px;margin-top:15px}
+.aje-sign img {width:46px;aspect-ratio:1;transform:rotate(-8deg)}
+.aje-sign a,.aje-next a {display:inline-flex;min-height:46px;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800}
+.aje-sign a {font-size:15px;color:var(--marmalade)}
+.aje-sign a:hover {text-decoration:underline}
+.aje-flavours,.aje-next {margin-bottom:clamp(22px,3vw,42px);border-bottom:1px solid #ecd8bc;padding-bottom:24px;align-self:stretch}
+.aje-flavours {grid-area:flavours;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(15px,2vw,30px)}
+.aje-flavours dt {display:flex;align-items:center;gap:6px;font-size:clamp(16px,1.33vw,19px);font-weight:800;line-height:1.35}
+.aje-flavours dt svg {width:35px;height:35px;flex:none}
+.aje-flavours dd {margin-top:8px;font-size:15px;line-height:1.65;color:#704831;text-wrap:pretty}
+.aje-next {grid-area:next;display:flex;align-items:center;align-content:center;flex-wrap:wrap;gap:10px 16px}
+.aje-next p {width:100%;font-size:16px;line-height:1.55;font-weight:800}
+.aje-next strong {white-space:nowrap;color:#006454}
+.aje-next a {background:#005c50;color:white;font-size:16px;padding:12px 20px;border-radius:40px;line-height:1.4}
+.aje-next a:hover {background:#004239}
+.aje-next small {color:#704831;font-size:14px}
+@media(prefers-reduced-motion:no-preference) {
+  .aje-gulls {animation:aje-flight 5s ease-in-out alternate infinite}
+  .aje-rays {animation:aje-light 18s linear infinite}
+  .aje-next a svg,.aje-sign a svg {transition:transform .25s}
+  .aje-next a:hover svg,.aje-sign a:hover svg {transform:translateX(3px)}
+  body:has(.udo-motion.udo-start,dialog[open]) .aje-sky * {animation-play-state:paused}
+  @keyframes aje-flight {to{transform:translate(42px,-14px)}}
+  @keyframes aje-light {to{transform:rotate(360deg)}}
+}
+@media(max-width:1020px) {
+  .aje-layout {column-gap:30px}
+  .aje-letter {font-size:16px;line-height:1.7}
+  .aje-flavours {column-gap:20px}
+  .aje-flavours dt svg {width:30px;height:30px}
+}
+@media(max-width:800px) {
+  .aje-layout {
+    max-width:560px;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"flavours" "next" "title" "picture" "letter";
+  }
+  .aje-heading {text-align:center}
+  .aje-heading h2 {font-size:clamp(25px,7.75vw,39px);margin-bottom:10px}
+  .aje-heading p {font-size:15px}
+  .aje-tv {width:min(100%,405px);margin:0 auto 18px}
+  .aje-sign {margin-top:12px}
+  .aje-flavours,.aje-next {padding-top:0;padding-bottom:18px}
+  .aje-next {align-items:stretch;flex-direction:column;text-align:center;gap:9px}
+  .aje-next p {text-wrap:balance}
+}
+@media(max-width:460px) {
+  .aje-flavours {grid-template-columns:1fr;row-gap:16px}
+  .aje-flavours dt {gap:10px}
+  .aje-flavours dd {margin:1px 0 0 40px}
+}

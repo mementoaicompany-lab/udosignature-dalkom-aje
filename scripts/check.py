@@ -64,9 +64,9 @@ for route,m in meta.items():
     check(href in (family_links if in_route else external_links),route+': unknown external link '+href)
   if t=='video':
    film=a.get('data-film','')
-   expected=route=='' and film.startswith('/assets/scoop-') or route=='story/' and film=='/assets/roast.mp4'
+   expected=route=='' and film=='/assets/dalkom-30.mp4' and a.get('data-portrait')=='https://guide.udosignature.com/dalkom/hello-udo.mp4' and 'loop' in a or route=='story/' and film=='/assets/roast.mp4'
    check(expected and 'muted' in a and 'playsinline' in a and a.get('preload')=='none' and 'src' not in a,route+': invalid film')
-  links=[a[k] for k in ['href','src','data-wave','data-film'] if a.get(k)]
+  links=[a[k] for k in ['href','src','data-wave','data-film','poster'] if a.get(k)]
   if a.get('srcset'):links += [v.strip().split()[0] for v in a['srcset'].split(',')]
   for href in links:
    u=urlparse(href)

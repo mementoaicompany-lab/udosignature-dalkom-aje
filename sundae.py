@@ -30,7 +30,7 @@ def topping(key,i):
     box, path = BEAN if key=='latte' and i!=1 else NUTS[i%3]
     return cut(f'{key}-{i}',path,box,'coffee' if path==BEAN[1] else 'peanut')
 
-def stage(prices,ingredient):
+def stage(prices,ingredient,home=False):
     frames, buttons = [], []
     for item in prices:
         key=item['id']
@@ -43,9 +43,12 @@ def stage(prices,ingredient):
           {garnish}</div>''')
         buttons.append(f'''<button type="button" data-scoop="{key}" aria-pressed="{str(key=='peanut').lower()}" data-label="{escape(item['name'])}" data-price="{item['price']:,}원">{ingredient(key)}{escape(item['flavor'])}</button>''')
     first=prices[0]
-    return f'''<section class="sundae" data-taste="peanut" aria-labelledby="menu-heading">
-      <div class="wrap sundae-intro"><h1 id="menu-heading">달콤아재 메뉴와 가격</h1>
-      <a href="#prices">전체 가격표 <span aria-hidden="true">↓</span></a></div>
+    target='/reservation/#prices' if home else '#prices'
+    title='우도 달콤아재 대표 메뉴' if home else '달콤아재 메뉴와 가격'
+    direction='↗' if home else '↓'
+    return f'''<section class="sundae" id="flavours" data-taste="peanut" aria-labelledby="menu-heading">
+      <div class="wrap sundae-intro"><h1 id="menu-heading">{title}</h1>
+      <a href="{target}">전체 가격표 <span aria-hidden="true">{direction}</span></a></div>
       <div class="sundae-scene">
         {''.join(frames)}
         <svg class="gleams" viewBox="0 0 1000 340" aria-hidden="true" fill="currentColor"><path d="M335 18q2 18 17 20q-15 2-17 20q-2-18-17-20q15-2 17-20M307 56q2 9 9 10q-7 1-9 10q-1-9-9-10q8-1 9-10M707 252q3 23 21 26q-18 3-21 26q-3-23-21-26q18-3 21-26"/></svg>

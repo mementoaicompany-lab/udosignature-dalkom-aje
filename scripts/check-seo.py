@@ -80,7 +80,7 @@ for path in [R/'docs/guide.json', *(R/'docs').rglob('*.html'), R/'docs/assets/me
  assert not re.search(r'코코나라|섬소나이|훈데르트|우도 시그니처|종이 쿠폰|smartstore[.]naver[.]com|withPaperCoupon',body),path
 
 # A shared menu link must land on the same priced item without running JavaScript.
-for prefix,filename in [('taste-','index.html'),('','menu/index.html')]:
+for prefix,filename in [('','reservation/index.html'),('','menu/index.html')]:
  page=(R/'docs'/filename).read_text()
  for item in guide['menu']['items']:
   anchor=prefix+item['id']

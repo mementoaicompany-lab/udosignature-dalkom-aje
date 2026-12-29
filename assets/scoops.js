@@ -172,7 +172,8 @@
     current = i;
   };
   const sync = () => {
-    const idx = choices.findIndex(b=>'#'+b.dataset.scoop===location.hash);
+    const idx = choices.findIndex(b=>['#'+b.dataset.scoop,'#taste-'+b.dataset.scoop].includes(location.hash));
+    if (idx>=0 && !document.querySelector('.menu.all')) stage.scrollIntoView({block:'start'});
     if (idx>=0 || current<0) pick(Math.max(0,idx));
   };
   sync();

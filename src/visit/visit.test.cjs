@@ -1,6 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {nowKst,benefits,totals,dayAt}=require('./visit.js');
+const {nowKst,benefits,firstAdvance,dayAt}=require('./visit.js');
 const {hours,visitPolicy:policy}=require('../../site.config.json');
 const cfg={hours,policy,closures:[]};
 const now=hhmmss=>nowKst(Date.parse('2026-12-29T'+hhmmss+'+09:00'));
@@ -33,10 +33,17 @@ test('departure cancellation, shop closure and past days',()=>{
   assert.match(today('09:00:00',{...cfg,closures:[{date:day}]}).error,/휴무/);
   assert.ok(benefits(dayAt(day,-1),now('09:00:00'),cfg).error);
 });
-test('round once, deduct deposit once, no negative due',()=>{
-  assert.equal(totals(10000,20,1000).due,7000);
-  assert.equal(totals(10000,15,1000).due,7500);
-  assert.equal(totals(6500,20,1000).due,4200);
-  assert.equal(totals(12345,15,1000).discount,1851);
-  assert.equal(totals(0,15,1000).due,null);
+test('first advance date skips closures even across a year boundary',()=>{
+  assert.equal(firstAdvance(day,[]),'2026-12-30');
+  assert.equal(firstAdvance(day,[{date:'2026-12-31'},{date:'2026-12-30'}]),'2027-01-01');
+});
+test('future visit becomes same-day at Korean midnight and the clock clips the first eligible slot',()=>{
+  const next=dayAt(day,1);
+  const initial=benefits(next,now('23:59:59'),cfg);
+  assert.equal(initial.base,policy.advance);
+  const changed=benefits(next,{day:next,minute:0},cfg);
+  assert.equal(changed.base,policy.sameDay);
+  const afternoon=today('13:37:00');
+  assert.equal(afternoon.earliest,15*60+37);
+  assert.equal(afternoon.slots.find(slot=>slot.available).start,afternoon.earliest);
 });

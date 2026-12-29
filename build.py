@@ -33,7 +33,7 @@ if D.exists():
     shutil.rmtree(D)
 D.mkdir()
 shutil.copytree(ROOT/'assets',D/'assets')
-# Only the public estimator belongs in docs. The staff simulator stays local.
+# Only the public discount preview belongs in docs. The staff simulator stays local.
 for name in ('visit.css','visit.js'):
     shutil.copyfile(ROOT/'src'/'visit'/name,D/'assets'/name)
 shutil.copyfile(ROOT/'favicon.ico',D/'favicon.ico')
@@ -85,15 +85,27 @@ def render(route,page):
         faq='<section class="wrap questions" id="questions"><h2>자주 묻는 질문</h2><div>'+''.join(
              f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in questions)+'</div></section>'
     graph=js({'@context':'https://schema.org','@graph':[website,webpage,org,*entities]})
+    policy=C['visitPolicy']
+    maximum=policy['advance']+policy['bonus']
     nav=''
+    active={'menu/':'reservation/','story/':''}.get(route,route)
     for href,label in nav_items:
-        current=' aria-current="page"' if '/'+route==href else ''
-        nav+=f'<a href="{e(href)}"{current}>{e(label)}</a>'
-    body,styles,scripts=prepare(html(page['file']),route,PUBLIC,picture)
-    if not route:
-        policy=C['visitPolicy']
-        for key,value in {**policy, 'maximum':policy['advance']+policy['bonus'], 'todayMax':policy['sameDay']+policy['bonus'], 'amount':format(policy['deposit'],',')}.items():
-            body=body.replace('@@'+key+'@@',str(value))
+        current=' aria-current="page"' if '/'+active==href else ''
+        badge=''
+        if href=='/reservation/':
+            badge=f'<span class="pass-spark">최대 {maximum}%</span>'
+            href+='#visit-pass'
+        nav+=f'<a href="{e(href)}"{current}>{e(label)}{badge}</a>'
+    source=html(page['file'])
+    if route=='reservation/':
+        # One visit picker and one price list. Keep the old menu URLs readable.
+        source+=html('menu.html').split('{{MAGNET_FAN}}')[0].replace('{{SUNDAE}}','').replace('href="#gifts"','href="/shop/"')
+    elif not page.get('noindex'):
+        source=html('offer.html')+source.replace('{{BRAND_STORY}}',html('brand-story.html'))
+    body,styles,scripts=prepare(source,route,PUBLIC,picture)
+    for key,value in {**policy, 'maximum':maximum, 'amount':format(policy['deposit'],',')}.items():
+        body=body.replace('@@'+key+'@@',str(value))
+    assert '@@' not in body, route
     if not page.get('noindex'):
         body+=faq+f'<p class="wrap signature-date">{C["name"]} · <time datetime="{date}">{date}</time> 수정</p>'
     content=html('layout.html').replace('{{BODY}}',body)

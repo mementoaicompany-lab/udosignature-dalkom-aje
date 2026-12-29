@@ -44,7 +44,7 @@ WINDOWS = {
 
 def fan(route):
     title = {'shop/':'h1', 'menu/':'h2', '':'h3'}[route]
-    href, label = {'shop/':('#magnets','전체 상품'), 'menu/':('#gift-prices','전체 가격표'), '':('/shop/','소품 숍 보기')}[route]
+    href, label = {'shop/':('#magnets','전체 상품'), 'menu/':('#gift-prices','전체 가격표'), '':('/shop/','온라인샵 보기')}[route]
     slots, labels = [], []
     for i,item in enumerate(CATALOG):
         key = item['id']
