@@ -17,7 +17,7 @@ def public_data(c,p,editorial):
     menu['souvenirs']=CATALOG
     return {'name':c['name'],'url':c['baseUrl'],'language':'ko','updated':c['designUpdatedAt'],
             'store':{key:c[key] for key in ('map','phone','hours','address','postalCode','hoursChecked','weatherNote','closures')},
-            'visitPass':{'url':c['baseUrl']+'reservation/','onlineReservations':False,'policy':c['visitPolicy'],'notice':'할인 혜택 미리보기만 가능하며 예약과 결제는 준비 중입니다.'},
+            'visitPass':{'url':c['baseUrl']+'reservation/','onlineReservations':False,'policy':c['visitPolicy'],'notice':'예약과 결제는 준비 중입니다. 방문 전날 24:00 마감(한국 시간)으로, 방문일 0시 전에 예약금 결제 승인이 필요합니다. 당일 예약은 불가하며 예약금은 방문 여부와 관계없이 전액 자동 취소됩니다.'},
             'magnetShop':{'url':c['baseUrl']+'shop/','onlineOrders':False,'notice':'장바구니는 이 브라우저에만 보관하며 상품 합계는 매장 가격 기준입니다. 택배 배송비는 미정이며 주문과 결제는 준비 중입니다.'},
             'menu':menu,'notice':'땅콩과 견과류를 같은 매장에서 사용합니다.',
             'pages':[{'name':v['label'],'url':c['baseUrl']+k} for k,v in p.items() if not v.get('noindex')]}

@@ -26,7 +26,6 @@
  background:#fffbef;border-left:1px dashed #ceab73;border-radius:0 20px 20px 0;padding:14px 4px;
  font-size:clamp(13px,1.1vw,15px);color:var(--vp-muted)
 }
-.vp-rates[hidden]+.vp-flow{grid-column:1/-1;border:none;border-radius:inherit}
 .vp-flow li{position:relative}
 #visit-pass .vp-flow svg{display:block;width:clamp(44px,4.5vw,58px);height:auto;margin:0 auto 5px;stroke:var(--vp-ink);overflow:visible}
 .vp-flow strong{display:block;color:var(--vp-pine);font-size:clamp(16px,1.65vw,22px);line-height:1.36;letter-spacing:-.04em}
@@ -44,7 +43,7 @@
 .vp-month{margin:20px auto 12px}
 .vp-month h3{font-size:clamp(19px,1.8vw,24px)}
 .vp-month button,.vp-x{width:44px;padding:0}
-.vp-month button:disabled{opacity:.38}
+.vp-month button:disabled,.vp-head button:disabled{opacity:.38}
 #vp-grid,.vp-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center;text-align:center}
 .vp-week{padding-block:8px;border-bottom:1px solid var(--vp-line);font-weight:800;font-size:15px;color:var(--vp-muted)}
 #vp-grid{margin:9px 0 16px;row-gap:2px}

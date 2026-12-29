@@ -99,32 +99,33 @@
 @media print{.shore-sea,.shore-index,.shore-play{display:none!important}}
 
 /* A window onto the same beach beside the practical questions. */
-.shore-faq{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,60fr);align-items:start;gap:clamp(38px,6vw,100px);padding-block:var(--section)}
+.shore-faq{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,60fr);align-items:center;gap:clamp(38px,6vw,100px);padding-block:clamp(22px,3vw,44px)}
 .shore-faq-title{text-align:center}
-.shore-faq-title h2{font-size:clamp(31px,3.3vw,46px);margin-bottom:clamp(22px,2.5vw,35px)}
+.shore-faq-title h2{font-size:clamp(31px,3.3vw,46px);margin-bottom:clamp(12px,1.6vw,22px)}
 .shore-window{display:block;margin-inline:auto;width:100%;max-width:420px}
 .shore-window :is(.window-sun,use[href="#cafe-star"]){transform-box:fill-box;transform-origin:center}
 .shore-answers{border-block-start:2px solid var(--ink)}
 .shore-answers details{border-bottom:1px solid var(--line)}
-.shore-answers summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;font-size:clamp(17px,1.5vw,20px);font-weight:800;line-height:1.5;list-style:none;text-wrap:pretty}
+.shore-answers summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:7px 0;font-size:clamp(16px,1.32vw,18px);font-weight:800;line-height:1.5;list-style:none;text-wrap:pretty}
 .shore-answers summary::-webkit-details-marker{display:none}
 .shore-answers summary:focus-visible{border-radius:6px;outline-offset:1px}
-.shore-answers summary:after{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(currentColor 0 0) center/16px 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 16px no-repeat,var(--sky)}
+.shore-answers summary:after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(currentColor 0 0) center/14px 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 14px no-repeat,var(--sky)}
 .shore-answers [open] summary{color:#006961}
-.shore-answers [open] summary:after{background-size:16px 2px,2px 0;background-color:var(--sun);color:var(--ink)}
-.shore-answers details p{color:#344f63;margin:6px 50px 25px 0;line-height:1.75}
+.shore-answers [open] summary:after{background-size:14px 2px,2px 0;background-color:var(--sun);color:var(--ink)}
+.shore-answers details p{color:#344f63;margin:0 40px 11px 0;font-size:15px;line-height:1.55}
 @media(hover:hover){.shore-answers summary:hover{color:#006961}.shore-answers details:not([open]) summary:hover:after{background-color:#b9f1ed}}
-@media(min-width:791px) and (min-height:620px){
- .shore-faq-title{position:sticky;top:136px}
- .shore-window{max-height:calc(100vh - 245px)}
+@media(min-width:791px){
+ .shore-answers:has(details[open]) summary{padding-block:6px;min-height:44px}
+ .shore-window{max-height:min(366px,54svh)}
 }
 @media(max-width:790px){
- .shore-faq{grid-template-columns:minmax(0,1fr);gap:12px;max-width:550px;padding-block:38px 50px}
- .shore-faq-title h2{margin-bottom:16px}
- .shore-window{width:min(65%,222px)}
- .shore-answers summary{padding-block:15px;gap:12px;font-size:16px;scroll-margin-top:16px}
- .shore-answers summary:after{width:32px;height:32px}
- .shore-answers details p{margin:6px 0 20px;font-size:16px}
+ .shore-faq{grid-template-columns:minmax(0,1fr);gap:12px;max-width:550px;padding-block:18px 26px}
+ .shore-faq-title{display:flex;justify-content:space-between;align-items:center;gap:10px}
+ .shore-faq-title h2{font-size:clamp(24px,6.5vw,31px);margin:0}
+ .shore-window{width:min(30%,106px);margin:0}
+ .shore-answers summary{padding-block:6px;gap:9px;font-size:clamp(14px,3.95vw,16px);scroll-margin-top:16px}
+ .shore-answers summary:after{width:28px;height:28px}
+ .shore-answers details p{margin:1px 0 14px;font-size:15px}
 }
 @media(prefers-reduced-motion:no-preference){
  body:not(:has(.udo-motion.udo-start)) .shore-answers [open] p{animation:answer-in .24s ease-out}

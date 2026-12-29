@@ -19,7 +19,11 @@ function checkPreview(w) {
   assert.equal(action.textContent.trim(),'예약하기');
   assert(!action.hidden && !q('#vp-terms').hidden);
   assert.match(q('.vp-flow').textContent,/1,000원 결제.*예약금 자동 취소.*할인가만 결제/s);
-  for(const id of ['#vp-advance','#vp-today'])assert.match(q(id).textContent,/할인/);
+  assert.match(q('.vp-intro').textContent,/전날 24:00 마감.*한국 시간.*1,000원 결제 승인/);
+  assert.match(q('.vp-rates').textContent,/기본 15% 할인.*총 20% 할인/s);
+  assert(!q('[data-quick="0"]'));
+  assert(q('[aria-current="date"]').disabled);
+  assert.match(q('#vp-result').textContent,/12월 29일.*24:00/);
   const checkTerms=(parent,rate,due)=>{
     assert.match(q(parent+' .vp-refund').textContent,/예약금 1,000원은 자동 취소/);
     assert.match(q(parent).textContent,/미방문·미사용 시에도 예약금은 100% 환불/);
@@ -38,26 +42,32 @@ function checkPreview(w) {
   checkTerms('#vp-summary',20,'5,200');
   q('.vp-x').click();
   assert(!dialog.open);
-  q('[data-quick="0"]').click();
-  assert.deepEqual(rates(),['15%','10%','15%']);
-  assert.match(q('#vp-result').textContent,/10:00/);
-  checkTerms('#vp-terms',15,'5,525');
-  at('09:00');
+  q('[data-quick="2"]').click();
+  assert.match(q('#vp-result').textContent,/12월 31일.*12월 30일.*24:00/);
+  at('23:59');
+  q('[data-quick="1"]').click();
   action.click();
-  checkTerms('#vp-terms',10,'5,850');
-  checkTerms('#vp-summary',10,'5,850');
-  at('14:30');
+  assert.match(q('#vp-summary').textContent,/12월 30일.*12월 29일.*24:00/);
+  checkTerms('#vp-summary',20,'5,200');
+  w.Date.now=()=>Date.parse('2026-12-29T15:00:00Z');
   w.dispatchEvent(new w.Event('pageshow'));
   assert(!q('#vp-summary .vp-example') && q('.vp-disabled').hidden);
+  assert.match(q('#vp-summary').textContent,/마감.*당일/);
+  assert(q('[data-day="2026-12-30"]').disabled);
+  assert(!q('#vp-grid [aria-pressed=true]'));
   q('.vp-x').click();
-  q('[data-quick="0"]').click();
   assert(action.hidden && q('#vp-terms').hidden && !q('#vp-reset').hidden);
+  q('[data-quick="1"]').click();
+  assert(!action.hidden);
+  assert.match(q('#vp-result').textContent,/12월 31일/);
+  assert.deepEqual(rates(),['20%','15%','20%']);
 }
 
 for (const route of ['','menu/','story/','shop/','reservation/','visit/','reviews/']) {
   const w=new JSDOM(read(route+'index.html'),{runScripts:'outside-only'}).window;
   const d=w.document, q=s=>d.querySelector(s);
   assert.doesNotMatch(d.documentElement.outerHTML,/AI(?:로)?\s*연출|연출 이미지/);
+  assert.doesNotMatch(q('#main').textContent,/소품\s*더\s*보기|당일권|당일 구매|10~15%|2시간 후/);
   assert.equal(d.querySelectorAll('.directions').length,1);
   assert.equal(q('#directions-address').textContent,'제주시 우도면 우도해안길 810');
   assert.equal(q('.directions a').href,'https://map.naver.com/p/entry/place/1497457696');
@@ -92,7 +102,7 @@ for (const route of ['','menu/','story/','shop/','reservation/','visit/','review
     assert(!d.body.textContent.includes('이미 낸 예약금'));
   } else {
     const offer=q('.pass-strip').textContent.replace(/\s+/g,'');
-    for(const detail of ['20%', '1,000원', '100%', '환불', '아이스크림', '음료']) {
+    for(const detail of ['전날24:00마감', '20%', '1,000원', '100%', '환불', '아이스크림', '음료']) {
       assert(offer.includes(detail),route+' offer missing '+detail);
     }
     assert.match(offer,/미방문|방문하지않아도|안오셔도/);
