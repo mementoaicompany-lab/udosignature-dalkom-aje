@@ -5,7 +5,7 @@ from html import escape as e
 from pathlib import Path
 from shop import CATALOG, product_list, tiles
 
-nav_items=[('/','홈'),('/reservation/','메뉴·예약'),('/shop/','온라인샵'),('/visit/','오시는 길')]
+nav_items=[('/','홈'),('/reservation/','메뉴·예약'),('/shop/','온라인샵'),('/visit/','오시는 길'),('/reviews/','리뷰')]
 logo='<img src="/assets/dalkom-face.png" width="292" height="293" alt="달콤아재 얼굴 로고"><b>달콤아재</b>'
 
 FILM_BUTTON='''<button type="button" class="flavor-film" hidden>
@@ -125,4 +125,6 @@ def prepare(source,route,public,picture):
         return source.replace('{{MAGNETS}}',tiles(picture)),['shop.css','magnet-fan.css'],['magnet-fan.js']
     if route=='visit/':
         return source,['shore.css'],['shore.js']
+    if route=='reviews/':
+        return source,['reviews.css'],['reviews.js']
     return source,[],[]

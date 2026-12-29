@@ -5,6 +5,7 @@ import re
 import shutil
 from html import escape
 from pathlib import Path
+from blog_feed import blog_feed
 from island_family import family
 from shop import bag_lines
 from urllib.parse import urlparse
@@ -86,8 +87,12 @@ def render(route,page):
     if questions:
         entities.append({'@type':'FAQPage','@id':canonical+'#questions','inLanguage':'ko-KR','isPartOf':{'@id':canonical+'#webpage'},
             'mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in questions]})
-        faq='<section class="wrap questions" id="questions"><h2>자주 묻는 질문</h2><div>'+''.join(
-             f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in questions)+'</div></section>'
+        group=' name="shore-help"' if route=='visit/' else ''
+        rows=''.join(f'<details{group}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in questions)
+        if route=='visit/':
+            faq=html('shore-faq.html').replace('{{ANSWERS}}',rows)
+        else:
+            faq='<section class="wrap questions" id="questions"><h2>자주 묻는 질문</h2><div>'+rows+'</div></section>'
     graph=js({'@context':'https://schema.org','@graph':[website,webpage,org,*entities]})
     policy=C['visitPolicy']
     maximum=policy['advance']+policy['bonus']
@@ -109,6 +114,10 @@ def render(route,page):
     elif not page.get('noindex'):
         source=html('offer.html')+source.replace('{{BRAND_STORY}}',html('brand-story.html'))
     body,styles,scripts=prepare(source,route,PUBLIC,picture)
+    if route=='reviews/':
+        body=body.replace('<!--BLOG_FEED-->',blog_feed('달콤아재',asset('blog-posts.json')))
+        styles.append('blog.css')
+        scripts.append('blog.js')
     for key,value in {**policy, 'maximum':maximum, 'amount':format(policy['deposit'],',')}.items():
         body=body.replace('@@'+key+'@@',str(value))
     assert '@@' not in body, route

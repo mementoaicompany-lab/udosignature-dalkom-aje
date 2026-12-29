@@ -38,8 +38,16 @@
     while(closed.has(date)) date=dayAt(date,1);
     return date;
   }
+  // Use the first usable time for the illustration. The original deposit is
+  // cancelled separately and never enters the price of the order.
+  function exampleBill(price, quote) {
+    const slot=quote.slots?.find(s=>s.available);
+    if(!slot || !Number.isInteger(price) || price<=0)return null;
+    const {name,rate}=slot;
+    return {name,rate,due:price-Math.floor(price*rate/100)};
+  }
   if(typeof module==='object' && module.exports && typeof document==='undefined') {
-    module.exports={nowKst,benefits,firstAdvance,dayAt};
+    module.exports={nowKst,benefits,firstAdvance,dayAt,exampleBill};
     return;
   }
   const root=document.getElementById('visit-pass');
@@ -54,13 +62,13 @@
   let selected=firstAdvance(now.day,config.closures);
   let month=selected.slice(0,7);
   let quote;
-  const deposit=won(p.deposit);
-  const terms='예약금 <b>'+deposit+'</b>은 매장에서 할인 후 한 번 차감해요.<br><strong>방문하지 않거나 할인권을 쓰지 않으면 예약금을 전액 돌려드려요.</strong>';
+  const item=JSON.parse(document.getElementById('menu-data')?.textContent||'null')?.menu?.items?.find(s=>s.id==='peanut');
+  const terms=q('#vp-terms');
+  const example=q('.vp-example');
   q('#vp-hours').textContent=config.hours;
   q('#vp-advance').textContent=p.advance+'~'+(p.advance+p.bonus)+'% 할인';
   const todayRate=p.sameDay+'~'+(p.sameDay+p.bonus)+'% 할인';
-  q('#vp-deposit').textContent='예약금 '+deposit;
-  q('.vp-benefits').hidden=false;
+  q('.vp-rates').hidden=false;
   q('#vp-policy').textContent='얼리타임은 '+p.earlyEnd+' 전, 레이트타임은 '+p.lateStart+'부터예요. 당일권은 결제 승인 '+p.waitHours+'시간 후부터 이용할 수 있어요.';
   function clock(){
     const time=q('#vp-now');
@@ -112,15 +120,29 @@
     q('#vp-today').textContent=closed && selected===now.day ? '오늘 이용 불가' : todayRate;
     q('#vp-check').hidden=closed;
     q('#vp-reset').hidden=!closed;
-    q('#vp-terms').hidden=closed;
+    terms.hidden=closed;
+    const bill=exampleBill(item?.price,quote);
+    example.hidden=!bill;
+    if(bill){
+      q('.vp-product').textContent=item.name;
+      q('.vp-price').textContent=won(item.price);
+      q('.vp-period').textContent=bill.name;
+      q('.vp-saving').textContent=bill.rate+'% 할인';
+      q('.vp-pay').textContent=won(bill.due);
+    }
     q('#vp-result').innerHTML='<h2>'+visitLabel()+' 방문</h2>'+benefitDetails();
     if(dialog.open) summary();
   }
   function summary() {
     q('.vp-disabled').hidden=!!quote.error;
     q('#vp-summary').innerHTML='<h3>'+visitLabel()+'</h3>'+benefitDetails()+(quote.error?'':
-      '<p>아이스크림과 음료를 주문할 때 직원에게 할인권을 보여 주세요. 사용을 확정한 시각에 따라 할인율이 정해져요.</p>'+
-      '<p>다른 할인과 함께 쓸 수 없어요. 미사용 할인권은 직접 취소할 수 있어요.</p><p>'+terms+'</p>');
+      '<p>주문할 때 할인권을 보여 주세요. 사용 시각에 따라 아이스크림과 음료를 할인해 드려요.</p>'+
+      '<p>다른 할인과 함께 쓸 수 없어요.</p>');
+    if(!quote.error){
+      const copy=terms.cloneNode(true);
+      copy.removeAttribute('id');
+      q('#vp-summary').append(copy);
+    }
   }
   function selectDay(day, focus) {
     selected=day;
@@ -170,17 +192,16 @@
   clock();
   calendar();
   renderQuote();
-  // Start the two little chimes when the guarantee comes into view, including
-  // on phones where the date picker occupies the first screen.
-  const promise=q('.vp-promise');
-  const bellObserver = 'IntersectionObserver' in window ? new IntersectionObserver(
-    ([entry])=>promise.classList.toggle('vp-ringing',entry.isIntersecting),
-    {threshold:.5}
-  ) : null;
-  if(bellObserver)bellObserver.observe(promise);
-  else promise.classList.add('vp-ringing');
+  // Each illustration plays on entering the viewport. All prices stay visible.
+  const observer='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+    for(const entry of entries)entry.target.classList.toggle('vp-playing',entry.intersectionRatio>=.5);
+  },{threshold:.5}) : null;
+  for(const section of [q('.vp-flow'),terms]){
+    if(observer)observer.observe(section);
+    else section.classList.add('vp-playing');
+  }
   const timer=window.setInterval(()=>{if(!document.hidden)tick();},10000);
   document.addEventListener('visibilitychange',tick,options);
   window.addEventListener('pageshow',tick,options);
-  window.udoPage?.dispose(()=>{controller.abort();bellObserver?.disconnect();clearInterval(timer);if(dialog.open)dialog.close();});
+  window.udoPage?.dispose(()=>{controller.abort();observer?.disconnect();clearInterval(timer);if(dialog.open)dialog.close();});
 })();

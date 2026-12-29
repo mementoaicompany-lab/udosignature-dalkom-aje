@@ -84,6 +84,10 @@ assert guide['magnetShop']['onlineOrders'] is False
 assert guide['visitPass']['onlineReservations'] is False and guide['visitPass']['policy']==C['visitPolicy']
 for path in [R/'docs/guide.json', *(R/'docs').rglob('*.html'), R/'docs/assets/menu.js']:
  body=re.sub(r'<nav class="udo-route"[^>]*>.*?</nav>', '',path.read_text(), flags=re.S)
+ if path==R/'docs/reviews/index.html':
+  # Naver authors may name other businesses in their own titles.
+  body,n=re.subn(r'<a class="blog-entry" href="https://blog\.naver\.com/[\w.-]+/\d+" target="_blank" rel="noopener noreferrer nofollow">.*?</a>','',body)
+  assert n==10,'Latest attributed blog links'
  assert not re.search(r'코코나라|섬소나이|훈데르트|우도 시그니처|종이 쿠폰|smartstore[.]naver[.]com|withPaperCoupon',body),path
 
 # Keep priced anchors readable on both routes without the old per-item actions.

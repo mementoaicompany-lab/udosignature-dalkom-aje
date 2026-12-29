@@ -61,7 +61,7 @@ for (const link of ['.bag-link', '.shelf-bag']) {
   home.click('#bag-close'); assert(!home.q('.gift-drawer').open);
 }
 home.w.close();
-for (const route of ['menu/', 'story/', 'visit/', 'privacy/', '404.html']) {
+for (const route of ['menu/', 'story/', 'visit/', 'reviews/', 'privacy/', '404.html']) {
   const f = fixture(route,saved);f.sum(3,41000);f.w.close();
 }
 const f = fixture('shop/',saved);
@@ -96,4 +96,4 @@ denied.click(pick('resin')+'[data-plus]');denied.sum(2,30000);
 denied.click('#bag-reset');denied.sum(0,0);
 assert.match(denied.q('#bag-storage').textContent,/사라질/);
 denied.w.close();
-console.log('Cart PASS: 7 pages, 9 SKUs, subtotal, receipt controls, drawer, removal/undo, storage denial, invalid lines, shipping preview and order lock');
+console.log('Cart PASS: 8 pages, 9 SKUs, subtotal, receipt controls, drawer, removal/undo, storage denial, invalid lines, shipping preview and order lock');

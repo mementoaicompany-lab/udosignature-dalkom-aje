@@ -5,7 +5,7 @@
   if (!window.fetch || !window.AbortController || !history.pushState || window.udoPage) return;
   const routes = {
     coco: /^\/(?:(?:udo-electric-car|udo-scooter|udo-ferry|customer-guide|location|faq|refund|privacy)\/)?$/,
-    cafe: /^\/(?:(?:reservation|menu|story|shop|visit|privacy)\/)?$/,
+    cafe: /^\/(?:(?:reservation|menu|story|shop|visit|reviews|privacy)\/)?$/,
     ferry: /^\/(?:(?:en|ja|ms|zh-hk|zh-tw)\/)?(?:(?:about|fares|timetable|weather|vehicle|seongsan-port|jongdal-port)\/)?$/
   };
   const entry = document.currentScript.getAttribute('src');
@@ -36,7 +36,7 @@
   let scope = page(true);
   const keep = /^\/(?:assets\/(?:route|visitor-count|island-family)|ferry-status)\.js(?:\?|$)/;
   // Only run local category entry points. Never evaluate text from a response.
-  const allowed = /^\/(?:assets\/(?:site|island|basket|rental|drive|navigation|reveal|ferry|brand|menu|shop|scoops|reel|shore|magnet-fan|visit)|i18n|main|motion|journey|map\/start)\.js(?:\?v=[a-f0-9]+)?$/;
+  const allowed = /^\/(?:assets\/(?:site|island|blog|basket|rental|drive|navigation|reveal|ferry|brand|menu|shop|scoops|reel|shore|magnet-fan|visit|reviews)|i18n|main|motion|journey|map\/start)\.js(?:\?v=[a-f0-9]+)?$/;
   function scripts(next) {
     const items = [];
     // Inline UI modules on the first load execute before deferred scripts.

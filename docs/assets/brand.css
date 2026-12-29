@@ -68,6 +68,11 @@ main a:active,.mast a:active,button:active{transform:scale(.98)}
  .mast-bar .bag-link .lucide{display:none}
  .mast-bar .call{width:34px}
 }
+@media(max-width:319px){
+ .mast-bar .header-links .bag-link{padding-inline:5px}
+ .mast-bar .call{width:30px}
+ .mast-bar .header-links{gap:1px}
+}
 .store-day{margin:0;text-align:center;color:#823812;background:#ffefb9;padding:9px var(--gutter);font-size:14px;font-weight:800}
 
 /* The scalloped awning ties the real menu photos to the miniature storefront. */
@@ -432,12 +437,14 @@ footer .visitor-count .visitor-today,footer .visitor-today strong{color:var(--in
  .pass-date{gap:6px}
  .pass-date strong{min-height:42px;padding:8px 12px;min-width:140px}
 }
-@media(max-width:540px){
+@media(max-width:620px){
  html{scroll-padding-top:130px}
- .mast-bar nav{display:grid;grid-template-columns:.65fr 1.1fr 1.1fr 1fr;column-gap:3px}
+ .mast-bar nav{display:grid;grid-template-columns:.6fr 1.1fr 1.2fr 1fr .65fr;column-gap:3px}
  .mast-bar nav>a{flex-direction:column;min-height:64px;gap:2px;padding:0 0 4px;font-size:15px;line-height:1.35}
  .mast-bar nav>a:not(:has(span)){padding-bottom:27px}
  .pass-spark,.shop-local{padding:3px 6px;min-height:21px;border-radius:6px;font-size:11px}
+}
+@media(max-width:540px){
  .pass-promise small{font-size:13px}
  .pass-promise strong{letter-spacing:-.045em}
  .pass-strip>.wrap{gap:16px clamp(12px,4vw,19px)}

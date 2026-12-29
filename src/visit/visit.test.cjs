@@ -1,6 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {nowKst,benefits,firstAdvance,dayAt}=require('./visit.js');
+const {nowKst,benefits,firstAdvance,dayAt,exampleBill}=require('./visit.js');
 const {hours,visitPolicy:policy}=require('../../site.config.json');
 const cfg={hours,policy,closures:[]};
 const now=hhmmss=>nowKst(Date.parse('2026-12-29T'+hhmmss+'+09:00'));
@@ -27,6 +27,15 @@ test('same day two-hour window and limits',()=>{
   assert.ok(today('14:30:00').error);
   assert.ok(today('15:00:00',{...cfg,hours:'09:00–17:00'}).error);
   assert.ok(today('23:59:59').error);
+});
+test('store price uses the first usable discount, independent of deposit',()=>{
+  const advance=benefits(dayAt(day,1),now('23:59:59'),cfg);
+  assert.deepEqual(exampleBill(6500,advance),{name:'얼리타임',rate:20,due:5200});
+  assert.deepEqual(exampleBill(6500,today('09:00:00')),{name:'일반 시간',rate:10,due:5850});
+  assert.deepEqual(exampleBill(6500,today('13:00:00')),{name:'레이트타임',rate:15,due:5525});
+  assert.equal(exampleBill(500,today('08:00:00')).due,425);
+  assert.equal(exampleBill(6500,today('14:30:00')),null);
+  assert.equal(exampleBill(undefined,advance),null);
 });
 test('departure cancellation, shop closure and past days',()=>{
   assert.match(today('09:00:00',{...cfg,closures:[{date:day,reason:'결항'}]}).error,/결항/);

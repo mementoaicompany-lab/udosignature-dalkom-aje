@@ -1,0 +1,94 @@
+<section class="visitor-board" id="reviews" aria-labelledby="blog-title" tabindex="-1">
+  <div class="wrap">
+    <!--BLOG_FEED-->
+    <div class="visitor-cover" id="guest-book" tabindex="-1">
+      <div class="visitor-intro">
+        <h2 id="reviews-title">달콤아재 <em>이용 후기</em></h2>
+        <p>우도에서 맛본 한 컵, 어떠셨나요?<br>어떤 맛을 고를지 고민하는 분께 들려주세요.</p>
+        <button type="button" class="visitor-primary" id="visitor-write" aria-haspopup="dialog" aria-controls="visitor-dialog" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 21h9M3 21l1-5L17 3q2-2 4 0t0 4L8 20zM15 5l4 4"/></svg>후기 쓰기
+        </button>
+      </div>
+      <div class="visitor-album" aria-hidden="true">
+        {{IMG:menu-peanut.webp|우도땅콩 아이스크림과 바삭한 쌀과자}}
+        {{IMG:menu-hallabong.webp|한라봉 아이스크림과 우도 모양 쿠키}}
+        <svg class="visitor-post" viewBox="0 0 144 124" aria-hidden="true">
+          <g transform="rotate(-10 70 60)" fill="none" stroke="#073870" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+            <path fill="#83d7d1" d="M23 75v-40q0-15 16-15h65q16 0 16 15v40q0 15-16 15H69L48 108q-6 4-6-3V90h-3q-16 0-16-15Z"/>
+            <path fill="#fffaf3" d="M18 69V29q0-15 16-15h65q16 0 16 15v40q0 15-16 15H64L43 102q-6 4-6-3V84h-3Q18 84 18 69Z"/>
+            <path stroke-width="6" d="M49 41v5m35-5v5"/>
+            <path stroke-width="4" d="M52 58q15 15 29 0"/>
+            <path stroke="#f7a4b3" stroke-width="8" d="M34 52h5m55 0h5"/>
+            <path fill="#ffda66" d="m110 67 8 13 15 2-10 12 2 15-15-7-14 7 2-15-10-12 15-2Z"/>
+          </g>
+          <path d="m12 6 2 9 9 3-9 2-2 9-3-9-9-2 9-3Zm117 22 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z" fill="#057a76"/>
+        </svg>
+      </div>
+    </div>
+    <div class="visitor-layout">
+      <section class="visitor-feed" aria-labelledby="visitor-heading">
+        <div class="visitor-stats">
+          <h2 id="visitor-heading">여행자들의 이야기</h2>
+          <div class="visitor-meta" id="visitor-summary" hidden>
+            <strong><span aria-hidden="true">★</span> <span id="visitor-average"></span></strong>
+            <span id="visitor-count"></span>
+          </div>
+        </div>
+        <div id="visitor-items"></div>
+        <p id="visitor-message" role="status"></p>
+        <button type="button" id="visitor-more" hidden>후기 더 보기</button>
+        <noscript>후기를 보고 쓰려면 자바스크립트를 켜 주세요.</noscript>
+      </section>
+      <aside class="visitor-other" aria-labelledby="visitor-other-title">
+        <h2 id="visitor-other-title">네이버에서 더 보기</h2>
+        <a href="https://m.place.naver.com/restaurant/1497457696/review/visitor" aria-label="플레이스 방문자 리뷰 (새 창)" target="_blank" rel="noopener noreferrer">
+          [[icon:map-pin]] 플레이스 방문자 리뷰 [[icon:arrow-up-right]]
+        </a>
+      </aside>
+    </div>
+  </div>
+  <dialog id="visitor-dialog" aria-labelledby="visitor-title" aria-describedby="visitor-help">
+    <div class="visitor-top">
+      <h3 id="visitor-title" tabindex="-1" autofocus>달콤아재 후기 쓰기</h3>
+      <button type="button" aria-label="후기 창 닫기" id="visitor-close">[[icon:x]]</button>
+    </div>
+    <p id="visitor-help">보내 주신 후기는 매장에서 확인하고 승인한 뒤 공개해요.</p>
+    <form method="dialog" id="dalkom-review-form" autocomplete="off">
+      <fieldset class="visitor-rating">
+        <legend>별점을 선택해 주세요</legend>
+        <div class="visitor-stars">
+          <label><input required type="radio" name="rating" value="1" aria-label="1점"><span></span></label>
+          <label><input required type="radio" name="rating" value="2" aria-label="2점"><span></span></label>
+          <label><input required type="radio" name="rating" value="3" aria-label="3점"><span></span></label>
+          <label><input required type="radio" name="rating" value="4" aria-label="4점"><span></span></label>
+          <label><input required type="radio" name="rating" value="5" aria-label="5점"><span></span></label>
+        </div>
+      </fieldset>
+      <div class="visitor-fields">
+        <label>메뉴<select required name="menu">
+          <option value="">메뉴 선택</option><option value="peanut">우도땅콩 아이스크림</option>
+          <option value="hallabong">한라봉 아이스크림</option><option value="latte">우도 땅콩크림 라떼</option>
+          <option value="other">여러 메뉴·기타</option>
+        </select></label>
+        <label>별명<input required name="nickname" type="text" placeholder="최대 16자" maxlength="16"></label>
+      </div>
+      <label class="visitor-story">이용 후기 <small id="visitor-length">0 / 1,000자</small>
+        <textarea required name="body" minlength="10" maxlength="1000" rows="4" placeholder="어떤 맛이 기억에 남았나요? 10자 이상 적어 주세요." aria-describedby="visitor-privacy"></textarea>
+      </label>
+      <p id="visitor-privacy">실명, 연락처, 예약번호 등 개인정보는 적지 마세요.</p>
+      <input hidden type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="visitor-consent"><input required type="checkbox" name="consent">
+        <span>별명, 메뉴, 별점, 후기와 작성일을 검토·게시 목적으로 삭제할 때까지 보관하고 공개하는 데 동의해요.</span>
+      </label>
+      <a href="/privacy/#guest-reviews" target="_blank" rel="noopener noreferrer">개인정보 안내와 삭제 요청 [[icon:arrow-up-right]]</a>
+      <p id="visitor-error" role="alert"></p>
+      <button type="submit" id="visitor-send" class="visitor-primary">후기 보내기 [[icon:arrow-right]]</button>
+    </form>
+    <div id="visitor-done" hidden>
+      <span aria-hidden="true">[[icon:check]]</span>
+      <h4 tabindex="-1">후기를 받았어요</h4>
+      <p>달콤아재에서의 추억을 나눠 주셔서 고맙습니다.<br>매장에서 확인하고 승인한 뒤 공개할게요.</p>
+      <button type="button" id="visitor-ack" class="visitor-primary">확인</button>
+    </div>
+  </dialog>
+</section>

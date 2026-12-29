@@ -25,6 +25,7 @@ external_links={
  BASE,'tel:'+C['phone'],C['map'],'https://blog.naver.com/dalcomajae',
  json.loads((R/'menu.json').read_text())['source'],
  'https://m.place.naver.com/restaurant/1497457696/home',
+ 'https://m.place.naver.com/restaurant/1497457696/review/visitor',
  'https://www.kogl.or.kr/recommend/recommendDivView.do?division=video&recommendIdx=61461',
  'https://www.kogl.or.kr/info/licenseType1.do',
  *(day['source'] for day in C['closures'])
@@ -51,6 +52,8 @@ for route,m in meta.items():
  check(s.count('id="cart-count"')==1 and 'href="/shop/#basket"' in s,route+': basket link')
  check('id="shop-order" disabled' in s and '배송비 미정' in s,route+': shipping order lock')
  check('id="gift-catalog"' in s and '/assets/shop.js?v=' in s,route+': catalog missing')
+ for marker in ('id="dalkom-review-form"','id="visitor-dialog"','/assets/reviews.js?v=','/assets/reviews.css?v=','https://m.place.naver.com/restaurant/1497457696/review/visitor'):
+  check(s.count(marker)==int(route=='reviews/'),route+': review isolation '+marker)
  in_route=False
  for t,a in p.tags:
   if t=='/nav':in_route=False
@@ -61,7 +64,10 @@ for route,m in meta.items():
    href=a.get('href','')
    u=urlparse(href)
    if u.scheme or u.netloc:
-    check(href in (family_links if in_route else external_links),route+': unknown external link '+href)
+    blog_link=route=='reviews/' and not in_route and a.get('target')=='_blank' and 'noopener' in a.get('rel','').split() and (
+     re.fullmatch(r'https://blog\.naver\.com/[\w.-]+/\d+',href) or
+     unquote(href)=='https://search.naver.com/search.naver?where=blog&query=우도 달콤아재&nso=so:dd,p:all,')
+    check(blog_link or href in (family_links if in_route else external_links),route+': unknown external link '+href)
   if t=='video':
    film=a.get('data-film','')
    expected=route=='' and film=='/assets/dalkom-30.mp4' and a.get('data-portrait')=='https://guide.udosignature.com/dalkom/hello-udo.mp4' and 'loop' in a or route=='story/' and film=='/assets/roast.mp4'
@@ -97,6 +103,13 @@ for f in (D/'assets').glob('*.js'):
   check('if-match' in text and 'host === HOSTS[site]' in text,'Visitor concurrency and host checks')
   continue
  body=f.read_text()
+ if f.name=='reviews.js':
+  # A guest may submit only a consented review to the moderation queue.
+  check(body.count("method:'POST'")==1 and body.count('fetch(')==1 and
+        "const endpoint = 'https://feedback.udosignature.com/dalkom/reviews';" in body and
+        'await request(endpoint, {' in body and "data.status !== 'pending'" in body and
+        'form.reportValidity()' in body and 'innerHTML' not in body,'Unexpected review transport')
+  body=body.replace("method:'POST'",'')
  if f.name=='shop.js':
   # Sole exception for the local, quantity-only cart. It has no network permission.
   allowed='window.localStorage.setItem(storageKey, JSON.stringify(quantities))'

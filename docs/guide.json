@@ -23,7 +23,7 @@
     "url": "https://dalkom-aje.udosignature.com/reservation/",
     "onlineReservations": false,
     "policy": {
-      "version": "dalkom-visit-1",
+      "version": "dalkom-visit-2",
       "deposit": 1000,
       "advance": 15,
       "sameDay": 10,
@@ -169,6 +169,10 @@
     {
       "name": "온라인샵",
       "url": "https://dalkom-aje.udosignature.com/shop/"
+    },
+    {
+      "name": "리뷰",
+      "url": "https://dalkom-aje.udosignature.com/reviews/"
     }
   ]
 }

@@ -18,24 +18,43 @@ function checkPreview(w) {
   assert(!q('.vp-ticket img,#visit-pass form'));
   assert.equal(action.textContent.trim(),'예약하기');
   assert(!action.hidden && !q('#vp-terms').hidden);
-  assert.match(q('#vp-terms').textContent,/1,000원/);
-  assert.match(q('#vp-terms .vp-refund').textContent,/미방문.*100%\s*환불/s);
+  assert.match(q('.vp-flow').textContent,/1,000원 결제.*예약금 자동 취소.*할인가만 결제/s);
+  for(const id of ['#vp-advance','#vp-today'])assert.match(q(id).textContent,/할인/);
+  const checkTerms=(parent,rate,due)=>{
+    assert.match(q(parent+' .vp-refund').textContent,/예약금 1,000원은 자동 취소/);
+    assert.match(q(parent).textContent,/미방문·미사용 시에도 예약금은 100% 환불/);
+    assert.doesNotMatch(q(parent).textContent,/차감|빼고|빼 드려요/);
+    assert(!q(parent+' .vp-example').hidden);
+    assert.equal(q(parent+' .vp-price').textContent,'6,500원');
+    assert.equal(q(parent+' .vp-saving').textContent,rate+'% 할인');
+    assert.equal(q(parent+' .vp-pay').textContent,due+'원');
+  };
+  checkTerms('#vp-terms',20,'5,200');
   assert.match(q('#vp-preview').textContent,/미리보기/);
   assert.deepEqual(rates(),['20%','15%','20%']);
   action.click();
   assert(dialog.open && q('.vp-disabled').disabled);
   assert.match(q('#vp-summary').textContent,/12월 30일/);
+  checkTerms('#vp-summary',20,'5,200');
   q('.vp-x').click();
   assert(!dialog.open);
   q('[data-quick="0"]').click();
   assert.deepEqual(rates(),['15%','10%','15%']);
   assert.match(q('#vp-result').textContent,/10:00/);
+  checkTerms('#vp-terms',15,'5,525');
+  at('09:00');
+  action.click();
+  checkTerms('#vp-terms',10,'5,850');
+  checkTerms('#vp-summary',10,'5,850');
   at('14:30');
+  w.dispatchEvent(new w.Event('pageshow'));
+  assert(!q('#vp-summary .vp-example') && q('.vp-disabled').hidden);
+  q('.vp-x').click();
   q('[data-quick="0"]').click();
   assert(action.hidden && q('#vp-terms').hidden && !q('#vp-reset').hidden);
 }
 
-for (const route of ['','menu/','story/','shop/','reservation/','visit/']) {
+for (const route of ['','menu/','story/','shop/','reservation/','visit/','reviews/']) {
   const w=new JSDOM(read(route+'index.html'),{runScripts:'outside-only'}).window;
   const d=w.document, q=s=>d.querySelector(s);
   assert.doesNotMatch(d.documentElement.outerHTML,/AI(?:로)?\s*연출|연출 이미지/);
@@ -49,7 +68,7 @@ for (const route of ['','menu/','story/','shop/','reservation/','visit/']) {
     assert.equal(d.querySelectorAll('.shore-index button').length,4);
     assert.deepEqual([...d.querySelectorAll('#shore-scenes video')].map(v=>v.dataset.film),['/assets/shore-deck.mp4','/assets/shore-window.mp4']);
   }
-  assert.deepEqual([...d.querySelectorAll('#site-nav a')].map(n=>n.getAttribute('href')),['/','/reservation/#visit-pass','/shop/','/visit/']);
+  assert.deepEqual([...d.querySelectorAll('#site-nav a')].map(n=>n.getAttribute('href')),['/','/reservation/#visit-pass','/shop/','/visit/','/reviews/']);
   assert.equal(d.querySelectorAll('#site-nav [aria-current]').length,1);
   assert(q('.pass-spark').textContent.includes('20%'));
   assert.match(q('#site-nav a[href="/shop/"]').textContent,/매장|오프라인/);
@@ -104,4 +123,4 @@ for (const route of ['','menu/','story/','shop/','reservation/','visit/']) {
   }
   w.close();
 }
-console.log('Storefront · 6 routes, shop badge, offer, visit preview, checkout lock, autoplay and pause OK');
+console.log('Storefront · 7 routes, shop badge, offer, visit preview, checkout lock, autoplay and pause OK');

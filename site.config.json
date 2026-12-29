@@ -31,7 +31,7 @@
   "icon": "dalkom-face.png",
   "displayFont": "ScoopTitle-Regular.woff2",
   "visitPolicy": {
-    "version": "dalkom-visit-1",
+    "version": "dalkom-visit-2",
     "deposit": 1000,
     "advance": 15,
     "sameDay": 10,

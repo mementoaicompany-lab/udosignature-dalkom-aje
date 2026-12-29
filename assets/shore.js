@@ -104,3 +104,26 @@
   });
   sync();
 })();
+
+// Native disclosure keeps keyboard and no-script access to the same answers.
+(() => {
+  const panel = document.querySelector('.shore-faq');
+  if (!panel) return;
+  const scene = panel.querySelector('.shore-window');
+  const questions = panel.querySelectorAll('details');
+  const events = {signal: window.udoPage?.signal};
+  for (const question of questions) {
+    question.addEventListener('toggle', () => {
+      if (!question.open) return;
+      // Older browsers do not group disclosures with the name attribute.
+      for (const item of questions) if (item !== question && item.open) item.open = false;
+      // Closing an answer above this one can put it under the sticky mast.
+      const top = document.querySelector('.mast').getBoundingClientRect().bottom;
+      if (question.getBoundingClientRect().top < top) question.scrollIntoView({block:'start'});
+      // Recompute the resting scene before starting the next short breeze.
+      scene.classList.remove('breeze');
+      if (scene.getBoundingClientRect().bottom <= top) return;
+      scene.classList.add('breeze');
+    }, events);
+  }
+})();

@@ -67,7 +67,7 @@
     const inBag = line.contains(source);
     if (inBag && !n) {
       const next = lines.querySelector('li:not([hidden]) [data-minus]');
-      (next || byId('more-gifts')).focus({preventScroll:true});
+      (next || bag).focus({preventScroll:true});
     } else if (!inBag) {
       if (!n) picker.querySelector('.gift-add').focus({preventScroll:true});
       else if (source.classList.contains('gift-add') || source.disabled) {
