@@ -62,7 +62,6 @@
   q('#vp-deposit').textContent='예약금 '+deposit;
   q('.vp-benefits').hidden=false;
   q('#vp-policy').textContent='얼리타임은 '+p.earlyEnd+' 전, 레이트타임은 '+p.lateStart+'부터예요. 당일권은 결제 승인 '+p.waitHours+'시간 후부터 이용할 수 있어요.';
-  q('#vp-terms').innerHTML=terms;
   function clock(){
     const time=q('#vp-now');
     time.dateTime=now.day+'T'+hm(now.minute)+'+09:00';
@@ -171,8 +170,17 @@
   clock();
   calendar();
   renderQuote();
+  // Start the two little chimes when the guarantee comes into view, including
+  // on phones where the date picker occupies the first screen.
+  const promise=q('.vp-promise');
+  const bellObserver = 'IntersectionObserver' in window ? new IntersectionObserver(
+    ([entry])=>promise.classList.toggle('vp-ringing',entry.isIntersecting),
+    {threshold:.5}
+  ) : null;
+  if(bellObserver)bellObserver.observe(promise);
+  else promise.classList.add('vp-ringing');
   const timer=window.setInterval(()=>{if(!document.hidden)tick();},10000);
   document.addEventListener('visibilitychange',tick,options);
   window.addEventListener('pageshow',tick,options);
-  window.udoPage?.dispose(()=>{controller.abort();clearInterval(timer);if(dialog.open)dialog.close();});
+  window.udoPage?.dispose(()=>{controller.abort();bellObserver?.disconnect();clearInterval(timer);if(dialog.open)dialog.close();});
 })();

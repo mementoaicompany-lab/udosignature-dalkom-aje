@@ -34,21 +34,33 @@
         <p class="vp-caption">배가 결항하면 쉬어요. 출발 전 영업 여부를 확인해 주세요.</p>
       </div>
       <div class="vp-ticket">
-        <div class="vp-art" aria-hidden="true">
-          <img src="/assets/scoop-peanut.webp" alt="우도땅콩 아이스크림 연출 예시" width="1024" height="1280">
-          <img class="vp-sticker" src="/assets/dalkom-face.png" alt="달콤아재" width="292" height="293">
-        </div>
         <div id="vp-result" aria-live="polite" aria-atomic="true"></div>
         <div class="vp-stub">
-          <p id="vp-terms"></p>
-          <button type="button" id="vp-check" hidden aria-haspopup="dialog">예약 내용 확인하기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="vp-terms" hidden>
+            <div class="vp-promise">
+              <svg viewBox="0 0 60 52" aria-hidden="true">
+                <g class="vp-bell">
+                  <circle cx="30" cy="10" r="3.5" fill="#fff2bf"/>
+                  <circle cx="30" cy="39" r="5" fill="#ee8121"/>
+                  <path d="M14 35c3-3 4-5 4-11a12 12 0 0 1 24 0c0 6 1 8 4 11Z" fill="#ffcc45"/>
+                  <path d="M22.5 24q0-5 5-7" stroke="#fff8d6" stroke-width="3"/>
+                  <rect x="12" y="34" width="36" height="5.5" rx="2.75" fill="#ffae31"/>
+                </g>
+                <path class="vp-star" d="M11 8Q12 15 18 16Q12 17 11 24Q10 17 4 16Q10 15 11 8Z"/>
+                <path class="vp-star" d="M49 10Q50 15 55 16Q50 17 49 22Q48 17 43 16Q48 15 49 10Z"/>
+              </svg>
+              <strong class="vp-refund">미방문도 <span>예약금 <b>100%</b> 환불</span></strong>
+            </div>
+            <p>할인가에서 예약금 <b>@@amount@@원</b>을 빼 드려요.<br>할인권을 쓰지 않아도 전액 돌려드려요.</p>
+          </div>
+          <button type="button" id="vp-check" hidden aria-haspopup="dialog" aria-controls="vp-dialog" aria-describedby="vp-preview">예약하기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
           <button type="button" id="vp-reset" hidden>다른 방문일 선택</button>
-          <small>지금은 예약과 결제가 진행되지 않아요.</small>
+          <small id="vp-preview">혜택 미리보기 · 실제 예약과 결제는 준비 중이에요.</small>
         </div>
       </div>
     </div>
     <section class="vp-rules" aria-labelledby="vp-before">
-      <div><h2 id="vp-before">방문 전 확인해 주세요</h2><a href="#prices">전체 메뉴와 가격 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div>
+      <div><h2 id="vp-before">방문 전 확인해 주세요</h2><a href="#prices">대표 메뉴와 가격 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div>
       <ul>
         <li id="vp-policy"></li>
         <li>직원이 할인권 사용을 확정한 시각을 기준으로 할인해요. 현장 일반 주문은 정상가예요.</li>

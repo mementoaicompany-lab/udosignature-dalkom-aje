@@ -54,14 +54,6 @@ def graph_entities(route,c,p,public):
     menu={'@type':'Menu','@id':base+'menu/#menu','url':base+'menu/','name':'달콤아재 메뉴',
           'hasMenuSection':[{'@type':'MenuSection','name':'수제 아이스크림','hasMenuItem':items[:2]},
                             {'@type':'MenuSection','name':'겨울 한정 음료','hasMenuItem':items[2:]}]}
-    other=[]
-    for item in public['menu']['extras']:
-        price={'@type':'Offer','price':item['price'],'priceCurrency':'KRW'}
-        if item.get('priceTo'):
-            price={'@type':'AggregateOffer','lowPrice':item['price'],'highPrice':item['priceTo'],'priceCurrency':'KRW'}
-        other.append({'@type':'MenuItem','@id':base+'menu/#'+item['id'],'name':item['name'],'offers':price,
-                      **({'description':item['note']} if item.get('note') else {})})
-    menu['hasMenuSection'].append({'@type':'MenuSection','name':'커피와 간식','hasMenuItem':other})
     shop['hasMenu']={'@id':menu['@id']}
     return shop,[menu],menu['@id']
 
@@ -83,7 +75,7 @@ def prepare(source,route,public,picture):
             ident=f' id="{item["id"]}"' if 'id' in item else ''
             rows.append(f'<div{ident}><dt>{e(item["name"])}{note}</dt><dd>{value}</dd></div>')
         return '<dl class="counter-list">'+''.join(rows)+'</dl>'
-    source=source.replace('{{EXTRAS}}',shelf('extras')).replace('{{GIFTS}}',shelf('souvenirs'))
+    source=source.replace('{{GIFTS}}',shelf('souvenirs'))
     source=source.replace('{{SOURCE}}',menu['source']).replace('{{CHECKED}}',menu['checkedAt'])
     if '{{MAGNET_FAN}}' in source:
         from magnet_fan import fan
@@ -105,18 +97,11 @@ def prepare(source,route,public,picture):
             unit='한 잔' if 'season' in item else '한 컵'
             extra='<p class="alias">우도땅콩라떼는 겨울에만 판매해요. 방문 전 판매 여부를 확인해 주세요.</p>' if route and 'season' in item else ''
             title=e(item['name'])
-            detail='<a class="menu-pass" href="/reservation/#visit-pass">방문일별 할인 보기 [[icon:arrow-right]]</a>'
             choices+=f'''<article id="{anchor}" class="flavor {item['id']}" data-item="{item['id']}">
             <figure>{picture(item["photo"],item["alt"],False)}<figcaption>AI 연출</figcaption></figure>
             <div class="recipe">{label}<h2 aria-label="{e(item['name'])}">{title}</h2><p class="words">{e(item['description'])}</p>{extra}
             <dl class="price"><dt>{unit}</dt><dd>{price:,}원</dd></dl>
-            <div class="tray">{detail}
-              <div class="share-taste" hidden>
-                <button type="button" class="link" data-share-taste="{item['id']}" aria-label="{e(item['name'])} 메뉴와 가격 복사" aria-describedby="{anchor}-copied">[[icon:copy]] 메뉴와 가격 복사</button>
-                <span id="{anchor}-copied" role="status"></span>
-                <textarea readonly rows="5" aria-label="{e(item['name'])} 공유 내용" hidden></textarea>
-              </div>
-            </div></div></article>'''
+</div></article>'''
         note=f'<p class="fine menu-note">{public["notice"]}</p>'
         ui=f'<div class="flavor-board"><div class="recipes">{choices}</div></div>{note}'
         source=source.replace('{{TASTE}}',ui)

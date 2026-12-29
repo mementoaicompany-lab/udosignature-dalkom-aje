@@ -46,6 +46,10 @@ def inline_ui(*names):
 def asset(name):
     path=D/'assets'/name
     return '/assets/'+name+'?v='+hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+# Use the same immutable font URL for the CSS rule and the preload.
+brand_css=D/'assets'/'brand.css'
+brand_css.write_text(re.sub(r'url\((fonts/[\w.-]+\.woff2)\)', lambda m:f'url({asset(m[1])})',brand_css.read_text()))
+
 def picture(name,alt,eager=False):
     w,h=IMAGES[name]
     priority='loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
@@ -95,11 +99,13 @@ def render(route,page):
         if href=='/reservation/':
             badge=f'<span class="pass-spark">최대 {maximum}%</span>'
             href+='#visit-pass'
+        elif href=='/shop/':
+            badge='<span class="shop-local"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M4 11v10h16V11M9 21v-6h6v6"/><path d="M2 8 5 3h14l3 5v1a3.3 3.3 0 0 1-6.6 0 3.4 3.4 0 0 1-6.8 0A3.3 3.3 0 0 1 2 9Z" fill="#ffdf74"/></svg>매장 판매</span>'
         nav+=f'<a href="{e(href)}"{current}>{e(label)}{badge}</a>'
     source=html(page['file'])
     if route=='reservation/':
         # One visit picker and one price list. Keep the old menu URLs readable.
-        source+=html('menu.html').split('{{MAGNET_FAN}}')[0].replace('{{SUNDAE}}','').replace('href="#gifts"','href="/shop/"')
+        source+=html('menu.html').split('{{MAGNET_FAN}}')[0].replace('{{SUNDAE}}','')
     elif not page.get('noindex'):
         source=html('offer.html')+source.replace('{{BRAND_STORY}}',html('brand-story.html'))
     body,styles,scripts=prepare(source,route,PUBLIC,picture)
@@ -107,13 +113,13 @@ def render(route,page):
         body=body.replace('@@'+key+'@@',str(value))
     assert '@@' not in body, route
     if not page.get('noindex'):
-        body+=faq+f'<p class="wrap signature-date">{C["name"]} · <time datetime="{date}">{date}</time> 수정</p>'
+        body+=faq
     content=html('layout.html').replace('{{BODY}}',body)
     drawer='' if route=='shop/' else '<dialog class="gift-drawer" aria-labelledby="basket-label">{{BASKET}}</dialog>'
     basket=html('basket.html').replace('{{BAG_LINES}}',bag_lines())
     content=content.replace('{{DRAWER}}',drawer).replace('{{BASKET}}',basket)
     for key,value in [('NAV',nav),('LOGO',logo),('VISITS',widget(C['visitorCounter']['site'],'/',route=='404.html')),
-                      ('MAP',C['map'])]:
+                      ('MAP',C['map']),('HOURS',e(C['hours']))]:
         content=content.replace('{{'+key+'}}',value)
     content=re.sub(r'\{\{IMG:([^|}]+)\|([^|}]+)(?:\|(eager))?\}\}',lambda m:picture(m[1],m[2],bool(m[3])),content)
     content=symbols(content)
@@ -149,7 +155,7 @@ def render(route,page):
 <meta property="og:image" content="{photo}"><meta property="og:image:type" content="{mime}"><meta property="og:image:width" content="{w}"><meta property="og:image:height" content="{h}">
 <meta property="og:image:alt" content="{e(alt)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{photo}"><meta name="twitter:image:alt" content="{e(alt)}">
 <meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="theme-color" content="{C['color']}">
-<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 96x96 192x192" href="/favicon.ico"><link rel="preload" href="/assets/fonts/{C['displayFont']}" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 96x96 192x192" href="/favicon.ico"><link rel="preload" href="{asset('fonts/'+C['displayFont'])}" as="font" type="font/woff2" crossorigin>
 {css}<script src="{asset('route.js')}"></script>{defer}<script type="application/ld+json">{graph}</script></head>
 <body class="{C['theme']}" data-route="{e(route)}" data-site="{e(C['project'])}">{content}</body></html>"""
 

@@ -3,18 +3,6 @@
 (() => {
   const board = document.querySelector('[data-counter], .roast-film');
   const button = board?.querySelector('.flavor-film');
-  const pair = document.querySelector('.keepsake-pair');
-  if (pair) {
-    const toggle = pair.querySelector('button');
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      pair.classList.add('flipped');
-      const magnet = pair.classList.toggle('show-magnet');
-      const next = magnet ? '쿠키' : '마그넷';
-      toggle.querySelector('span').textContent = next + ' 보기';
-      toggle.setAttribute('aria-label', next + ' 보기');
-    });
-  }
   if (!button || !window.matchMedia) return;
   const events = {signal: window.udoPage?.signal};
   const motion = matchMedia('(prefers-reduced-motion: reduce)');

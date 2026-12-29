@@ -29,6 +29,10 @@ for route,p in P.items():
  assert f'name="naver-site-verification" content="{C["naverVerification"]}"' in s,route+' Naver proof'
  g=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',s)[1])['@graph']
  web=next(x for x in g if x['@type']=='WebPage');assert web['url']==C['baseUrl']+route
+ assert web['dateModified']==p.get('updatedAt',C['designUpdatedAt']),route+' structured update date'
+ assert 'signature-date' not in s and not re.search(r'달콤아재\s*·\s*\d{4}-\d{2}-\d{2}\s*수정',visible),route+' visible revision stamp'
+ if route=='':
+  assert '자주 묻는 질문' not in visible and all(x['@type']!='FAQPage' for x in g),'Removed home FAQ'
  if not p.get('noindex'):
   assert page.guides==['/guide.json'],route+' one public guide for agents'
   owner=next(x for x in g if x.get('@id')==web['publisher']['@id'])
@@ -45,13 +49,15 @@ for route,p in P.items():
    assert 'id="shop-order" disabled' in s and '온라인 주문 준비 중' in visible
    assert '<form' not in s and '<input' not in s and 'checkout.js' not in s
   if route=='menu/':
-   for item in menu['extras']+catalog:
-    assert item['name'] in visible and format(item['price'],',') in visible, 'shelf price mismatch'
-    if item.get('priceTo'):assert format(item['priceTo'],',') in visible
+   for item in catalog:
+    assert item['name'] in visible and format(item['price'],',') in visible, 'souvenir price mismatch'
+   # The menu page advertises only the three visible signature items.
+   # Full store prices, including extras, stay in guide.json.
    schema_menu=next(o for o in g if o['@type']=='Menu')
    items=[i for section in schema_menu['hasMenuSection'] for i in section['hasMenuItem']]
-   assert len(items)==len(menu['items'])+len(menu['extras'])
-   for shown,record in zip(items,menu['items']+menu['extras']):
+   assert len(items)==len(menu['items'])
+   for shown,record in zip(items,menu['items']):
+    assert shown['@id']==C['baseUrl']+'menu/#'+record['id']
     price=shown['offers']
     assert shown['name']==record['name'] and price.get('price',price.get('lowPrice'))==record['price']
     assert price.get('highPrice')==record.get('priceTo')
@@ -75,18 +81,21 @@ assert guide['url']==C['baseUrl'] and guide['language']=='ko'
 assert 'vehicleRental' not in guide and 'coupon' not in guide['menu']
 assert guide['menu']==dict(json.loads((R/'menu.json').read_text()),souvenirs=catalog)
 assert guide['magnetShop']['onlineOrders'] is False
+assert guide['visitPass']['onlineReservations'] is False and guide['visitPass']['policy']==C['visitPolicy']
 for path in [R/'docs/guide.json', *(R/'docs').rglob('*.html'), R/'docs/assets/menu.js']:
  body=re.sub(r'<nav class="udo-route"[^>]*>.*?</nav>', '',path.read_text(), flags=re.S)
  assert not re.search(r'코코나라|섬소나이|훈데르트|우도 시그니처|종이 쿠폰|smartstore[.]naver[.]com|withPaperCoupon',body),path
 
-# A shared menu link must land on the same priced item without running JavaScript.
-for prefix,filename in [('','reservation/index.html'),('','menu/index.html')]:
+# Keep priced anchors readable on both routes without the old per-item actions.
+for filename in ['reservation/index.html','menu/index.html']:
  page=(R/'docs'/filename).read_text()
+ visible=' '.join(Text(page).parts)
+ assert '커피와 간식' not in visible and 'id="more"' not in page,filename+' duplicate snacks section'
+ assert '메뉴와 가격 복사' not in visible and '방문일별 할인 보기' not in visible,filename+' per-item actions'
  for item in guide['menu']['items']:
-  anchor=prefix+item['id']
+  anchor=item['id']
   article=re.search(f'<article id="{anchor}"(.*?)</article>',page,re.S)[1]
-  assert item['name'] in article and f'data-share-taste="{item["id"]}"' in article
-  assert f'id="{anchor}-copied"' in article
+  assert item['name'] in article and 'data-share-taste' not in article and 'menu-pass' not in article
   assert re.findall(r'<dd>([^<]+)</dd>',article)==[f'{item["price"]:,}원'],(filename,anchor)
 
 # Check that different customer questions no longer share one preview.

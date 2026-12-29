@@ -43,7 +43,7 @@ WINDOWS = {
 }
 
 def fan(route):
-    title = {'shop/':'h1', 'menu/':'h2', '':'h3'}[route]
+    title = {'shop/':'h1', 'menu/':'h2', '':'h2'}[route]
     href, label = {'shop/':('#magnets','전체 상품'), 'menu/':('#gift-prices','전체 가격표'), '':('/shop/','온라인샵 보기')}[route]
     slots, labels = [], []
     for i,item in enumerate(CATALOG):
@@ -91,5 +91,6 @@ def fan(route):
         <button class="fan-cycle" type="button" aria-label="마그넷 자동 넘김 멈추기"><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M4 3h4v14H4zm8 0h4v14h-4z"/><path d="M4 2l13 8-13 8z"/></svg></button>
       </div>
       <div class="fan-labels" aria-live="off" aria-atomic="true">{''.join(labels)}</div>
+      <p class="fan-local">[[icon:shopping-bag]] 마그넷과 소품은 <strong>매장에서도 판매해요</strong></p>
       <p class="fan-instore">매장 가격 기준 · 온라인 주문 준비 중</p>
     </section>'''

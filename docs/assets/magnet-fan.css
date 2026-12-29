@@ -124,3 +124,6 @@
 @media(prefers-reduced-motion:reduce){.magnet-fan,.magnet-fan *{transition:none!important}}
 .magnet-fan.fan-still,.fan-still .fan-piece,.fan-still .fan-piece svg{transition:none}
 @media print{.magnet-fan{display:none}}
+.magnet-fan .fan-local{display:inline-flex;justify-content:center;align-items:center;gap:.28em;background:#fff9e3;color:#4a2815;border-radius:30px;padding:9px 16px;margin:19px auto 0;line-height:1.4;font-size:clamp(13px,3.6vw,17px)}
+.fan-local svg{margin-right:3px;transform-origin:bottom center}
+.fan-local strong{color:#9d3811}

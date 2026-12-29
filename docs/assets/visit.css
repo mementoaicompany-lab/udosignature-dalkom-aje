@@ -42,12 +42,16 @@
 .vp-clock{border-top:1px solid var(--vp-line);padding-top:15px;font-size:15px;font-weight:800;flex-wrap:wrap;gap:4px 10px;margin-bottom:6px}
 .vp-clock span:first-child{display:inline-flex;align-items:center;gap:6px;color:var(--vp-pine)}
 #visit-pass .vp-clock svg{width:18px;height:18px}
-.vp-ticket{border-radius:0 30px 30px 0;background:var(--vp-cream);border-left:2px dashed var(--vp-line);display:flex;flex-direction:column}
-.vp-art{flex:1 0 clamp(92px,9vw,130px);position:relative}
-.vp-art img:first-child{position:absolute;inset:0;object-fit:cover;object-position:center 55%;width:100%;height:100%;border-radius:0 30px 0 0}
-.vp-art .vp-sticker{position:absolute;width:clamp(60px,7vw,86px);right:6%;bottom:-18px;border:5px solid var(--vp-cream);border-radius:50%;background:var(--vp-honey);transform:rotate(10deg)}
-.vp-ticket{--vp-pad:clamp(22px,2.4vw,34px)}
-#vp-result{padding:var(--vp-pad) var(--vp-pad) 0}
+/* Calendar and ticket share a perforated edge. The selected day leads. */
+.vp-ticket{
+ --vp-pad:clamp(24px,3vw,44px);
+ display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,1.85vw,26px);
+ padding:var(--vp-pad);border-radius:0 30px 30px 0;background:var(--vp-cream);
+ border-left:2px dashed var(--vp-line);container-type:inline-size
+}
+#vp-result{scroll-margin-top:30px}
+#vp-result>h2{font-variant-numeric:normal}
+#vp-result .vp-slots{margin:clamp(18px,1.7vw,26px) 0 0;padding-block:clamp(16px,1.7vw,25px)}
 .vp-dialog-body{padding:clamp(22px,2.3vw,34px)}
 .vp-start{font-size:clamp(19px,1.65vw,24px);color:var(--vp-pine);font-weight:800;margin-top:8px}
 .vp-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:15px 0;text-align:center;padding:14px 0;border-block:1px dashed #ceb38d}
@@ -57,12 +61,32 @@
 .vp-slots strong{display:block;font-size:clamp(23px,2.4vw,31px);line-height:1.4;color:var(--vp-pine)}
 .vp-slots .vp-off,.vp-slots .vp-off strong{color:#75665e}
 .vp-slots .vp-off strong{font-size:15px;line-height:2.25}
-.vp-stub{padding:0 var(--vp-pad) var(--vp-pad)}
-#vp-terms strong,#vp-summary p strong{color:var(--vp-pine);background:linear-gradient(transparent 60%,#ffdf8a 60%)}
+.vp-promise{display:flex;align-items:center;gap:8px;gap:clamp(6px,2cqi,12px)}
+#visit-pass .vp-promise svg{
+ width:40px;width:clamp(36px,12cqi,54px);height:auto;stroke:#64320e;stroke-width:2.4;overflow:visible
+}
+.vp-bell{transform-origin:30px 9px}
+.vp-star{fill:#f67d0a;stroke:none;transform-box:fill-box;transform-origin:center}
+.vp-refund{
+ font:500 19px/1.3 var(--round);font-size:clamp(18px,5.9cqi,29px);letter-spacing:-.035em;color:var(--vp-ink)
+}
+.vp-refund span{display:inline-block}
+.vp-refund b{
+ display:inline-block;position:relative;color:var(--vp-pine);font:inherit;isolation:isolate
+}
+.vp-refund b:before{
+ content:"";position:absolute;z-index:-1;inset:57% -.06em 8%;background:#ffdf83;
+ border-radius:45% 5% 30% 7%;transform:rotate(-2deg);transform-origin:left
+}
+#vp-terms p{margin-top:9px;color:var(--vp-muted);font-size:clamp(14px,3.7cqi,16px);line-height:1.65;text-wrap:pretty}
+#vp-terms p b{color:var(--vp-ink);white-space:nowrap}
+#vp-summary p strong{color:var(--vp-pine);background:linear-gradient(transparent 60%,#ffdf8a 60%)}
 #vp-result .vp-start+p:not(.vp-caption){margin-bottom:8px}
 .vp-slots small{white-space:nowrap}
 
 .vp-stub button,#vp-dialog .vp-disabled{width:100%;gap:12px;padding:14px 16px;border-radius:17px;font-size:17px;background:var(--vp-pine);color:white;margin-top:14px;box-shadow:0 4px 0 #004337}
+#visit-pass #vp-check{font-size:clamp(18px,4.8cqi,21px);margin-top:clamp(16px,5cqi,24px);padding-block:13px}
+#visit-pass #vp-check:active{box-shadow:0 1px 0 #004337;transform:translateY(3px)}
 .vp-stub small,#vp-dialog small{text-align:center;margin-top:12px}
 .vp-rules{margin-top:clamp(32px,4vw,54px)}
 .vp-rules>div{gap:2px 16px;flex-wrap:wrap}
@@ -80,10 +104,28 @@
 #vp-confirm{padding-right:35px}
 #vp-dialog .vp-slots small{margin-top:0}
 .vp-edit{width:100%;text-decoration:underline;text-underline-offset:4px;margin-top:6px}
-@keyframes vp-twist{0%,100%{transform:rotate(10deg)}50%{transform:translateY(-4px) rotate(3deg)}}
-@media (prefers-reduced-motion:no-preference){
- .vp-art .vp-sticker{animation:vp-twist 4s ease-in-out infinite}
- body:has(.udo-motion.udo-start) .vp-art .vp-sticker{animation-play-state:paused}
+@keyframes vp-ring{
+ 0%,29%,100%{transform:rotate(0)}
+ 5%,17%{transform:rotate(-17deg)}
+ 11%,23%{transform:rotate(14deg)}
+ 26%{transform:rotate(-4deg)}
+}
+@keyframes vp-twinkle{
+ 0%,26%,100%{transform:translate(0,0) scale(1);opacity:1}
+ 6%{transform:translate(0,2px) scale(.3);opacity:.2}
+ 14%{transform:translate(var(--vp-dx),-3px) scale(1.2)}
+}
+@keyframes vp-highlight{
+ 0%{transform:scaleX(0) rotate(-2deg)}
+ 25%,100%{transform:scaleX(1) rotate(-2deg)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .vp-ringing .vp-bell{animation:vp-ring 4.2s ease-in-out 2}
+ .vp-ringing .vp-star{--vp-dx:-4px;animation:vp-twinkle 4.2s ease-out 2}
+ .vp-ringing .vp-star+.vp-star{--vp-dx:4px;animation-delay:.45s}
+ .vp-ringing .vp-refund b:before{animation:vp-highlight 3.4s ease-out}
+ body:has(.udo-motion.udo-start) .vp-ringing :is(.vp-star,.vp-bell),
+ body:has(.udo-motion.udo-start) .vp-ringing b:before{animation:none}
 }
 @media(hover:hover){
  #vp-grid button:not([aria-pressed=true]):enabled:hover,.vp-head button:not([aria-pressed=true]):hover,.vp-month button:enabled:hover{background:#ffe6ad}
@@ -112,18 +154,16 @@
  .vp-head button{font-size:14px;padding-inline:13px}
  #vp-grid button{font-size:16px;width:min(100%,55px)}
  #vp-grid{margin:4px 0 12px}
- .vp-art{flex-basis:clamp(90px,25vw,135px)}
- .vp-art img:first-child{border-radius:0}
- .vp-ticket{--vp-pad:18px}
+ .vp-ticket{--vp-pad:22px 18px;gap:18px}
  .vp-dialog-body{padding:20px 16px}
  .vp-rules{padding-inline:6px}
- .vp-art .vp-sticker{width:56px;bottom:-13px}
 }
 @media(max-width:380px){
  .vp-slots b{font-size:14px}
  #visit-pass .vp-slots small{font-size:11px}
  #visit-pass h2{font-size:22px}
  .vp-clock{font-size:13px}
- .vp-ticket{--vp-pad:14px}
- .vp-stub{padding-bottom:18px}
+ .vp-ticket{--vp-pad:19px 14px}
+ #visit-pass #vp-preview{font-size:12px}
+ #visit-pass .vp-head button{padding-inline:10px}
 }

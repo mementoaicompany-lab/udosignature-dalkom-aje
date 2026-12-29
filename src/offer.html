@@ -1,10 +1,25 @@
 <aside class="pass-strip" aria-label="달콤아재 사전예약 혜택">
   <a class="wrap" href="/reservation/#visit-pass">
-    <span class="pass-rate"><small>전날까지 예약하면</small> 최대 @@maximum@@% 할인</span>
-    <span class="pass-promise">
-      <strong>방문하지 않아도 예약금 <b>@@amount@@원</b> 전액 환불</strong>
-      <small>아이스크림·음료 한정 · 기본 @@advance@@%, @@earlyEnd@@ 전이나 @@lateStart@@부터 @@maximum@@%</small>
+    <span class="pass-rate">
+      <small>전날까지 예약하면</small>
+      <strong>최대 <b>@@maximum@@%</b> 할인</strong>
     </span>
-    <span class="pass-date"><strong>방문일 고르기 [[icon:arrow-right]]</strong><small>예약 준비 중 · 할인 미리보기</small></span>
+    <span class="pass-promise">
+      <svg class="pass-bell" viewBox="0 0 84 78" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+        <g stroke="#542c14" stroke-width="2.5" transform="rotate(13 42 40)">
+          <circle fill="#fc8e30" cx="42" cy="61" r="8"/>
+          <circle fill="#ffdf71" cx="42" cy="14" r="6"/>
+          <path fill="#ffcb3e" d="M16 53c7-5 7-11 8-21a18 18 0 0 1 36 0c1 10 1 16 8 21Z"/>
+          <path fill="#f69429" stroke="none" d="M48 17Q57 26 54 38T45 52h20c-8-10-3-29-17-35"/>
+          <rect x="14" y="51" width="56" height="9" rx="4.5" fill="#ffe581"/>
+          <path fill="none" d="M31 36q0-10 8-12" stroke="#fff8da" stroke-width="5"/>
+        </g>
+        <path d="M14 9Q14 20 25 20Q14 20 14 31Q14 20 3 20Q14 20 14 9Z" fill="#fff4bc"/>
+        <path d="M72 43Q72 51 81 51Q72 51 72 60Q72 51 63 51Q72 51 72 43Z" fill="#ffdd5e"/>
+      </svg>
+      <strong>미방문도 <span>예약금 @@amount@@원</span> <b>100% 환불</b></strong>
+      <small>아이스크림·음료 기본 @@advance@@% 할인 <span>@@earlyEnd@@ 전이나 @@lateStart@@부터는 @@maximum@@%</span></small>
+    </span>
+    <span class="pass-date"><strong>예약하기 [[icon:arrow-right]]</strong><small>예약 준비 중 · 혜택 미리보기</small></span>
   </a>
 </aside>

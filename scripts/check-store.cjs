@@ -2,24 +2,68 @@
 const {JSDOM}=require('jsdom');
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const read=name=>fs.readFileSync(__dirname+'/../docs/'+name,'utf8');
+
+function checkPreview(w) {
+  const d=w.document, q=s=>d.querySelector(s);
+  const rates=()=>[...d.querySelectorAll('#vp-result .vp-slots strong')].map(el=>el.textContent);
+  const at=time=>{w.Date.now=()=>Date.parse('2026-12-29T'+time+':00+09:00')};
+  at('08:00');
+  const dialog=q('#vp-dialog');
+  if (!dialog.showModal) {
+    dialog.showModal=()=>{dialog.open=true};
+    dialog.close=()=>{dialog.open=false};
+  }
+  w.eval(read('assets/visit.js'));
+  const action=q('#vp-check');
+  assert(!q('.vp-ticket img,#visit-pass form'));
+  assert.equal(action.textContent.trim(),'예약하기');
+  assert(!action.hidden && !q('#vp-terms').hidden);
+  assert.match(q('#vp-terms').textContent,/1,000원/);
+  assert.match(q('#vp-terms .vp-refund').textContent,/미방문.*100%\s*환불/s);
+  assert.match(q('#vp-preview').textContent,/미리보기/);
+  assert.deepEqual(rates(),['20%','15%','20%']);
+  action.click();
+  assert(dialog.open && q('.vp-disabled').disabled);
+  assert.match(q('#vp-summary').textContent,/12월 30일/);
+  q('.vp-x').click();
+  assert(!dialog.open);
+  q('[data-quick="0"]').click();
+  assert.deepEqual(rates(),['15%','10%','15%']);
+  assert.match(q('#vp-result').textContent,/10:00/);
+  at('14:30');
+  q('[data-quick="0"]').click();
+  assert(action.hidden && q('#vp-terms').hidden && !q('#vp-reset').hidden);
+}
+
 for (const route of ['','menu/','story/','shop/','reservation/','visit/']) {
   const w=new JSDOM(read(route+'index.html'),{runScripts:'outside-only'}).window;
   const d=w.document, q=s=>d.querySelector(s);
   assert.deepEqual([...d.querySelectorAll('#site-nav a')].map(n=>n.getAttribute('href')),['/','/reservation/#visit-pass','/shop/','/visit/']);
   assert.equal(d.querySelectorAll('#site-nav [aria-current]').length,1);
   assert(q('.pass-spark').textContent.includes('20%'));
+  assert.match(q('#site-nav a[href="/shop/"]').textContent,/매장|오프라인/);
+  if (route==='menu/' || route==='reservation/') {
+    assert(!q('.jump,#more,.menu-pass,.share-taste,[data-share-taste]'));
+  }
   if (route==='reservation/') {
     assert(q('#visit-pass').compareDocumentPosition(q('#prices'))&4);
-    assert(q('.vp-disabled').disabled);
+    checkPreview(w);
     assert(!d.body.textContent.includes('매장에서 얼마나 낼까요'));
     assert(!d.body.textContent.includes('이미 낸 예약금'));
   } else {
-    assert.match(q('.pass-strip').textContent,/1,000원 전액 환불/);
-    assert.match(q('.pass-strip').textContent,/아이스크림·음료 한정/);
+    const offer=q('.pass-strip').textContent.replace(/\s+/g,'');
+    for(const detail of ['20%', '1,000원', '100%', '환불', '아이스크림', '음료']) {
+      assert(offer.includes(detail),route+' offer missing '+detail);
+    }
+    assert.match(offer,/미방문|방문하지않아도|안오셔도/);
+    assert.match(q('.pass-strip a[href="/reservation/#visit-pass"]').textContent,/예약하기/);
   }
   if(route==='shop/')assert(!q('.shop-note,#questions,.shop-info p'));
   if(!route){
+    assert(!q('#questions,.come,.visit-line,.keepsake-pair,.keepsake-compare,.aje-next,.aje-sign a[href="/story/"]'));
+    assert.doesNotMatch(q('#main').textContent,/해변에서 만나요|달콤아재 이야기 더 읽기|방문일별 할인 미리보기/);
     const v=q('#film video');
+    assert(q('.pass-strip').compareDocumentPosition(v)&4);
     assert(v.compareDocumentPosition(q('.sundae'))&4);
     assert(q('.sundae').compareDocumentPosition(q('#brand-story'))&4);
     let cb,dispose;
@@ -39,4 +83,4 @@ for (const route of ['','menu/','story/','shop/','reservation/','visit/']) {
   }
   w.close();
 }
-console.log('Storefront · 6 routes, offer, menu links, checkout lock, autoplay and pause OK');
+console.log('Storefront · 6 routes, shop badge, offer, visit preview, checkout lock, autoplay and pause OK');
