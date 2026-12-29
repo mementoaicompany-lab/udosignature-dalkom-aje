@@ -114,7 +114,8 @@ def render(route,page):
     assert '@@' not in body, route
     if not page.get('noindex'):
         body+=faq
-    content=html('layout.html').replace('{{BODY}}',body)
+    directions=html('directions.html').replace('{{ADDRESS}}',e(C['address'].removeprefix('제주특별자치도 ')))
+    content=html('layout.html').replace('{{BODY}}',body).replace('{{DIRECTIONS}}',directions)
     drawer='' if route=='shop/' else '<dialog class="gift-drawer" aria-labelledby="basket-label">{{BASKET}}</dialog>'
     basket=html('basket.html').replace('{{BAG_LINES}}',bag_lines())
     content=content.replace('{{DRAWER}}',drawer).replace('{{BASKET}}',basket)
@@ -129,7 +130,7 @@ def render(route,page):
         iw,ih=IMAGES[name]
         return m[0].rstrip('/>')+f' width="{iw}" height="{ih}">'
     content=re.sub('<img\\b[^>]*>',dimensions,content)
-    css=''.join(f'<link rel="stylesheet" href="{asset(s)}">' for s in ['visitor-count.css','brand.css','basket.css',*styles])
+    css=''.join(f'<link rel="stylesheet" href="{asset(s)}">' for s in ['visitor-count.css','brand.css','basket.css','directions.css',*styles])
     opening=inline_ui('brand.js')
     content=content.replace('<!-- OPENING -->',opening) if '<!-- OPENING -->' in content else content+opening
     content=content.replace('<header class="mast">',family('cafe', not route)+'<header class="mast">',1)

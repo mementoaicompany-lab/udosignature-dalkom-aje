@@ -1,0 +1,16 @@
+<section class="directions" aria-labelledby="directions-title">
+  <div class="directions-inner">
+    <div>
+      <h2 id="directions-title">오시는 길</h2>
+      <p class="directions-place">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+        <span id="directions-address">{{ADDRESS}}</span>
+      </p>
+    </div>
+    <div class="directions-links">
+      <a href="{{MAP}}" target="_blank" rel="noopener noreferrer">네이버 지도 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <button type="button" data-copy="directions-address" aria-describedby="directions-status" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H5a2 2 0 0 0-2 2v10h1"/></svg> 주소 복사</button>
+      <span role="status" id="directions-status"></span>
+    </div>
+  </div>
+</section>

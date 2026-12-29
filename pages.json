@@ -6,7 +6,7 @@
     "file": "home.html",
     "updatedAt": "2026-12-29",
     "image": "hello-coast.webp",
-    "alt": "하고수동 바다 앞 우도땅콩과 한라봉 아이스크림 연출 이미지"
+    "alt": "하고수동 바다 앞 우도땅콩과 한라봉 아이스크림"
   },
   "reservation/": {
     "title": "우도 달콤아재 메뉴·예약 | 아이스크림 최대 20% 할인 미리보기",
@@ -15,7 +15,7 @@
     "file": "visit/panel.html",
     "updatedAt": "2026-12-29",
     "image": "scoop-peanut.webp",
-    "alt": "달콤아재 우도땅콩 아이스크림 연출 이미지"
+    "alt": "달콤아재 우도땅콩 아이스크림"
   },
   "menu/": {
     "title": "달콤아재 메뉴 가격 | 우도땅콩 아이스크림·라떼와 우도 마그넷",
@@ -24,7 +24,7 @@
     "file": "menu.html",
     "updatedAt": "2026-12-29",
     "image": "scoop-latte.webp",
-    "alt": "부드러운 땅콩크림을 듬뿍 찍은 수제 땅콩빵 두 개와 라떼 연출 이미지"
+    "alt": "부드러운 땅콩크림을 듬뿍 찍은 수제 땅콩빵 두 개와 라떼"
   },
   "story/": {
     "title": "우도땅콩과 안녕우도 쿠키 | 달콤아재 수제 아이스크림 이야기",
@@ -33,16 +33,16 @@
     "file": "story.html",
     "updatedAt": "2026-12-28",
     "image": "hello-cookie.webp",
-    "alt": "갓 구운 섬 모양 안녕 우도 쿠키 연출 이미지"
+    "alt": "갓 구운 섬 모양 안녕 우도 쿠키"
   },
   "visit/": {
     "title": "하고수동해수욕장 카페 달콤아재 | 영업시간·주차·오시는 길",
     "description": "우도 하고수동해수욕장 앞 버스정류장 건너편에 달콤아재가 있어요. 우도해안길 810 매장 지도와 연락처, 주차 정보와 영업시간을 확인하세요.",
     "label": "오시는 길",
     "file": "visit.html",
-    "updatedAt": "2026-12-28",
-    "image": "hagosudong.webp",
-    "alt": "우도의 하고수동해수욕장 항공 풍경"
+    "updatedAt": "2026-12-29",
+    "image": "shore-front.webp",
+    "alt": "하고수동해수욕장 앞 달콤아재 매장 전경"
   },
   "privacy/": {
     "title": "개인정보 안내 | 달콤아재",

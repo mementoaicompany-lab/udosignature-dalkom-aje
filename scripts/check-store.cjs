@@ -38,12 +38,33 @@ function checkPreview(w) {
 for (const route of ['','menu/','story/','shop/','reservation/','visit/']) {
   const w=new JSDOM(read(route+'index.html'),{runScripts:'outside-only'}).window;
   const d=w.document, q=s=>d.querySelector(s);
+  assert.doesNotMatch(d.documentElement.outerHTML,/AI(?:로)?\s*연출|연출 이미지/);
+  assert.equal(d.querySelectorAll('.directions').length,1);
+  assert.equal(q('#directions-address').textContent,'제주시 우도면 우도해안길 810');
+  assert.equal(q('.directions a').href,'https://map.naver.com/p/entry/place/1497457696');
+  assert(q('.directions [data-copy="directions-address"]'));
+  assert(!q('footer a[href*="blog.naver.com"]'));
+  if (route==='visit/') {
+    assert.equal(q('#shore-scenes .here img').getAttribute('src'),'/assets/shore-front.webp');
+    assert.equal(d.querySelectorAll('.shore-index button').length,4);
+    assert.deepEqual([...d.querySelectorAll('#shore-scenes video')].map(v=>v.dataset.film),['/assets/shore-deck.mp4','/assets/shore-window.mp4']);
+  }
   assert.deepEqual([...d.querySelectorAll('#site-nav a')].map(n=>n.getAttribute('href')),['/','/reservation/#visit-pass','/shop/','/visit/']);
   assert.equal(d.querySelectorAll('#site-nav [aria-current]').length,1);
   assert(q('.pass-spark').textContent.includes('20%'));
   assert.match(q('#site-nav a[href="/shop/"]').textContent,/매장|오프라인/);
   if (route==='menu/' || route==='reservation/') {
     assert(!q('.jump,#more,.menu-pass,.share-taste,[data-share-taste]'));
+    assert(!q('.menu-note,.vp-rules a[href="#prices"]'));
+    assert.doesNotMatch(q('#main').textContent,/메뉴와 가격은 방문 당일|대표 메뉴와 가격 보기/);
+    assert.equal(d.querySelectorAll('#prices .price-motion[aria-controls="menu"]').length,1);
+    assert.equal(d.querySelectorAll('#menu video').length,3);
+    for (const id of ['peanut','hallabong','latte']) {
+      const clip=q('#'+id+' figure img + video[muted][playsinline][loop][preload="none"]:not([src])');
+      assert.equal(clip.dataset.film,'/assets/price-'+id+'.mp4');
+      assert.equal(clip.parentElement.querySelector('figcaption'),null);
+    }
+    assert.match(q('#latte .season').textContent,/겨울 한정/);
   }
   if (route==='reservation/') {
     assert(q('#visit-pass').compareDocumentPosition(q('#prices'))&4);

@@ -65,6 +65,10 @@ for route,m in meta.items():
   if t=='video':
    film=a.get('data-film','')
    expected=route=='' and film=='/assets/dalkom-30.mp4' and a.get('data-portrait')=='https://guide.udosignature.com/dalkom/hello-udo.mp4' and 'loop' in a or route=='story/' and film=='/assets/roast.mp4'
+   if route in ('menu/','reservation/'):
+    expected=film in ('/assets/price-peanut.mp4','/assets/price-hallabong.mp4','/assets/price-latte.mp4') and 'loop' in a
+   if route=='visit/':
+    expected=film in ('/assets/shore-deck.mp4','/assets/shore-window.mp4')
    check(expected and 'muted' in a and 'playsinline' in a and a.get('preload')=='none' and 'src' not in a,route+': invalid film')
   links=[a[k] for k in ['href','src','data-wave','data-film','poster'] if a.get(k)]
   if a.get('srcset'):links += [v.strip().split()[0] for v in a['srcset'].split(',')]

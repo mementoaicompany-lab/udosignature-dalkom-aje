@@ -60,13 +60,17 @@
 .sundae-reel h2{font-size:clamp(18px,2.5vw,28px)}
 .sundae-reel button{border-radius:50%;font-size:27px;width:44px;line-height:44px;background:var(--cream)}
 .sundae-reel video{width:100%;display:block;border-radius:14px;max-height:62dvh;background:#231508}
-.sundae-reel p{font-size:14px;margin-top:10px}
 html:has(.sundae-reel[open]){overflow:hidden}
-.prices-heading{padding:36px 0 20px}
+.prices-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:36px 0 20px}
+.price-motion{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;min-width:112px;padding:6px 14px;border-radius:24px;background:var(--sky);font-size:14px;font-weight:800}
+.price-motion:hover{background:#d4f1ff}
+.price-motion.running path:first-child,.price-motion:not(.running) path:last-child{display:none}
+@media(prefers-reduced-motion:reduce){.menu.all .flavor figure video{transition:none}}
+@media print{.price-motion{display:none}}
 .prices-heading h2{font-size:clamp(26px,3vw,42px)}
 .menu.all .recipes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,42px)}
 .menu.all .flavor-board .flavor{display:flex;flex-direction:column;align-items:stretch;border:none;gap:0;padding-top:4px}
-.menu.all .flavor-board figure{aspect-ratio:1.22;margin:0}
+.menu.all .flavor-board figure{aspect-ratio:6/5;margin:0}
 .menu.all .recipe{position:relative;padding-top:22px;display:flex;flex-direction:column;flex:1}
 .menu.all .recipe h2{font-size:clamp(22px,2.05vw,32px);line-height:1.3}
 .menu.all .recipe .words,.menu.all .alias{font-size:16px;line-height:1.65}
@@ -74,7 +78,6 @@ html:has(.sundae-reel[open]){overflow:hidden}
 .menu.all .price{order:-1;margin:0 0 7px;gap:7px;padding:0;border:0;color:var(--quiet)}
 .menu.all .price dd{font-size:20px;margin:0}
 .menu.all .recipe .words{margin-top:10px}
-.menu.all .menu-note{padding-bottom:28px}
 .side-shots{display:flex;gap:12px;margin-top:20px}
 .side-shots img{width:calc(50% - 6px);border-radius:22px}
 .sundae.idle *,body:has(.udo-motion.udo-start,.sundae-reel[open]) .sundae *{animation-play-state:paused}
@@ -108,7 +111,6 @@ html:has(.sundae-reel[open]){overflow:hidden}
  .sundae-switch .ingredient{width:5.6vw;height:5.6vw}
  .prices-heading{padding:22px 0 0}
  .menu.all .flavor-board .flavor{grid-template-columns:1fr;gap:16px;border-top:none}
- .menu.all .flavor-board figure{aspect-ratio:1.3}
  .menu.all .recipe h2{font-size:24px}
  }
 @media(prefers-reduced-motion:reduce){.sundae,.sundae *{animation:none!important;transition:none!important}}

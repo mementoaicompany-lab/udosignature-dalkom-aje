@@ -10,7 +10,7 @@
 #visit-pass h2{font-size:clamp(24px,2.25vw,33px)}
 #visit-pass p+p{margin-top:5px}
 #visit-pass small,.vp-caption{display:block;color:var(--vp-muted);font-size:14px;line-height:1.55}
-.vp-intro,.vp-head,.vp-month,.vp-clock,.vp-rules>div{display:flex;justify-content:space-between;align-items:center}
+.vp-intro,.vp-head,.vp-month,.vp-clock{display:flex;justify-content:space-between;align-items:center}
 .vp-intro{gap:10px 18px;flex-wrap:wrap;margin-bottom:24px}
 .vp-intro p{margin-top:7px;color:var(--vp-muted)}
 .vp-tag{display:inline-flex;align-items:center;gap:8px;color:#7f3808;font-size:15px}
@@ -89,10 +89,7 @@
 #visit-pass #vp-check:active{box-shadow:0 1px 0 #004337;transform:translateY(3px)}
 .vp-stub small,#vp-dialog small{text-align:center;margin-top:12px}
 .vp-rules{margin-top:clamp(32px,4vw,54px)}
-.vp-rules>div{gap:2px 16px;flex-wrap:wrap}
 #visit-pass .vp-rules h2{font-size:clamp(20px,1.8vw,25px)}
-.vp-rules a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:800;color:var(--vp-pine);text-decoration:none}
-.vp-rules a:hover{text-decoration:underline}
 .vp-rules ul{padding-left:1.25em;margin-top:8px;font-size:15px;color:var(--vp-muted)}
 .vp-rules li+li{margin-top:7px}
 .vp-rules li::marker{color:#bd540f}

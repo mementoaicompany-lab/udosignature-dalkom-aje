@@ -58,6 +58,6 @@ def stage(prices,ingredient,home=False):
         <button type="button" class="sundae-play" aria-haspopup="dialog" hidden><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1L11 7 1 13Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></svg>영상 보기</button>
       </div>
       <div class="sundae-switch" role="group" aria-label="맛 선택" hidden>{''.join(buttons)}</div>
-      <dialog class="sundae-reel" aria-labelledby="sundae-title"><div><h2 id="sundae-title">달콤아재</h2><button type="button" aria-label="영상 닫기">×</button></div><div class="sundae-film"></div><p>메뉴를 소개하기 위해 AI로 연출한 영상이에요.</p></dialog>
+      <dialog class="sundae-reel" aria-labelledby="sundae-title"><div><h2 id="sundae-title">달콤아재</h2><button type="button" aria-label="영상 닫기">×</button></div><div class="sundae-film"></div></dialog>
       <svg viewBox="0 0 1400 50" preserveAspectRatio="none" class="sundae-cream" aria-hidden="true"><path fill="white" d="M0 20 Q100 58 240 24 T520 23 T810 24 T1110 22 T1400 24 V50 H0Z"/></svg>
     </section>'''

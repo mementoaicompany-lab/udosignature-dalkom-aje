@@ -1,0 +1,20 @@
+/* Shared location block. Only the two brand colours vary. */
+.directions{background:var(--direction-paper);color:var(--direction-color);text-align:left;word-break:keep-all}
+.directions .directions-inner{max-width:1160px;width:90%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(32px,4vw,58px) 0}
+.directions #directions-title{margin:0;color:inherit;font:inherit;font-size:clamp(26px,2.55vw,36px);font-weight:800;letter-spacing:-.045em;line-height:1.25}
+.directions .directions-place{display:flex;align-items:center;gap:7px;margin:12px 0 0;font-size:clamp(16px,1.5vw,19px);font-weight:700;color:inherit;letter-spacing:-.025em;line-height:1.55}
+.directions svg{flex:none}
+.directions .directions-links{display:flex;align-items:center;gap:10px;position:relative}
+.directions-links :is(a,button){display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:10px 21px;border:1px solid var(--direction-color);border-radius:30px;font:inherit;font-weight:800;letter-spacing:-.025em;font-size:16px;line-height:1.4;white-space:nowrap;text-decoration:none;cursor:pointer}
+.directions-links button{background:#fff;color:var(--direction-color)}
+.directions-links a{background:var(--direction-color);color:#fff}
+.directions-links button[hidden]{display:none}
+.directions-links :is(a,button):hover{text-decoration:underline;text-underline-offset:4px}
+#directions-status{position:absolute;inset:calc(100% + 4px) 0 auto;text-align:right;font-size:13px;line-height:1.4;font-weight:600}
+@media(max-width:790px){
+  .directions .directions-inner{flex-direction:column;align-items:flex-start;gap:18px;padding-bottom:40px}
+  .directions .directions-links{width:100%;max-width:370px;gap:8px}
+  .directions-links :is(a,button){flex:1;padding:10px 6px;font-size:15px}
+  .directions .directions-place{margin-top:8px}
+}
+@media print{.directions .directions-links{display:none}}
