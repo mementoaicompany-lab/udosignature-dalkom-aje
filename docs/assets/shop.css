@@ -1,4 +1,4 @@
-.shop{--cocoa:#502509;--apricot:#a43d0a;color:var(--cocoa)}
+.shop{--cocoa:#502509;--apricot:#a43d0a;color:var(--cocoa);padding-bottom:clamp(24px,2.5vw,32px)}
 .shop-info,.magnet-actions,#bag-jump{display:flex;align-items:center}
 .shop-info{gap:10px 14px;margin-block:32px 24px;font-size:14px;line-height:1.45;color:#765239;flex-wrap:wrap}
 .shop-info b{border-radius:100px;color:#8e3509;padding:6px 13px;background:#fff2dc}
