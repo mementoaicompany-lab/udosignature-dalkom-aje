@@ -33,6 +33,9 @@ if D.exists():
     shutil.rmtree(D)
 D.mkdir()
 shutil.copytree(ROOT/'assets',D/'assets')
+# Only the public estimator belongs in docs. The staff simulator stays local.
+for name in ('visit.css','visit.js'):
+    shutil.copyfile(ROOT/'src'/'visit'/name,D/'assets'/name)
 shutil.copyfile(ROOT/'favicon.ico',D/'favicon.ico')
 def inline_ui(*names):
     # Only local UI sources. No page data or strings supplied by visitors.
@@ -41,7 +44,7 @@ def inline_ui(*names):
     return '<script data-sources="'+' '.join(map(asset,names))+'" data-ui="'+' '.join(names)+'">\n'+source+'\n</script>'
 
 def asset(name):
-    path=ROOT/'assets'/name
+    path=D/'assets'/name
     return '/assets/'+name+'?v='+hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 def picture(name,alt,eager=False):
     w,h=IMAGES[name]
@@ -87,6 +90,10 @@ def render(route,page):
         current=' aria-current="page"' if '/'+route==href else ''
         nav+=f'<a href="{e(href)}"{current}>{e(label)}</a>'
     body,styles,scripts=prepare(html(page['file']),route,PUBLIC,picture)
+    if not route:
+        policy=C['visitPolicy']
+        for key,value in {**policy, 'maximum':policy['advance']+policy['bonus'], 'todayMax':policy['sameDay']+policy['bonus'], 'amount':format(policy['deposit'],',')}.items():
+            body=body.replace('@@'+key+'@@',str(value))
     if not page.get('noindex'):
         body+=faq+f'<p class="wrap signature-date">{C["name"]} · <time datetime="{date}">{date}</time> 수정</p>'
     content=html('layout.html').replace('{{BODY}}',body)

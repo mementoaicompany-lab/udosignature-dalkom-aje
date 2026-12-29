@@ -5,7 +5,7 @@ from html import escape as e
 from pathlib import Path
 from shop import CATALOG, DESIGNS, product_list, tiles, picker
 
-nav_items=[('/','홈'),('/shop/','소품 숍'),('/menu/','메뉴'),('/story/','이야기'),('/visit/','오시는 길')]
+nav_items=[('/','홈'),('/reservation/','예약'),('/shop/','소품 숍'),('/menu/','메뉴'),('/story/','이야기'),('/visit/','오시는 길')]
 logo='<img src="/assets/dalkom-face.png" width="292" height="293" alt="달콤아재 얼굴 로고"><b>달콤아재</b>'
 
 FILM_BUTTON='''<button type="button" class="flavor-film" hidden>
@@ -18,6 +18,7 @@ def public_data(c,p,editorial):
     return {'name':c['name'],'url':c['baseUrl'],'language':'ko','updated':c['designUpdatedAt'],
             'imageNote':'대표 메뉴 사진과 영상은 실제 메뉴를 바탕으로 AI로 연출했으며 매장 제공 모습과 다를 수 있습니다.',
             'store':{key:c[key] for key in ('map','phone','hours','address','postalCode','hoursChecked','weatherNote','closures')},
+            'visitPass':{'url':c['baseUrl']+'reservation/','onlineReservations':False,'policy':c['visitPolicy'],'notice':'할인 혜택 미리보기만 가능하며 예약과 결제는 준비 중입니다.'},
             'magnetShop':{'url':c['baseUrl']+'shop/','onlineOrders':False,'notice':'장바구니는 이 브라우저에만 보관하며 상품 합계는 매장 가격 기준입니다. 택배 배송비는 미정이며 주문과 결제는 준비 중입니다.'},
             'menu':menu,'notice':'메뉴와 가격은 방문 당일 매장에서 확인해 주세요. 땅콩과 견과류를 함께 취급합니다.',
             'pages':[{'name':v['label'],'url':c['baseUrl']+k} for k,v in p.items() if not v.get('noindex')]}
@@ -157,6 +158,9 @@ def prepare(source,route,public,picture):
     if route in ('','menu/'):
         data='<script id="menu-data" type="application/json">'+json.dumps({'menu':menu,'store':store,'notice':public['notice']},ensure_ascii=False).replace('<','\\u003c')+'</script>'
         return source.replace('{{TASTE}}',ui+data+'<!-- SELECTOR -->'),([] if route else ['counter.css']),['menu.js']+([] if route else ['scoops.js'])
+    if route=='reservation/':
+        data={'hours':store['hours'],'closures':store['closures'],'items':prices,'policy':public['visitPass']['policy']}
+        return source.replace('@@VISIT_CONFIG@@',json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')),['visit.css'],['visit.js']
     if route=='story/':
         return source.replace('{{FILM_BUTTON}}',FILM_BUTTON),[],['scoops.js']
     if route=='shop/':

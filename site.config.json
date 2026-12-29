@@ -7,7 +7,7 @@
   "private": false,
   "naverVerification": "76b24f34c8a190f65f4dd120ed2547f8404f1d90",
   "checkedAt": "2026-12-26",
-  "designUpdatedAt": "2026-12-28",
+  "designUpdatedAt": "2026-12-29",
   "googleVerification": "AedKNPnwqrZI4KSU5c2gBuaA5LTw18pU-zRB1LiMn2k",
   "alternateName": [
     "우도 달콤아재",
@@ -30,6 +30,20 @@
   "color": "#58b5fb",
   "icon": "dalkom-face.png",
   "displayFont": "ScoopTitle-Regular.woff2",
+  "visitPolicy": {
+    "version": "dalkom-visit-1",
+    "deposit": 1000,
+    "advance": 15,
+    "sameDay": 10,
+    "waitHours": 2,
+    "bonus": 5,
+    "earlyEnd": "11:00",
+    "lateStart": "15:00",
+    "eligible": [
+      "icecream",
+      "drink"
+    ]
+  },
   "closures": [
     {
       "date": "2026-12-26",
