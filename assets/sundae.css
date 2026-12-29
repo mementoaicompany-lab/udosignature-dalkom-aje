@@ -1,0 +1,119 @@
+@font-face{font-family:Fredoka;src:url(fonts/fredoka-latin-700-normal.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap}
+.sundae{--cream:#ffe1bc;--pulp:#b43c24;--script:#d9542c;--shade:#ffbc7e;--ink:#50200d;--lift:0px;--slide:0px;
+ position:relative;isolation:isolate;overflow:hidden;color:var(--ink);padding:0 0 clamp(54px,5.2vw,92px);
+ background-color:var(--cream);background-image:radial-gradient(ellipse at 50% 36%,#fff9 0%,transparent 65%);
+ transition:background-color .52s,color .36s}
+.sundae[data-taste=hallabong]{--cream:#fff2a3;--pulp:#95410d;--script:#ef6714;--shade:#ffbd3f;--ink:#512b0e}
+.sundae[data-taste=latte]{--cream:#f5dce6;--pulp:#683720;--script:#7a3823;--shade:#edafad;--ink:#482119}
+.sundae-intro{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3;min-height:58px;padding-top:12px}
+.sundae-intro h1{font:800 clamp(15px,1.35vw,20px)/1.3 Manrope,IslandText,sans-serif;color:inherit;letter-spacing:-.05em}
+.sundae-intro a{display:flex;align-items:center;min-height:44px;gap:8px;color:inherit;text-decoration:none;font-weight:800;font-size:15px}
+.sundae-intro a span{font:700 21px sans-serif}
+.sundae-scene{position:relative;margin:-10px auto -3px;width:min(100%,1540px);height:clamp(250px,26vw,410px);touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
+.sundae-scene:active{cursor:grabbing}
+.sundae-shot{position:absolute;inset:0;pointer-events:none}
+.sundae-shot:not(.is-current):not(:first-child),.sundae.enhanced .sundae-shot:not(.is-current){display:none}
+.sundae-type{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;margin:0 10%;letter-spacing:-.023em;font:700 min(15vw,231px)/1 Fredoka,sans-serif;color:var(--script);text-shadow:0 .03em 0 var(--shade);transform:translateY(-7%) rotate(-3deg)}
+.sundae-type span:last-child{margin-right:.05em}
+[data-shot=hallabong] .sundae-type{font-size:min(11.7vw,180px)}
+[data-shot=latte] .sundae-type{font-size:min(17vw,262px);margin-inline:13%}
+.sundae-cup{position:absolute;top:49%;left:50%;height:121%;aspect-ratio:1;transform:translate(calc(-50% + var(--slide)),calc(-50% + var(--lift)));transition:transform .32s ease-out}
+.sundae-shadow{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);width:27%;height:10%;background:radial-gradient(ellipse, #81300e47,transparent 68%);filter:blur(4px)}
+.sundae-cup svg,.drift svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(4px 10px 7px #5a1d081a)}
+.sundae-cup svg{animation:float-scoop 5s ease-in-out infinite}
+[data-shot=peanut] .sundae-cup{margin-left:-1.5%}
+[data-shot=latte] .sundae-cup{height:135%;top:51%}
+.gleams{height:100%;width:100%;position:absolute;color:white;pointer-events:none;animation:sugar-star 2.6s ease-in-out infinite}
+.drift{position:absolute;width:5.5%;transform:translate(calc(var(--slide) * var(--depth)),calc(var(--lift) * var(--depth))) rotate(var(--twist));transition:transform .55s ease-out}
+.drift svg{animation:fling 4s infinite ease-in-out alternate}
+.drift-0{left:14%;top:2%;--twist:-55deg;--depth:-1.9}
+.drift-1{left:24%;bottom:7%;--twist:52deg;--depth:2.8;width:8%}
+.drift-2{right:20%;top:3%;--twist:20deg;--depth:1.7;width:6%}
+.drift-3{right:10%;bottom:7%;--twist:41deg;--depth:-2.2;width:4%}
+.drift-1 svg{animation-delay:-3s}
+.drift-2 svg{animation-delay:-1.3s}
+.drift-3 svg{animation-delay:-1.9s}
+[data-shot=hallabong] .drift-0{left:9%;width:8%}
+[data-shot=hallabong] .drift-2{right:28%;top:auto;bottom:0;width:6.8%}
+[data-shot=hallabong] .drift-3{right:18%;top:4%;bottom:auto}
+@keyframes float-scoop{0%,100%{transform:translateY(-1.2%) rotate(-4deg)}50%{transform:translateY(.5%) rotate(1deg)}}
+@keyframes sugar-star{0%,100%{opacity:.52}50%{opacity:1}}
+@keyframes fling{from{transform:rotate(-15deg) translateY(6%)}to{transform:rotate(18deg) translateY(-10%)}}
+.sundae-arrows{position:absolute;left:3%;right:3%;top:48%;display:flex;align-items:center;justify-content:space-between;transform:translateY(-50%);pointer-events:none}
+.sundae-arrows button{pointer-events:auto;border-radius:100%;background:#fffffff2;color:var(--pulp);width:clamp(46px,4.5vw,70px);aspect-ratio:1;display:grid;place-items:center;box-shadow:0 4px 0 var(--shade);transition:.2s}
+.sundae-arrows button svg{width:50%;height:50%}
+.sundae-arrows button:active{transform:translateY(3px);box-shadow:none}
+.sundae-selected,.sundae-selected p,.sundae-selected button,.sundae-switch,.sundae-switch button{display:flex;align-items:center;justify-content:center;gap:12px}
+.sundae-selected{position:relative;margin:12px auto 16px;flex-wrap:wrap;gap:8px 20px}
+.sundae-selected p{font-size:clamp(19px,2vw,31px);letter-spacing:-.045em;line-height:1.4}
+.sundae-selected b{color:var(--pulp)}
+.sundae-play{gap:8px!important;font-size:14px;font-weight:800;border:1px solid currentColor;border-radius:50px;min-height:40px;padding:0 16px}
+.sundae-switch{position:relative;gap:3px;border-radius:60px;background:#ffffffad;width:max-content;padding:5px;margin:auto}
+.sundae-switch button{font-size:17px;gap:7px;min-height:48px;border-radius:40px;padding:4px 22px;font-weight:800;transition:color .2s,background-color .2s}
+.sundae-switch .ingredient{width:30px;height:30px}
+.sundae-switch [aria-pressed=true],.sundae-play:hover,.sundae-arrows button:hover{background:var(--ink);color:white}
+.sundae-switch button:not([aria-pressed=true]):hover{background:white}
+.sundae-cream{position:absolute;width:101%;left:-.5%;height:clamp(24px,3.6vw,58px);bottom:-1px;pointer-events:none}
+.sundae-reel{border:0;border-radius:24px;padding:14px 18px;color:var(--ink);max-height:90dvh;width:min(92vw,70vh,650px);margin:auto;overscroll-behavior:contain}
+.sundae-reel::backdrop{background:#260c09ab;backdrop-filter:blur(8px)}
+.sundae-reel>div:first-child{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sundae-reel h2{font-size:clamp(18px,2.5vw,28px)}
+.sundae-reel button{border-radius:50%;font-size:27px;width:44px;line-height:44px;background:var(--cream)}
+.sundae-reel video{width:100%;display:block;border-radius:14px;max-height:62dvh;background:#231508}
+.sundae-reel p{font-size:14px;margin-top:10px}
+html:has(.sundae-reel[open]){overflow:hidden}
+.prices-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:38px 0 22px}
+.prices-heading h2{font-size:clamp(26px,3vw,42px)}
+.prices-heading .jump{margin:0}
+.menu.all .recipes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,42px)}
+.menu.all .flavor-board .flavor{display:flex;flex-direction:column;align-items:stretch;border:none;gap:0;padding-top:4px}
+.menu.all .flavor-board figure{aspect-ratio:1.22;margin:0}
+.menu.all .recipe{position:relative;padding-top:22px;display:flex;flex-direction:column;flex:1}
+.menu.all .recipe h2{font-size:clamp(22px,2.05vw,32px);line-height:1.3}
+.menu.all .recipe .words,.menu.all .alias{font-size:16px;line-height:1.65}
+.menu.all .recipe .season{position:absolute;top:-50px;left:14px;background:#fff;padding:6px 12px;border-radius:24px;font-size:13px}
+.menu.all .price{margin-top:auto;padding-top:12px}
+.menu.all .price dd{font-size:24px}
+.menu.all .recipe :is(.words,.alias):has(+dl){padding-bottom:18px}
+.menu.all .tray{margin-top:12px}
+.side-shots{display:flex;gap:12px;margin-top:20px}
+.side-shots img{width:calc(50% - 6px);border-radius:22px}
+.sundae.idle *,body:has(.udo-motion.udo-start,.sundae-reel[open]) .sundae *{animation-play-state:paused}
+@media(max-width:860px){
+ .menu.all .recipes{grid-template-columns:1fr;gap:0}
+ .menu.all .flavor-board .flavor{display:grid;grid-template-columns:38% 1fr;gap:20px;align-items:center;padding-block:24px;border-top:1px solid var(--line)}
+ .menu.all .recipe{padding:0}
+ .menu.all .recipe .season{position:static;padding:0;margin-bottom:6px}
+ .menu.all .flavor-board figure{aspect-ratio:1}
+ .sundae-arrows{left:2%;right:2%}
+}
+@media(max-width:650px){
+ .sundae-intro{padding-top:2px;min-height:52px}
+ .sundae-intro a{font-size:14px}
+ .sundae-scene{height:clamp(278px,76vw,350px);margin:0 auto}
+ .sundae-type,[data-shot=latte] .sundae-type,[data-shot=hallabong] .sundae-type{inset:0 0 auto;display:flex;justify-content:center;font-size:24vw;margin:0;letter-spacing:-.032em}
+ [data-shot=hallabong] .sundae-type{font-size:18.6vw}
+ .sundae-arrows{left:5%;right:5%;top:67%}
+ .sundae-arrows button{width:44px}
+ .sundae-cup{top:63%;height:92%}
+ [data-shot=peanut] .sundae-cup{margin-left:-3%}
+ [data-shot=latte] .sundae-cup{top:64%;height:102%}
+ .drift-0,[data-shot=hallabong] .drift-0{width:9%;top:38%;left:9%}
+ .drift-1{width:12%;bottom:1%;left:16%}
+ .drift-2,[data-shot=hallabong] .drift-3{width:9%;top:31%;right:9%}
+ .drift-3,[data-shot=hallabong] .drift-2{width:9%;bottom:6%;right:17%}
+ .sundae-selected{gap:9px;margin:10px auto 13px}
+ .sundae-selected p{font-size:clamp(15px,4.55vw,21px);gap:7px}
+ .sundae-selected button{font-size:12px;padding:0 10px;gap:4px!important}
+ .sundae-switch button{font-size:clamp(13px,3.6vw,16px);min-height:44px;padding:4px 3vw;gap:4px}
+ .sundae-switch .ingredient{width:5.6vw;height:5.6vw}
+ .prices-heading{padding:22px 0 0}
+ .prices-heading .jump{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px}
+ .prices-heading .jump a{justify-content:center}
+ .menu.all .flavor-board .flavor{grid-template-columns:1fr;gap:16px;border-top:none}
+ .menu.all .flavor-board figure{aspect-ratio:1.3}
+ .menu.all .recipe h2{font-size:24px}
+ .menu.all .recipe .words{margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){.sundae,.sundae *{animation:none!important;transition:none!important}}
+@media print{.sundae{display:none}}

@@ -117,6 +117,9 @@ def prepare(source,route,public,picture):
             return ingredients[0]+group+ingredients[-1]
         buttons=''.join(f'<button type="button" data-flavor="{item["id"]}" aria-pressed="{str(i==0).lower()}">{ingredient(item["id"])}{e(item["flavor"])}</button>'
                         for i,item in enumerate(prices))
+        if route=='menu/':
+            from sundae import stage
+            source=source.replace('{{SUNDAE}}',stage(prices,ingredient))
         choices=''
         steps='''<div class="taste-steps" hidden>
           <button type="button" aria-label="이전 메뉴">[[icon:arrow-left]]</button>
@@ -157,7 +160,7 @@ def prepare(source,route,public,picture):
         source=source.replace('{{'+key+'}}',e(val))
     if route in ('','menu/'):
         data='<script id="menu-data" type="application/json">'+json.dumps({'menu':menu,'store':store,'notice':public['notice']},ensure_ascii=False).replace('<','\\u003c')+'</script>'
-        return source.replace('{{TASTE}}',ui+data+'<!-- SELECTOR -->'),([] if route else ['counter.css']),['menu.js']+([] if route else ['scoops.js'])
+        return source.replace('{{TASTE}}',ui+data+'<!-- SELECTOR -->'),(['sundae.css'] if route else ['counter.css']),['menu.js','scoops.js']
     if route=='reservation/':
         data={'hours':store['hours'],'closures':store['closures'],'items':prices,'policy':public['visitPass']['policy']}
         return source.replace('@@VISIT_CONFIG@@',json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')),['visit.css'],['visit.js']
