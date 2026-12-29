@@ -1,0 +1,126 @@
+/* The arch extends past both sides of the page. Move the wooden shapes,
+   not their layout boxes, to keep the controls and the next section still. */
+.magnet-fan {
+ --paint:#ffdc92;--type:#572b18;--step:clamp(155px,23vw,346px);
+ isolation:isolate;position:relative;overflow:hidden;color:var(--type);
+ background-color:var(--paint);
+ background-image:radial-gradient(ellipse 80% 86% at 50% 42%,#ffffff8f,transparent 77%);
+ text-align:center;transition:background-color .6s ease,color .4s ease;padding-bottom:clamp(24px,2.6vw,44px)
+}
+.magnet-fan[data-current=ice]{--paint:#ffc7b8;--type:#752e22}
+.magnet-fan[data-current=ticket]{--paint:#a5e3ee;--type:#113f63}
+.magnet-fan[data-current=sign]{--paint:#c3e9af;--type:#144f3d}
+.magnet-fan[data-current=gull]{--paint:#bedaf5;--type:#223f71}
+.magnet-fan[data-current=photo]{--paint:#f8cec4;--type:#6e2e3b}
+.magnet-fan[data-current=boat]{--paint:#d9c4eb;--type:#442754}
+.magnet-fan[data-current=resin]{--paint:#8cdfd4;--type:#003f58}
+.magnet-fan[data-current=set]{--paint:#ffd2a2;--type:#592e1a}
+.magnet-fan .fan-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding-top:clamp(6px,1.2vw,20px)}
+.magnet-fan .fan-top :is(h1,h2,h3){font:800 clamp(16px,1.45vw,21px)/1.32 IslandText,sans-serif;letter-spacing:-.05em;color:inherit;margin:0}
+.fan-top a{display:inline-flex;align-items:center;gap:5px;font-size:15px;min-height:44px;font-weight:800;text-decoration:none}
+.fan-top a:hover{text-decoration:underline}
+.fan-arc{width:min(100%,1504px);height:calc(var(--step)*1.02);margin:0 auto 1vw;position:relative;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
+.fan-arc:active{cursor:grabbing}
+.fan-arc::before,.fan-arc::after{content:"";position:absolute;top:46%;left:50%;z-index:-1;pointer-events:none;aspect-ratio:1;
+ width:calc(var(--step)*1.35);border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff4;
+ box-shadow:0 0 0 calc(var(--step)*.15) #ffffff20,0 0 0 calc(var(--step)*.32) #fff1}
+.fan-arc::after{width:calc(var(--step)*1.98);border:1px dashed #fff8;box-shadow:none}
+.fan-pieces{position:absolute;inset:0;pointer-events:none}
+.fan-piece{
+ --x:0%;--y:0%;--angle:0deg;--scale:1;
+ position:absolute;left:50%;top:46%;width:var(--step);height:var(--step);grid-template:100% / 100%;
+ display:grid;place-items:center;pointer-events:auto;transform-origin:50% 50%;
+ transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--angle)) scale(var(--scale));
+ transition:transform .68s cubic-bezier(.22,.8,.23,1.04),opacity .45s;
+ border-radius:25%;cursor:pointer;outline-offset:-6px
+}
+.fan-piece[data-slot="0"]{z-index:5;cursor:grab}
+.fan-piece[data-slot="-1"]{--x:-85%;--y:10%;--scale:.65;--angle:-9deg;z-index:4}
+.fan-piece[data-slot="1"]{--x:85%;--y:10%;--scale:.65;--angle:9deg;z-index:4}
+.fan-piece[data-slot="-2"]{--x:-151%;--y:19%;--scale:.55;--angle:-16deg;z-index:3}
+.fan-piece[data-slot="2"]{--x:151%;--y:19%;--scale:.55;--angle:16deg;z-index:3}
+.fan-piece[data-slot="-3"]{--x:-207%;--y:26%;--scale:.46;--angle:-22deg;z-index:2;opacity:.77}
+.fan-piece[data-slot="3"]{--x:207%;--y:26%;--scale:.46;--angle:22deg;z-index:2;opacity:.77}
+.fan-piece[data-slot="-4"],.fan-piece[data-slot="4"]{--x:267%;--y:33%;--scale:.32;--angle:32deg;opacity:0;pointer-events:none;transition:none}
+.fan-piece[data-slot="-4"]{--x:-267%;--angle:-32deg}
+.fan-piece svg{display:block;width:96%;height:96%;overflow:visible;pointer-events:none;
+ filter:drop-shadow(0 3px 2px #63321d38) drop-shadow(3px 13px 10px #45260d2b);
+ transition:transform .34s cubic-bezier(.23,.81,.21,1.2)}
+.fan-piece:not([data-slot="0"]) svg{filter:drop-shadow(1px 4px 3px #402c2254) drop-shadow(3px 13px 9px #63321d30)}
+.fan-piece[data-slot="0"]::after{
+ content:"";position:absolute;bottom:-6%;width:65%;height:6%;border-radius:50%;
+ background:radial-gradient(ellipse,#522a142b,transparent 72%);pointer-events:none}
+.fan-piece:disabled{cursor:default}
+@media(hover:hover){
+ .fan-piece:not([data-slot="0"]):enabled:hover svg{transform:translateY(-7%) scale(1.08)}
+ .fan-piece[data-slot="0"]:hover svg{transform:rotate(-3deg) scale(1.045)}
+ .fan-nav button:hover{background:#fff}
+}
+.fan-decor{pointer-events:none;position:absolute;inset:0;z-index:-1}
+.fan-decor svg,.fan-decor i{position:absolute;display:block}
+.fan-decor svg:nth-child(-n+3){width:clamp(23px,3.1vw,45px);filter:drop-shadow(3px 7px 4px #673f2826)}
+.fan-decor svg:nth-child(1){left:26%;top:5%;transform:rotate(42deg)}
+.fan-decor svg:nth-child(2){right:13%;top:21%;transform:rotate(60deg)}
+.fan-decor svg:nth-child(3){right:26%;bottom:0;transform:rotate(-24deg)}
+.fan-birds{left:8%;top:19%;width:5.7%;transform:rotate(-8deg);opacity:.57}
+.fan-rays{left:59%;top:1%;width:3%;transform:rotate(15deg);color:#fff}
+.fan-decor i{width:clamp(10px,2vw,32px);aspect-ratio:1;background:#fff;clip-path:polygon(50% 0,62% 36%,100% 50%,63% 62%,50% 100%,37% 62%,0 50%,37% 36%)}
+.fan-decor i:nth-of-type(1){left:35%;top:29%}
+.fan-decor i:nth-of-type(2){right:23%;top:14%;width:1.2%}
+.fan-decor i:nth-of-type(3){left:21%;top:91%;width:1.4%}
+.fan-decor i:nth-of-type(4){right:35%;top:77%;width:2.3%}
+.fan-nav{display:flex;justify-content:center;align-items:center;gap:13px;position:relative;z-index:6;width:fit-content;margin:0 auto}
+.fan-nav button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fffc;transition:background .2s;color:inherit;box-shadow:0 3px 12px #422e1512}
+.fan-nav .fan-cycle{position:absolute;left:calc(100% + 9px);background:transparent;box-shadow:none}
+.fan-cycle svg{width:17px;height:17px}
+.fan-cycle[aria-pressed=true] path+path,.fan-cycle[aria-pressed=false] path:first-child{display:none}
+.fan-nav span{font:700 14px/1 Manrope,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.025em}
+.fan-labels{position:relative;z-index:2;margin:14px auto 0;width:94%}
+.fan-title{display:inline-block;font:500 clamp(32px,4.25vw,68px)/1.16 var(--round);letter-spacing:-.057em;text-decoration:none}
+.fan-title:hover{text-decoration:underline;text-decoration-thickness:2px}
+.fan-labels p{font-size:clamp(15px,1.45vw,19px);margin-top:6px;line-height:1.48}
+.fan-buy{display:flex;align-items:center;justify-content:center;gap:clamp(14px,1.7vw,24px);margin-top:17px}
+.fan-buy strong{font-size:clamp(22px,2.15vw,31px);line-height:1;letter-spacing:-.04em}
+.fan-buy .gift-picker{width:159px;margin:0}
+.fan-buy .gift-add{background:var(--type);color:white;border:0;font-size:16px;min-height:48px}
+.fan-buy .stepper{background:#fff;color:var(--type);min-height:48px;padding-inline:2px}
+.fan-buy .stepper [data-plus]:enabled{background:var(--type);color:white}
+.fan-instore{margin:12px 0 0;font-size:14px;line-height:1.4}
+.magnet-fan:after{content:"";position:absolute;inset:auto 0 0;height:8px;background:radial-gradient(circle at 50% 100%,var(--paper) 6px,transparent 7px) center bottom/20px 8px repeat-x}
+.keepsake-counter .magnet-fan{--paper:#fffaf0}
+@media(min-width:1505px){.fan-arc{margin-bottom:16px}}
+@media(max-width:900px){
+ .magnet-fan{--step:30vw}
+ .fan-piece[data-slot="-1"]{--x:-87%}.fan-piece[data-slot="1"]{--x:87%}
+ .fan-piece[data-slot="-2"]{--x:-150%}.fan-piece[data-slot="2"]{--x:150%}
+ .fan-arc{margin:10px auto 14px}
+ .fan-decor svg:nth-child(1){left:20%}.fan-decor svg:nth-child(2){right:10%;top:6%}
+ .fan-birds{top:16%}
+ .fan-rays{left:62%}
+}
+@media(max-width:600px){
+ .magnet-fan{--step:min(49vw,230px);padding-bottom:27px}
+ .fan-top a{font-size:14px}
+ .fan-arc{margin-top:18px;margin-bottom:18px}
+ .fan-piece[data-slot="-1"]{--x:-85%;--angle:-14deg}
+ .fan-piece[data-slot="1"]{--x:85%;--angle:14deg}
+ .fan-rays{left:70%;top:0;width:7%}
+ .fan-birds{left:5%;top:6%;width:11%}
+ .fan-decor svg:nth-child(1){left:20%;top:16%}
+ .fan-decor svg:nth-child(2){top:12%;right:7%}
+ .fan-decor svg:nth-child(3){right:16%;bottom:1%}
+ .fan-decor i:nth-of-type(1){left:30%;top:-4%;width:5%}
+ .fan-decor i:nth-of-type(2){right:13%;top:33%;width:3%}
+ .fan-decor i:nth-of-type(3){left:22%;top:85%;width:4%}
+ .fan-decor i:nth-of-type(4){right:32%;top:69%;width:5%}
+ .fan-title{font-size:clamp(22px,7.45vw,36px);letter-spacing:-.055em}
+ .fan-labels{margin-top:12px}
+ .fan-labels p{font-size:clamp(13px,3.7vw,14px);letter-spacing:-.036em}
+ .fan-buy{margin-top:13px}
+ .fan-buy .gift-picker{width:148px}
+ .fan-buy .gift-add{font-size:15px}
+ .fan-instore{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.magnet-fan,.magnet-fan *{transition:none!important}}
+.magnet-fan.fan-still,.fan-still .fan-piece,.fan-still .fan-piece svg{transition:none}
+@media print{.magnet-fan{display:none}}

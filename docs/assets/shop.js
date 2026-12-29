@@ -62,7 +62,8 @@
     previous = null;
     save();
     draw();
-    const {picker, line} = views.get(item.id);
+    const {line} = views.get(item.id);
+    const picker = source.closest(".gift-picker");
     const inBag = line.contains(source);
     if (inBag && !n) {
       const next = lines.querySelector('li:not([hidden]) [data-minus]');
@@ -96,15 +97,15 @@
 
   for (const item of catalog) {
     const {id, name} = item;
-    const picker = document.querySelector('[data-pick="' + id + '"]');
+    const pickers = [...document.querySelectorAll('[data-pick="' + id + '"],[data-fan-pick="' + id + '"]')];
     const line = byId('gift-line').content.firstElementChild.cloneNode(true);
     const link = line.querySelector('a');
     link.href = '/shop/#magnet-' + id;
     link.querySelector('span').textContent = name;
     lines.appendChild(line);
-    views.set(id, {line, picker});
+    views.set(id, {line, pickers});
     bind(line, item);
-    if (picker) {
+    for (const picker of pickers) {
       bind(picker, item);
       picker.hidden = false;
     }
@@ -114,19 +115,18 @@
     let total = 0, count = 0;
     for (const {id, price} of catalog) {
       const qty = quantities[id] || 0;
-      const {line, picker} = views.get(id);
+      const {line, pickers} = views.get(id);
       line.hidden = !qty;
       if (qty) {
         const image = line.querySelector('img');
         if (!image.hasAttribute('src')) image.src = '/assets/magnets/' + id + '.jpg';
         line.querySelector('b').textContent = money(qty * price);
       }
-      if (picker) {
+      for (const picker of pickers) {
         picker.querySelector('.gift-add').hidden = !!qty;
         picker.querySelector('.stepper').hidden = !qty;
       }
-      for (const row of [line, picker]) {
-        if (!row) continue;
+      for (const row of [line, ...pickers]) {
         row.querySelector('[data-count]').textContent = qty;
         row.querySelector('[data-plus]').disabled = qty === maximum;
       }

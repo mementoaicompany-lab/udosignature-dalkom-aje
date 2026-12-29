@@ -42,6 +42,7 @@ function fixture(route, stored, blocked = false) {
   assert.equal(q('.ship-heading span').textContent, '배송비 미정');
   assert.equal(q('#basket input, #basket textarea, #basket form'), null);
   w.eval(read('docs/assets/shop.js'));
+  w.eval(read('docs/assets/magnet-fan.js'));
   return {w, q, click, sum};
 }
 function pick(id) { return '[data-pick="' + id + '"] '; }
@@ -49,6 +50,8 @@ const home = fixture('');
 home.sum(0,0);
 home.click(pick('cookie')+'.gift-add');
 home.click(pick('cookie')+'[data-plus]');
+home.click('.fan-back');
+assert.equal(home.q('.magnet-fan').dataset.current,'set');
 home.click(pick('set')+'.gift-add');
 home.sum(3,41000);
 const saved = home.w.localStorage.getItem(key);

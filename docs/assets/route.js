@@ -36,7 +36,7 @@
   let scope = page(true);
   const keep = /^\/(?:assets\/(?:route|visitor-count|island-family)|ferry-status)\.js(?:\?|$)/;
   // Only run local category entry points. Never evaluate text from a response.
-  const allowed = /^\/(?:assets\/(?:site|island|basket|rental|drive|navigation|reveal|ferry|brand|menu|shop|scoops|visit)|i18n|main|motion|journey|map\/start)\.js(?:\?v=[a-f0-9]+)?$/;
+  const allowed = /^\/(?:assets\/(?:site|island|basket|rental|drive|navigation|reveal|ferry|brand|menu|shop|scoops|magnet-fan|visit)|i18n|main|motion|journey|map\/start)\.js(?:\?v=[a-f0-9]+)?$/;
   function scripts(next) {
     const items = [];
     // Inline UI modules on the first load execute before deferred scripts.

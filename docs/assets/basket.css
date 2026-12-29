@@ -10,9 +10,6 @@
 .stepper [data-plus]{background:#ffd044}
 .stepper [data-plus]:disabled{background:#f3e6d8;color:#79604e;cursor:default}
 .stepper span{min-width:23px;text-align:center}
-#souvenir-row li{display:flex;flex-direction:column}
-#souvenir-row li a{height:auto;flex:auto}
-#souvenir-row .gift-add{background:white}
 .keepsake-counter .shelf-bag{margin-top:14px;background:#522813;color:white;padding:11px 18px;font-size:15px}
 .shelf-bag span{color:#ffd85d}
 .gift-bag{
@@ -73,7 +70,7 @@ html:has(.gift-drawer[open]){overflow:hidden}
  .gift-drawer .gift-bag{padding-bottom:calc(17px + env(safe-area-inset-bottom))}
 }
 @media(hover:hover){
- .stepper button:not(:disabled):hover,.gift-add:hover,#souvenir-row .gift-add:hover{background:#522813;color:white}
+ .stepper button:not(:disabled):hover,.gift-add:hover{background:#522813;color:white}
  .line-info a:hover{text-decoration:underline}
  .line-info button:hover,#bag-close:hover{background:#ffe09a}
 }

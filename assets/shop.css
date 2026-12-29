@@ -1,21 +1,5 @@
-/* Cream paper, toasted lettering and a tiny parcel van on the shop counter. */
 .shop{--cocoa:#502509;--apricot:#a43d0a;color:var(--cocoa)}
-.shop-intro{background:#fff0cd;position:relative;isolation:isolate}
-.shop-intro:after{
-  content:"";position:absolute;inset:auto 0 -11px;height:12px;
-  background:radial-gradient(circle at 50% 0,#fff0cd 10px,transparent 11px) 50% 0/22px 12px repeat-x
-}
-.shop-intro>.wrap,.shop-info,.magnet-actions,#bag-jump{display:flex;align-items:center}
-.shop-intro>.wrap{justify-content:space-between;gap:16px;padding-block:clamp(24px,3vw,39px)}
-.gift-kicker{font-size:15px;font-weight:800;color:var(--apricot)}
-.shop h1{margin:4px 0 11px;line-height:1.2}
-.shop-intro h1+p{font-size:clamp(15px,1.35vw,18px);line-height:1.55}
-.parcel-stamp{margin-inline:auto 5%;width:clamp(150px,20vw,230px);color:#57260b;transform:rotate(-6deg)}
-.parcel-stamp svg{display:block;width:100%;height:auto;overflow:visible}
-@media(prefers-reduced-motion:no-preference){
-  .parcel-stamp .parcel-car{animation:gift-delivery .8s ease-in-out 5 alternate;transform-origin:center}
-  @keyframes gift-delivery{55%{transform:translate(2px,-2px) rotate(1deg)}}
-}
+.shop-info,.magnet-actions,#bag-jump{display:flex;align-items:center}
 .shop-info{gap:10px 14px;margin-block:32px 24px;font-size:14px;line-height:1.45;color:#765239;flex-wrap:wrap}
 .shop-info b{border-radius:100px;color:#8e3509;padding:6px 13px;background:#fff2dc}
 .shop-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(323px,31%);gap:clamp(23px,3vw,40px);align-items:start}
@@ -46,9 +30,6 @@
  #bag-jump strong{color:var(--sun)}
 }
 @media(max-width:720px){
- .shop-intro>.wrap{position:relative}
- .shop-intro h1+p{margin-top:14px}
- .parcel-stamp{position:absolute;right:0;top:19px;margin:0;width:clamp(90px,29vw,139px)}
  .shop-info{font-size:13px;margin-block:27px 20px;gap:8px}
  .shop-info b{font-size:13px;padding:5px 9px}
  .magnet-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 14px}
@@ -57,9 +38,5 @@
  .magnet p{margin-bottom:8px}
  .magnet-actions{align-items:flex-start;flex-direction:column}
  .magnet .gift-picker{width:100%}
-}
-@media(max-width:340px){
- .shop h1{font-size:32px}
- .parcel-stamp{width:84px}
 }
 @media print{#bag-jump{display:none!important}}

@@ -3,7 +3,7 @@ structured data, the supported browser tool and the plain JSON guide."""
 import json
 from html import escape as e
 from pathlib import Path
-from shop import CATALOG, DESIGNS, product_list, tiles, picker
+from shop import CATALOG, product_list, tiles
 
 nav_items=[('/','홈'),('/reservation/','예약'),('/shop/','소품 숍'),('/menu/','메뉴'),('/story/','이야기'),('/visit/','오시는 길')]
 logo='<img src="/assets/dalkom-face.png" width="292" height="293" alt="달콤아재 얼굴 로고"><b>달콤아재</b>'
@@ -98,14 +98,9 @@ def prepare(source,route,public,picture):
         return '<dl class="counter-list">'+''.join(rows)+'</dl>'
     source=source.replace('{{EXTRAS}}',shelf('extras')).replace('{{GIFTS}}',shelf('souvenirs'))
     source=source.replace('{{SOURCE}}',menu['source']).replace('{{CHECKED}}',menu['checkedAt'])
-    if '{{SOUVENIR_ROW}}' in source:
-        strip=[]
-        for item in CATALOG:
-            key=item['id']
-            photo=picture('magnets/'+key+'.jpg',DESIGNS[key])
-            strip.append(f'''<li><a href="/shop/#magnet-{key}">{photo}
-                <span>{e(item['name'])}</span><b>{item['price']:,}원</b></a>{picker(item)}</li>''')
-        source=source.replace('{{SOUVENIR_ROW}}',''.join(strip))
+    if '{{MAGNET_FAN}}' in source:
+        from magnet_fan import fan
+        source=source.replace('{{MAGNET_FAN}}',fan(route))
     if '{{TASTE}}' in source:
         # One readable HTML list even when JavaScript and the choice controls aren't available.
         files=Path(__file__).parent/'src'
@@ -160,12 +155,12 @@ def prepare(source,route,public,picture):
         source=source.replace('{{'+key+'}}',e(val))
     if route in ('','menu/'):
         data='<script id="menu-data" type="application/json">'+json.dumps({'menu':menu,'store':store,'notice':public['notice']},ensure_ascii=False).replace('<','\\u003c')+'</script>'
-        return source.replace('{{TASTE}}',ui+data+'<!-- SELECTOR -->'),(['sundae.css'] if route else ['counter.css']),['menu.js','scoops.js']
+        return source.replace('{{TASTE}}',ui+data+'<!-- SELECTOR -->'),['sundae.css' if route else 'counter.css','magnet-fan.css'],['menu.js','scoops.js','magnet-fan.js']
     if route=='reservation/':
         data={'hours':store['hours'],'closures':store['closures'],'items':prices,'policy':public['visitPass']['policy']}
         return source.replace('@@VISIT_CONFIG@@',json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')),['visit.css'],['visit.js']
     if route=='story/':
         return source.replace('{{FILM_BUTTON}}',FILM_BUTTON),[],['scoops.js']
     if route=='shop/':
-        return source.replace('{{MAGNETS}}',tiles(picture)),['shop.css'],[]
+        return source.replace('{{MAGNETS}}',tiles(picture)),['shop.css','magnet-fan.css'],['magnet-fan.js']
     return source,[],[]
