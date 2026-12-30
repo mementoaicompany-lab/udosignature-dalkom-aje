@@ -3,17 +3,24 @@
   if (!feed) return;
   const list = feed.querySelector('ul');
   const first = list.firstElementChild.cloneNode(true);
-  const more = feed.querySelector('.blog-more');
+  const pages = feed.querySelector('.blog-pages');
+  const prev = pages.querySelector('.blog-prev');
+  const next = pages.querySelector('.blog-next');
+  const number = pages.querySelector('.blog-page');
   const field = feed.querySelector('input');
   const status = feed.querySelector('.blog-status');
   const total = Number(feed.dataset.total);
-  const initial = list.childElementCount;
-  let archive, pending, matches;
+  const size = list.childElementCount;
+  let pending, page = 1;
+  let request = 0;
   const normalize = text => text.normalize('NFC').toLowerCase().replace(/\s+/g, '');
-  const label = size => {
-    more.hidden = list.childElementCount >= size;
-    more.querySelector('span').textContent = list.childElementCount + ' / ' + size;
-  };
+  function label(count) {
+    const last = Math.ceil(count / size);
+    pages.hidden = last <= 1;
+    prev.disabled = page <= 1;
+    next.disabled = page >= last;
+    number.textContent = last ? page + ' / ' + last : '';
+  }
   // Only same-site metadata is fetched. A reader opens the original on Naver.
   function load() {
     if (!pending) pending = fetch(feed.dataset.archive, {mode:'same-origin'})
@@ -27,9 +34,6 @@
               row.every(cell => typeof cell === 'string') &&
               /^[\w][\w.-]{0,60}\/\d{8,14}$/.test(row[0]) &&
               /^\d{4}-\d{2}-\d{2}$/.test(row[3]))) throw Error();
-        archive = rows;
-        matches = rows;
-        status.textContent = '';
         return rows;
       }).catch(() => {
         pending = null;
@@ -37,10 +41,19 @@
       });
     return pending;
   }
-  function append(count, focus) {
-    const start = list.childElementCount;
-    const next = document.createDocumentFragment();
-    for (const [slug, title, author, day] of matches.slice(start, start+count)) {
+  async function show(target) {
+    const id = ++request;
+    list.setAttribute('aria-busy', 'true');
+    const archive = await load();
+    if (id !== request) return;
+    list.removeAttribute('aria-busy');
+    if (!archive) return;
+    const query = normalize(field.value);
+    const matches = query ? archive.filter(([,title,author]) => normalize(title+' '+author).includes(query)) : archive;
+    page = Math.max(1, Math.min(target, Math.ceil(matches.length / size)));
+    const start = (page - 1) * size;
+    const fragment = document.createDocumentFragment();
+    for (const [slug, title, author, day] of matches.slice(start, start + size)) {
       const row = first.cloneNode(true);
       const link = row.querySelector('a');
       link.href = 'https://blog.naver.com/' + slug;
@@ -49,25 +62,15 @@
       const date = link.querySelector('time');
       date.dateTime = day;
       date.textContent = day.replaceAll('-', '.');
-      next.append(row);
+      fragment.append(row);
     }
-    list.append(next);
+    list.replaceChildren(fragment);
     label(matches.length);
-    if (focus) list.children[start]?.firstElementChild.focus({preventScroll:true});
+    status.textContent = query ? (matches.length ? '검색 결과 '+matches.length+'편' : '검색 결과가 없어요. 다른 단어로 찾아보세요.') : '';
   }
   field.closest('label').hidden = false;
   label(total);
-  field.addEventListener('input', async () => {
-    if (!archive && !(await load())) return;
-    const query = normalize(field.value);
-    matches = query ? archive.filter(([,title,author]) => normalize(title+' '+author).includes(query)) : archive;
-    list.replaceChildren();
-    append(initial, false);
-    status.textContent = query ? (matches.length ? '검색 결과 '+matches.length+'편' : '검색 결과가 없어요. 다른 단어로 찾아보세요.') : '';
-  });
-  more.addEventListener('click', async () => {
-    more.disabled = true;
-    if (archive || await load()) append(20, true);
-    more.disabled = false;
-  });
+  field.addEventListener('input', () => show(1));
+  prev.addEventListener('click', () => show(page - 1));
+  next.addEventListener('click', () => show(page + 1));
 })();

@@ -23,7 +23,7 @@ def blog_feed(store, data_url):
     links = ''.join(
         f'<li><a class="blog-entry" href="https://blog.naver.com/{slug}" target="_blank" rel="noopener noreferrer nofollow">'
         f'<b>{escape(title)}</b><span>{escape(author)}</span><time datetime="{day}">{day.replace("-",".")}</time>{arrow}</a></li>'
-        for slug, title, author, day in rows[:10])
+        for slug, title, author, day in rows[:5])
     return f'''<section class="blog-feed" data-archive="{data_url}" data-total="{total}" aria-labelledby="blog-title">
       <div class="blog-top"><div>
         <h1 id="blog-title"><span aria-hidden="true">N</span>네이버 블로그 리뷰</h1>
@@ -37,5 +37,9 @@ def blog_feed(store, data_url):
       </div>
       <ul id="blog-articles" aria-label="블로그 후기 원문 링크 (새 창)">{links}</ul>
       <p class="blog-status" role="status"></p>
-      <button class="blog-more" type="button" aria-controls="blog-articles" hidden>블로그 후기 더 보기 <span></span></button>
+      <div class="blog-pages" role="group" aria-label="블로그 리뷰 페이지" hidden>
+        <button class="blog-prev" type="button" aria-controls="blog-articles" aria-label="이전 페이지" disabled><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>이전</button>
+        <span class="blog-page" aria-live="polite" aria-atomic="true"></span>
+        <button class="blog-next" type="button" aria-controls="blog-articles" aria-label="다음 페이지">다음<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
     </section>'''
