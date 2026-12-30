@@ -13,9 +13,10 @@
   const motion = document.querySelector('.udo-motion');
   const reduced = window.matchMedia?.('(prefers-reduced-motion:reduce)');
   const phone = matchMedia('(max-width:620px) and (orientation:portrait)').matches;
+  const widePoster = video.poster;
   if (phone) {
     root.classList.add('portrait');
-    video.poster='/assets/scoop-peanut.webp';
+    video.poster = video.dataset.portraitPoster;
   }
   let mobileSource=phone;
   const automatic = () => !navigator.connection?.saveData && !/2g$/.test(navigator.connection?.effectiveType) &&
@@ -90,7 +91,7 @@
       blocked=false;
       root.classList.remove('portrait');
       video.removeAttribute('src');
-      video.poster='/assets/dalkom-cover.jpg';
+      video.poster = widePoster;
       sync();
       return;
     }

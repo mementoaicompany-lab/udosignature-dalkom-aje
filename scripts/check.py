@@ -70,13 +70,18 @@ for route,m in meta.items():
     check(blog_link or href in (family_links if in_route else external_links),route+': unknown external link '+href)
   if t=='video':
    film=a.get('data-film','')
-   expected=route=='' and film=='/assets/dalkom-30.mp4' and a.get('data-portrait')=='https://guide.udosignature.com/dalkom/hello-udo.mp4' and 'loop' in a or route=='story/' and film=='/assets/roast.mp4'
+   expected=route=='story/' and film=='/assets/roast.mp4'
+   if route=='':
+    expected=(film=='/assets/dal-sea.mp4' and 'loop' in a
+              and a.get('data-portrait')=='/assets/dal-sea-vertical.mp4'
+              and a.get('data-portrait-poster')=='/assets/dal-sea-vertical.jpg'
+              and a.get('poster')=='/assets/dal-sea.jpg')
    if route in ('menu/','reservation/'):
     expected=film in ('/assets/price-peanut.mp4','/assets/price-hallabong.mp4','/assets/price-latte.mp4') and 'loop' in a
    if route=='visit/':
     expected=film in ('/assets/shore-deck.mp4','/assets/shore-window.mp4')
    check(expected and 'muted' in a and 'playsinline' in a and a.get('preload')=='none' and 'src' not in a,route+': invalid film')
-  links=[a[k] for k in ['href','src','data-wave','data-film','poster'] if a.get(k)]
+  links=[a[k] for k in ['href','src','data-wave','data-film','data-portrait','poster','data-portrait-poster'] if a.get(k)]
   if a.get('srcset'):links += [v.strip().split()[0] for v in a['srcset'].split(',')]
   for href in links:
    u=urlparse(href)

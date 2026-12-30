@@ -31,8 +31,8 @@ for route,p in P.items():
  web=next(x for x in g if x['@type']=='WebPage');assert web['url']==C['baseUrl']+route
  assert web['dateModified']==p.get('updatedAt',C['designUpdatedAt']),route+' structured update date'
  assert 'signature-date' not in s and not re.search(r'달콤아재\s*·\s*\d{4}-\d{2}-\d{2}\s*수정',visible),route+' visible revision stamp'
- if route=='':
-  assert '자주 묻는 질문' not in visible and all(x['@type']!='FAQPage' for x in g),'Removed home FAQ'
+ if route in ('','reservation/'):
+  assert '자주 묻는 질문' not in visible and all(x['@type']!='FAQPage' for x in g),route+' removed FAQ'
  if not p.get('noindex'):
   assert page.guides==['/guide.json'],route+' one public guide for agents'
   owner=next(x for x in g if x.get('@id')==web['publisher']['@id'])
