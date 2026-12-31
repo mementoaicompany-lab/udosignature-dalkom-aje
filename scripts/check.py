@@ -57,6 +57,9 @@ for route,m in meta.items():
  account_fragments=['', '#basket'] + {'reservation/':['#visit-pass'], 'shop/':['#magnets']}.get(route,[])
  account_links={'https://account.udosignature.com/?returnTo='+quote((BASE if route=='404.html' else canonical)+fragment,safe='') for fragment in account_fragments}
  check({a['href'] for t,a in p.tags if t=='a' and a.get('class')=='account-link'}==account_links,route+': account links')
+ history='https://account.udosignature.com/orders/?returnTo='+quote(BASE if route=='404.html' else canonical,safe='')
+ check([a['href'] for t,a in p.tags if t=='a' and a.get('class')=='orders-link']==[history],route+': history link')
+ account_links.add(history)
  in_route=False
  for t,a in p.tags:
   if t=='/nav':in_route=False

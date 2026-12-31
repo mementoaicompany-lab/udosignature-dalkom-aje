@@ -154,4 +154,14 @@ def account_links(content, canonical):
                 'stroke-width="2" stroke-linecap="round" aria-hidden="true">'
                 '<circle cx="12" cy="7.5" r="4"/><path d="M4 21v-1a8 6 0 0 1 16 0v1"/></svg>'
                 f'<span>{label}</span></a>')
+    if '{{ORDERS}}' in content:
+        label = '예약내역' if canonical.startswith(DESTINATIONS['coco']) else '주문내역'
+        destination = quote(canonical, safe='')
+        orders = (f'<a class="orders-link" href="https://account.udosignature.com/orders/?returnTo={destination}" '
+                  'rel="nofollow noreferrer" referrerpolicy="no-referrer">'
+                  '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+                  'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+                  '<path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2Z M8 8h8 M8 13h5"/></svg>'
+                  f'<span>{label}</span></a>')
+        content = content.replace('{{ORDERS}}', orders)
     return re.sub(r'{{ACCOUNT(#[a-z-]+)?}}', render, content)

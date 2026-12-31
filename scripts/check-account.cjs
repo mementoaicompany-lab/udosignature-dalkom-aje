@@ -27,6 +27,12 @@ async function check(folder) {
     };
     const links = [...w.document.querySelectorAll('a.account-link')];
     assert(links.length >= 3);
+    const orders = q('a.orders-link');
+    assert.equal(orders.previousElementSibling, links[0]);
+    assert.equal(orders.nextElementSibling, cart);
+    assert.equal(orders.href, 'https://account.udosignature.com/orders/?returnTo='+encodeURIComponent(url));
+    assert.equal(orders.getAttribute('referrerpolicy'), 'no-referrer');
+    assert.equal(orders.textContent, '주문내역');
     assert.equal(links[0].textContent,'로그인');
     for (const link of links) {
       const target = new URL(link.href);
@@ -47,6 +53,7 @@ async function check(folder) {
     links[0].querySelector('span').textContent='로그인';
     w.dispatchEvent(new w.Event('udo:mount'));
     assert.equal(links[0].textContent,'내 계정');
+    assert.equal(orders.textContent, '주문내역');
     w.fetch = async () => { throw Error('offline'); };
     w.dispatchEvent(new w.PageTransitionEvent('pageshow',{persisted:true}));
     await next();
