@@ -1,5 +1,7 @@
 """The same brand panorama appears on the home page and every article."""
 from html import escape
+import re
+from urllib.parse import quote
 
 DESTINATIONS = {
     'coco': 'https://coconara.udosignature.com/',
@@ -138,3 +140,18 @@ def family(site, opening, lang='ko'):
     <button type="button" class="udo-motion" hidden aria-label="{pause}" data-play="{play}" data-pause="{pause}">
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/><path d="M4 1v14l10-7z"/></svg>
     </button></div>'''
+
+
+def account_links(content, canonical):
+    """Return to a known store page without forwarding visitor input."""
+    def render(match):
+        fragment = match[1] or ''
+        destination = quote(canonical + fragment, safe='')
+        label = '로그인 · 회원가입' if fragment else '로그인'
+        return (f'<a class="account-link" href="https://account.udosignature.com/?returnTo={destination}" '
+                'rel="nofollow noreferrer" referrerpolicy="no-referrer">'
+                '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+                'stroke-width="2" stroke-linecap="round" aria-hidden="true">'
+                '<circle cx="12" cy="7.5" r="4"/><path d="M4 21v-1a8 6 0 0 1 16 0v1"/></svg>'
+                f'<span>{label}</span></a>')
+    return re.sub(r'{{ACCOUNT(#[a-z-]+)?}}', render, content)

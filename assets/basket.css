@@ -78,3 +78,36 @@ html:has(.gift-drawer[open]){overflow:hidden}
  @keyframes open-gifts{from{opacity:.1;transform:translateY(28px)}}
 }
 @media print{.gift-bag,.gift-toast,.gift-picker{display:none!important}}
+
+/* Member access is separate from the local basket and order preview. */
+a.account-link {
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;
+  padding:0 5px;font-size:14px;font-weight:800;white-space:nowrap;text-decoration:none;color:#773509
+}
+a.account-link:is(:hover,:focus-visible) span {text-decoration:underline;text-underline-offset:4px}
+.bag-top .account-link,.shop-info .account-link {margin-left:auto}
+.bag-top .account-link {padding:0}
+.bag-top .account-link svg {display:none}
+@media (min-width:941px) and (max-width:1180px) {
+  .mast .mast-bar nav {column-gap:10px}
+  .mast .mast-bar {gap:8px}
+  .mast .header-links {gap:4px}
+  .mast .header-links .call {width:36px;background:none}
+  .mast .header-links .bag-link {padding-inline:10px;font-size:14px}
+}
+@media (max-width:500px), (min-width:941px) and (max-width:1050px) {
+  .mast a.account-link {padding:0 2px;min-width:44px}
+  .mast .account-link svg {display:none}
+}
+@media (max-width:465px) {
+  .mast .bag-name {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .mast .header-links .bag-link .lucide {display:block;font-size:17px}
+  .mast .header-links .bag-link {padding-inline:9px;min-width:44px}
+  .mast .header-links {gap:3px}
+  .mast .header-links .call {background:none;width:clamp(32px,10vw,44px)}
+}
+@media (max-width:370px) {
+  .bag-top h2 .lucide {display:none}
+  .bag-top h2 {font-size:22px}
+  .bag-top .account-link {font-size:13px}
+}

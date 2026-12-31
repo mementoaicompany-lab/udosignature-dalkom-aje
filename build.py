@@ -6,7 +6,7 @@ import shutil
 from html import escape
 from pathlib import Path
 from blog_feed import blog_feed
-from island_family import family
+from island_family import account_links, family
 from shop import bag_lines
 from urllib.parse import urlparse
 from symbols import symbols
@@ -132,7 +132,7 @@ def render(route,page):
                       ('MAP',C['map']),('HOURS',e(C['hours']))]:
         content=content.replace('{{'+key+'}}',value)
     content=re.sub(r'\{\{IMG:([^|}]+)\|([^|}]+)(?:\|(eager))?\}\}',lambda m:picture(m[1],m[2],bool(m[3])),content)
-    content=symbols(content)
+    content=symbols(account_links(content, BASE if route=='404.html' else canonical))
     def dimensions(m):
         if 'width=' in m[0]: return m[0]
         name=re.search(r'src="/assets/([^"]+)"',m[0])[1]
@@ -144,7 +144,7 @@ def render(route,page):
     content=content.replace('<!-- OPENING -->',opening) if '<!-- OPENING -->' in content else content+opening
     content=content.replace('<header class="mast">',family('cafe', not route)+'<header class="mast">',1)
     css+=f'<link rel="stylesheet" href="{asset("island-family.css")}">'
-    late=['island-family.js','visitor-count.js','reveal.js','shop.js']
+    late=['island-family.js','visitor-count.js','reveal.js','shop.js','account.js']
     if 'menu.js' in scripts:
         assert content.count('<!-- SELECTOR -->')==1
         content=content.replace('<!-- SELECTOR -->',inline_ui('island.js','menu.js'))

@@ -1,7 +1,7 @@
 """Deployment checks: SEO, cross-page fragments, redirect targets, isolation and assets."""
 from pathlib import Path
 from html.parser import HTMLParser
-from urllib.parse import urlparse,unquote
+from urllib.parse import urlparse,quote,unquote
 import json,re,xml.etree.ElementTree as ET
 R=Path(__file__).resolve().parents[1];D=R/'docs';C=json.loads((R/'site.config.json').read_text());BASE=C['baseUrl'];prefix=urlparse(BASE).path
 meta=json.loads((R/('pages.json' if (R/'pages.json').exists() else 'seo.pages.json')).read_text());errors=[]
@@ -54,6 +54,9 @@ for route,m in meta.items():
  check('id="gift-catalog"' in s and '/assets/shop.js?v=' in s,route+': catalog missing')
  for marker in ('id="dalkom-review-form"','id="visitor-dialog"','/assets/reviews.js?v=','/assets/reviews.css?v=','https://m.place.naver.com/restaurant/1497457696/review/visitor'):
   check(s.count(marker)==int(route=='reviews/'),route+': review isolation '+marker)
+ account_fragments=['', '#basket'] + {'reservation/':['#visit-pass'], 'shop/':['#magnets']}.get(route,[])
+ account_links={'https://account.udosignature.com/?returnTo='+quote((BASE if route=='404.html' else canonical)+fragment,safe='') for fragment in account_fragments}
+ check({a['href'] for t,a in p.tags if t=='a' and a.get('class')=='account-link'}==account_links,route+': account links')
  in_route=False
  for t,a in p.tags:
   if t=='/nav':in_route=False
@@ -67,7 +70,7 @@ for route,m in meta.items():
     blog_link=route=='reviews/' and not in_route and a.get('target')=='_blank' and 'noopener' in a.get('rel','').split() and (
      re.fullmatch(r'https://blog\.naver\.com/[\w.-]+/\d+',href) or
      unquote(href)=='https://search.naver.com/search.naver?where=blog&query=우도 달콤아재&nso=so:dd,p:all,')
-    check(blog_link or href in (family_links if in_route else external_links),route+': unknown external link '+href)
+    check(blog_link or (route=='privacy/' and href=='https://account.udosignature.com/privacy/') or href in account_links or href in (family_links if in_route else external_links),route+': unknown external link '+href)
   if t=='video':
    film=a.get('data-film','')
    expected=route=='story/' and film=='/assets/roast.mp4'

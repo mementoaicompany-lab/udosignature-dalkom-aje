@@ -34,7 +34,7 @@
     };
   }
   let scope = page(true);
-  const keep = /^\/(?:assets\/(?:route|visitor-count|island-family)|ferry-status)\.js(?:\?|$)/;
+  const keep = /^\/(?:assets\/(?:route|visitor-count|island-family|account)|ferry-status)\.js(?:\?|$)/;
   // Only run local category entry points. Never evaluate text from a response.
   const allowed = /^\/(?:assets\/(?:site|island|blog|basket|rental|drive|navigation|reveal|ferry|brand|menu|shop|scoops|reel|shore|magnet-fan|visit|reviews)|i18n|main|motion|journey|map\/start)\.js(?:\?v=[a-f0-9]+)?$/;
   function scripts(next) {
