@@ -1,0 +1,64 @@
+/* Keep channel shortcuts in the navigation flow, clear of media and basket controls. */
+.mast .header-links a.kakao-quick,.kakao-actions a,.kakao-bag {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;min-width:44px;flex:none;padding:10px 16px;
+  color:#191919;background:#fee500;border-radius:30px;white-space:nowrap;
+  font-size:15px;font-weight:800;line-height:1.35;text-decoration:none;letter-spacing:-.03em
+}
+.mast .header-links a.kakao-quick {font-size:14px;padding:9px 14px;gap:6px}
+.mast .header-links .kakao-quick svg {display:block;width:21px;height:21px}
+.kakao-support {
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+  width:min(90%,1160px);margin-inline:auto;padding:32px 0;gap:18px 26px;
+  text-align:left;letter-spacing:-.025em;line-height:1.55;
+  color:var(--talk-ink,#07396f);border-bottom:1px solid #18385721
+}
+.kakao-info strong {display:block;font-size:clamp(20px,2vw,24px);font-weight:800;line-height:1.4}
+.kakao-info p {margin:6px 0 3px;font-size:16px;font-weight:500;color:inherit}
+.kakao-info small {display:block;font-size:14px;color:#536171;line-height:1.5}
+.kakao-actions {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kakao-actions .kakao-follow {background:white;border:1px solid #bcc6cc;color:inherit}
+.kakao-follow span {font-size:18px;line-height:1}
+.kakao-bag {margin:12px auto 0;font-size:14px}
+:is(.kakao-quick,.kakao-bag,.kakao-actions a,.help-kakao):focus-visible {
+  outline:3px solid #083f78;outline-offset:2px;box-shadow:0 0 0 3px white
+}
+@media(hover:hover){
+  .mast .header-links a.kakao-quick:hover,.kakao-actions .kakao-chat:hover,.kakao-bag:hover {background:#ffda00}
+  .kakao-actions .kakao-follow:hover {border-color:currentColor}
+}
+@media(max-width:600px){
+  .kakao-support {padding-block:24px}
+  .kakao-actions {gap:7px}
+  .kakao-actions a {padding:10px 13px;font-size:14px;gap:5px}
+  .kakao-info p {font-size:15px}
+  .kakao-info small {font-size:13px}
+}
+.kakao-support {--talk-ink:#593319}
+.gift-bag .kakao-bag {display:flex;width:fit-content}
+@media(max-width:760px),(min-width:941px) and (max-width:1220px){
+  .mast .header-links a.kakao-quick {padding-inline:10px}
+  .kakao-quick .kakao-word {display:none}
+}
+@media(min-width:370px) and (max-width:469px){
+  .mast .header-links a.kakao-quick {min-width:65px;padding:7px;gap:4px;font-size:13px}
+}
+@media(max-width:369px),(min-width:470px) and (max-width:620px),(min-width:941px) and (max-width:1130px){
+  .mast .header-links a.kakao-quick {padding:0}
+  .mast .kakao-quick>span {display:none}
+}
+@media(max-width:675px),(min-width:941px) and (max-width:1180px){
+  .mast .header-links .call {display:none}
+}
+@media(max-width:520px){
+  .mast .mast-bar {width:94%}
+  .mast .header-links {gap:4px}
+  .mast .header-links a:is(.account-link,.orders-link) {padding-inline:0}
+  .mast .header-links .bag-link {padding-inline:7px}
+}
+@media(min-width:1281px){
+  .mast .mast-bar nav {column-gap:14px}
+  .mast .mast-bar {gap:12px}
+  .mast .header-links {gap:6px}
+}
+@media(max-width:363px){.mast .logo img {display:none}}

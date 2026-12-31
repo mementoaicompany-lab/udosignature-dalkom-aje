@@ -10,6 +10,7 @@ from island_family import account_links, family
 from shop import bag_lines
 from urllib.parse import urlparse
 from symbols import symbols
+from kakao import with_kakao
 from editorial import prepare, graph_entities, public_data, nav_items, logo
 from visitor_widget import widget
 
@@ -128,6 +129,7 @@ def render(route,page):
     drawer='' if route=='shop/' else '<dialog class="gift-drawer" aria-labelledby="basket-label">{{BASKET}}</dialog>'
     basket=html('basket.html').replace('{{BAG_LINES}}',bag_lines())
     content=content.replace('{{DRAWER}}',drawer).replace('{{BASKET}}',basket)
+    content=with_kakao(content,C,html('kakao.html'))
     for key,value in [('NAV',nav),('LOGO',logo),('VISITS',widget(C['visitorCounter']['site'],'/',route=='404.html')),
                       ('MAP',C['map']),('HOURS',e(C['hours']))]:
         content=content.replace('{{'+key+'}}',value)
@@ -144,6 +146,7 @@ def render(route,page):
     content=content.replace('<!-- OPENING -->',opening) if '<!-- OPENING -->' in content else content+opening
     content=content.replace('<header class="mast">',family('cafe', not route)+'<header class="mast">',1)
     css+=f'<link rel="stylesheet" href="{asset("island-family.css")}">'
+    css+=f'<link rel="stylesheet" href="{asset("kakao.css")}">'
     late=['island-family.js','visitor-count.js','reveal.js','shop.js','account.js']
     if 'menu.js' in scripts:
         assert content.count('<!-- SELECTOR -->')==1
