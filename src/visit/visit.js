@@ -37,16 +37,14 @@
     while(closed.has(date)) date=dayAt(date,1);
     return date;
   }
-  // Use the first usable time for the illustration. The original deposit is
-  // cancelled separately and never enters the price of the order.
-  function exampleBill(price, quote) {
-    const slot=quote.slots?.find(s=>s.available);
-    if(!slot || !Number.isInteger(price) || price<=0)return null;
-    const {name,rate}=slot;
-    return {name,rate,due:price-Math.floor(price*rate/100)};
+  // The separate, refundable deposit never enters the price of the order.
+  function exampleBills(price,quote){
+    if(!Number.isInteger(price)||price<=0)return [];
+    const rates=new Set(quote.slots?.filter(s=>s.available).map(s=>s.rate));
+    return [...rates].sort((a,b)=>a-b).map(rate=>({rate,due:price-Math.floor(price*rate/100)}));
   }
   if(typeof module==='object' && module.exports && typeof document==='undefined') {
-    module.exports={nowKst,benefits,firstAdvance,dayAt,exampleBill};
+    module.exports={nowKst,benefits,firstAdvance,dayAt,exampleBills};
     return;
   }
   const root=document.getElementById('visit-pass');
@@ -107,7 +105,7 @@
   function benefitDetails(){
     if(quote.error) return '<p class="vp-start">예약 불가</p><p>'+quote.error+' 다른 방문일을 골라 주세요.</p>';
     const first=hm(quote.earliest);
-    return '<p class="vp-start">'+first+'부터 사용 가능</p>'+
+    return '<p class="vp-start">'+first+'부터 · 매장 인증 시각 기준</p>'+
       '<p class="vp-caption">예약금 승인 마감 · '+label(quote.deadline)+' 24:00 (한국 시간)</p>'+slotList();
   }
   function renderQuote() {
@@ -116,14 +114,13 @@
     q('#vp-check').hidden=closed;
     q('#vp-reset').hidden=!closed;
     terms.hidden=closed;
-    const bill=exampleBill(item?.price,quote);
-    example.hidden=!bill;
-    if(bill){
+    q('.vp-refund-date').textContent=closed?'':label(dayAt(selected,1))+' 0시 전까지';
+    const bills=exampleBills(item?.price,quote);
+    example.hidden=!bills.length;
+    if(bills.length){
       q('.vp-product').textContent=item.name;
-      q('.vp-price').textContent=won(item.price);
-      q('.vp-period').textContent=bill.name;
-      q('.vp-saving').textContent=bill.rate+'% 할인';
-      q('.vp-pay').textContent=won(bill.due);
+      q('.vp-example dl').innerHTML='<div><dt>정가</dt><dd class="vp-price">'+won(item.price)+'</dd></div>'+
+        bills.map(b=>'<div><dt class="vp-saving">'+b.rate+'% 할인</dt><dd class="vp-pay">'+won(b.due)+'</dd></div>').join('');
     }
     q('#vp-result').innerHTML='<h2>'+visitLabel()+' 방문</h2>'+benefitDetails();
     if(dialog.open) summary();
@@ -131,8 +128,8 @@
   function summary() {
     q('.vp-disabled').hidden=!!quote.error;
     q('#vp-summary').innerHTML='<h3>'+visitLabel()+'</h3>'+benefitDetails()+(quote.error?'':
-      '<p>주문할 때 할인권을 보여 주세요. 사용 시각에 따라 아이스크림과 음료를 할인해 드려요.</p>'+
-      '<p>다른 할인과 함께 쓸 수 없어요.</p>');
+      '<p>주문할 때 본인 휴대폰의 할인권을 보여 주세요. 사장님이 매장 인증번호 4자리를 입력하면 할인율이 표시돼요.</p>'+
+      '<p>방문 당일 한 번, 아이스크림·음료에만 적용해요. 다른 할인과 함께 쓸 수 없어요.</p>');
     if(!quote.error){
       const copy=terms.cloneNode(true);
       copy.removeAttribute('id');
@@ -161,6 +158,7 @@
   const controller=new AbortController();
   const options={signal:controller.signal};
   root.addEventListener('click',event=>{
+    if(event.target.closest('#visit-verification'))return;
     const button=event.target.closest('button');
     tick();
     if(!button||button.disabled||!button.isConnected)return;

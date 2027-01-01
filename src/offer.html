@@ -1,9 +1,9 @@
 <aside class="pass-strip" aria-label="달콤아재 사전예약 혜택">
-  <a class="wrap" href="/reservation/#visit-pass">
-    <span class="pass-rate">
+  <div class="wrap">
+    <a class="pass-rate" href="/reservation/#visit-pass">
       <small>방문 전날 24:00 마감</small>
       <strong>최대 <b>@@maximum@@%</b> 할인</strong>
-    </span>
+    </a>
     <span class="pass-promise">
       <svg class="pass-bell" viewBox="0 0 84 78" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
         <g stroke="#542c14" stroke-width="2.5" transform="rotate(13 42 40)">
@@ -17,9 +17,13 @@
         <path d="M14 9Q14 20 25 20Q14 20 14 31Q14 20 3 20Q14 20 14 9Z" fill="#fff4bc"/>
         <path d="M72 43Q72 51 81 51Q72 51 72 60Q72 51 63 51Q72 51 72 43Z" fill="#ffdd5e"/>
       </svg>
-      <strong>미방문도 <span>예약금 @@amount@@원</span> <b>100% 환불</b></strong>
-      <small>아이스크림·음료 기본 @@advance@@% 할인 <span>@@earlyEnd@@ 전이나 @@lateStart@@부터는 @@maximum@@%</span></small>
+      <strong>못 오셔도 <span>예약금 @@amount@@원</span> <b>100% 환불</b></strong>
+      <small>아이스크림·음료 기본 @@advance@@% <span>@@earlyEnd@@ 전이나 @@lateStart@@부터 인증 시 @@maximum@@%</span></small>
+      <small>예약 준비 중 · 주문 시 휴대폰의 할인권을 사장님께 보여 주세요.</small>
     </span>
-    <span class="pass-date"><strong>예약하기 [[icon:arrow-right]]</strong><small>예약 준비 중 · 혜택 미리보기</small></span>
-  </a>
+    <span class="pass-date">
+      <a href="/reservation/#visit-pass">혜택 미리보기 [[icon:arrow-right]]</a>
+      <a href="/reservation/#visit-verification">[[icon:ticket-percent]] 할인권 사용</a>
+    </span>
+  </div>
 </aside>

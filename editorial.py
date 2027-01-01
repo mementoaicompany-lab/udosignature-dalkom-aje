@@ -15,9 +15,18 @@ FILM_BUTTON='''<button type="button" class="flavor-film" hidden>
 def public_data(c,p,editorial):
     menu=json.loads(Path(__file__).with_name('menu.json').read_text())
     menu['souvenirs']=CATALOG
+    policy=c['visitPolicy']
+    notice=('현재 예약과 결제는 준비 중입니다. '
+            f"방문 전날 24:00(한국 시간)까지 예약금 {policy['deposit']:,}원 결제 승인이 필요하며 당일 예약은 불가합니다. "
+            "주문 시 본인 휴대폰으로 할인권을 보여 주시면 사장님이 매장 인증번호 4자리를 입력합니다. "
+            f"인증 시각을 기준으로 {policy['earlyEnd']} 전과 {policy['lateStart']}부터는 {policy['advance']+policy['bonus']}%, "
+            f"그 외에는 {policy['advance']}% 할인합니다. "
+            "아이스크림·음료에만 적용하며 다른 할인과 중복되지 않습니다. 매장에서는 할인된 금액을 별도로 결제합니다. "
+            "사용 여부와 관계없이 방문일 다음 날 0시 전에 예약금 원결제의 전액 취소를 요청합니다. 결제수단에 따라 반영 시점은 달라질 수 있습니다.")
     return {'name':c['name'],'url':c['baseUrl'],'language':'ko','updated':c['designUpdatedAt'],
             'store':{key:c[key] for key in ('map','phone','hours','address','postalCode','hoursChecked','weatherNote','closures')},
-            'visitPass':{'url':c['baseUrl']+'reservation/','onlineReservations':False,'policy':c['visitPolicy'],'notice':'예약과 결제는 준비 중입니다. 방문 전날 24:00 마감(한국 시간)으로, 방문일 0시 전에 예약금 결제 승인이 필요합니다. 당일 예약은 불가하며 예약금은 방문 여부와 관계없이 전액 자동 취소됩니다.'},
+            'visitPass':{'url':c['baseUrl']+'reservation/','verificationUrl':c['baseUrl']+'reservation/#visit-verification',
+                         'onlineReservations':False,'policy':policy,'notice':notice},
             'magnetShop':{'url':c['baseUrl']+'shop/','onlineOrders':False,'notice':'장바구니는 이 브라우저에만 보관하며 상품 합계는 매장 가격 기준입니다. 택배 배송비는 미정이며 주문과 결제는 준비 중입니다.'},
             'menu':menu,'notice':'땅콩과 견과류를 같은 매장에서 사용합니다.',
             'pages':[{'name':v['label'],'url':c['baseUrl']+k} for k,v in p.items() if not v.get('noindex')]}
@@ -112,7 +121,7 @@ def prepare(source,route,public,picture):
         source+=data+'<!-- SELECTOR -->'
         if route=='reservation/':
             cfg={'hours':store['hours'],'closures':store['closures'],'policy':public['visitPass']['policy']}
-            return source.replace('@@VISIT_CONFIG@@',json.dumps(cfg,ensure_ascii=False).replace('<',r'\u003c')),['sundae.css','visit.css'],['menu.js','visit.js']
+            return source.replace('@@VISIT_CONFIG@@',json.dumps(cfg,ensure_ascii=False).replace('<',r'\u003c')),['sundae.css','visit.css','verify.css'],['menu.js','visit.js','verify.js']
         styles=['sundae.css','magnet-fan.css']
         scripts=['menu.js','scoops.js','magnet-fan.js']
         if not route:

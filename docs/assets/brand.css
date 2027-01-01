@@ -365,6 +365,7 @@ footer .visitor-count .visitor-today,footer .visitor-today strong{color:var(--in
 .shop-local svg{width:1.2em;height:1.2em;transform-origin:center bottom}
 .pass-strip{background:#035448;color:#fffaf0;line-height:1.35}
 .pass-strip>.wrap{display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,32px);padding:20px 0;text-decoration:none}
+.pass-strip a{text-decoration:none}
 .pass-rate,.pass-date{display:grid;justify-items:center;gap:4px;text-align:center;flex:none}
 .pass-rate{
  position:relative;isolation:isolate;padding:11px clamp(20px,2.2vw,36px) 9px;background:#ffdd72;color:#422312;
@@ -376,20 +377,22 @@ footer .visitor-count .visitor-today,footer .visitor-today strong{color:var(--in
 .pass-rate strong{white-space:nowrap;font:500 clamp(23px,2.12vw,32px)/1.05 var(--round);letter-spacing:-.04em}
 .pass-rate b{font-weight:500;font-size:1.32em;color:#ab310c}
 .pass-promise{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:7px clamp(9px,1vw,17px)}
-.pass-bell{grid-row:1/3;width:clamp(48px,5.4vw,82px);overflow:visible}
+.pass-bell{grid-row:1/4;width:clamp(48px,5.4vw,82px);overflow:visible}
 .pass-bell g{transform-origin:42px 16px}
 .pass-bell>path{transform-box:fill-box;transform-origin:center}
 .pass-promise strong{font:500 clamp(20px,2.18vw,32px)/1.25 var(--round);letter-spacing:-.035em}
 .pass-promise b{display:inline-block;position:relative;white-space:nowrap;color:#ffdf70;font-weight:500}
 .pass-promise b:after{content:"";position:absolute;inset:auto 0 -3px;height:5px;border-top:3px solid;border-radius:50%;transform-origin:left;transform:rotate(-1deg)}
 .pass-promise small{font-size:clamp(13px,1.13vw,16px);color:#f3fffb;text-wrap:balance}
+.pass-promise small:last-child{font-size:clamp(13px,1vw,15px);color:#c9f5e5}
 .pass-promise span{white-space:nowrap}
 @media(min-width:806px) and (max-width:940px){.pass-promise strong{font-size:clamp(18px,2.25vw,21px)}}
 .pass-promise small span:before{content:" · "}
-.pass-date{gap:8px}
-.pass-date strong{display:flex;align-items:center;justify-content:center;gap:16px;min-width:clamp(146px,14vw,198px);min-height:48px;padding:10px 20px;background:#ffdd72;color:#3e2416;border-radius:60px;box-shadow:0 3px 0 #dfa338;font-size:18px}
-.pass-date small{font-size:13px;color:#e2f6ec}
-.pass-strip a:hover .pass-date strong{background:#ffeb9d}
+.pass-date{gap:3px}
+.pass-date a:first-child{display:flex;align-items:center;justify-content:center;gap:16px;min-width:clamp(146px,14vw,198px);min-height:48px;padding:10px 20px;background:#ffdd72;color:#3e2416;border-radius:60px;box-shadow:0 3px 0 #dfa338;font-size:18px}
+.pass-date a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:7px;font-size:15px;color:#fffaf0;font-weight:800;white-space:nowrap}
+.pass-date a:last-child{width:100%;text-decoration:underline;text-underline-offset:4px}
+.pass-date a:first-child:hover{background:#ffeb9d}
 @media(prefers-reduced-motion:no-preference){
  .pass-rate{animation:ticket-drop .65s cubic-bezier(.18,.84,.27,1.24) both}
  .pass-spark:before{content:"";position:absolute;inset:-6px auto -6px 0;width:43%;background:linear-gradient(90deg,transparent,#fff9,transparent);animation:pass-shine 6s ease-in-out infinite}
@@ -399,7 +402,7 @@ footer .visitor-count .visitor-today,footer .visitor-today strong{color:var(--in
  .pass-bell>path:last-child{animation-delay:.84s}
  .pass-promise b:after{animation:pass-ink .6s .45s ease-out both}
  .pass-date svg{transition:transform .2s}
- .pass-strip a:hover .pass-date svg{transform:translateX(4px)}
+ .pass-date a:first-child:hover svg{transform:translateX(4px)}
  body:has(.udo-start,dialog[open]) :is(.shop-local svg,.pass-bell *,.fan-local svg),body:has(.udo-start,dialog[open]) .pass-spark:before{animation-play-state:paused}
  @keyframes ticket-drop{from{transform:translateY(-10px) rotate(-8deg) scale(.88)}to{transform:rotate(-3deg)}}
  @keyframes pass-ding{0%,19%,100%{transform:rotate(13deg)}4%,12%{transform:rotate(-13deg)}8%{transform:rotate(26deg)}16%{transform:rotate(18deg)}}
@@ -422,20 +425,20 @@ footer .visitor-count .visitor-today,footer .visitor-today strong{color:var(--in
  .pass-bell{width:44px}
  .pass-promise{column-gap:6px;row-gap:4px}
  .pass-promise strong{font-size:18px}
- .pass-date strong{min-width:132px;font-size:16px}
- .pass-date small{font-size:12px}
+ .pass-date a:first-child{min-width:132px;font-size:16px;padding-inline:12px;gap:7px}
+ .pass-date a:last-child{font-size:14px}
 }
 @media(max-width:805px){
  .pass-strip>.wrap{display:grid;grid-template-columns:1.17fr 1fr;max-width:420px;gap:16px 12px;justify-content:center;padding:17px 0}
  .pass-rate{justify-self:stretch;padding-inline:10px}
  .pass-rate strong{font-size:clamp(16px,4.9vw,21px)}
- .pass-date strong{width:100%}
+ .pass-date a:first-child{width:100%}
  .pass-promise{grid-area:2/1/3/-1;justify-self:center;column-gap:9px}
  .pass-promise strong{font-size:clamp(16px,4.42vw,21px)}
  .pass-promise small{font-size:14px;line-height:1.45}
  .pass-bell{width:clamp(37px,10vw,50px)}
  .pass-date{gap:6px}
- .pass-date strong{min-height:42px;padding:8px 12px;min-width:140px}
+ .pass-date a:first-child{min-height:42px;padding:8px 12px;min-width:140px}
 }
 @media(max-width:620px){
  html{scroll-padding-top:130px}
@@ -453,8 +456,8 @@ footer .visitor-count .visitor-today,footer .visitor-today strong{color:var(--in
  .mast-bar nav>a{font-size:14px}
  .pass-strip>.wrap{gap:14px 10px}
  .pass-rate strong{font-size:clamp(15px,4.8vw,18px)}
- .pass-date strong{min-width:0;gap:7px;padding-inline:6px}
- .pass-date small{font-size:11px}
+ .pass-date a:first-child{min-width:0;gap:5px;padding-inline:6px;font-size:14px}
+ .pass-date a:last-child{font-size:13px}
  .pass-promise{column-gap:5px}
  .pass-promise strong{font-size:clamp(14px,4.32vw,16.5px)}
  .pass-bell{width:30px}

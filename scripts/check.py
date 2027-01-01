@@ -63,6 +63,8 @@ for route,m in meta.items():
  check('id="gift-catalog"' in s and '/assets/shop.js?v=' in s,route+': catalog missing')
  for marker in ('id="dalkom-review-form"','id="visitor-dialog"','/assets/reviews.js?v=','/assets/reviews.css?v=','https://m.place.naver.com/restaurant/1497457696/review/visitor'):
   check(s.count(marker)==int(route=='reviews/'),route+': review isolation '+marker)
+ for marker in ('id="visit-verification"', '/assets/verify.css?v=', '/assets/verify.js?v='):
+  check(s.count(marker)==int(route=='reservation/'),route+': visit verification isolation '+marker)
  account_fragments=['', '#basket'] + {'reservation/':['#visit-pass'], 'shop/':['#magnets']}.get(route,[])
  account_links={'https://account.udosignature.com/?returnTo='+quote((BASE if route=='404.html' else canonical)+fragment,safe='') for fragment in account_fragments}
  check({a['href'] for t,a in p.tags if t=='a' and a.get('class')=='account-link'}==account_links,route+': account links')
@@ -130,6 +132,15 @@ for f in (D/'assets').glob('*.js'):
         'await request(endpoint, {' in body and "data.status !== 'pending'" in body and
         'form.reportValidity()' in body and 'innerHTML' not in body,'Unexpected review transport')
   body=body.replace("method:'POST'",'')
+ if f.name=='verify.js':
+  # The staff code only travels to this one first-party voucher endpoint.
+  endpoint="const endpoint = 'https://ops.udosignature.com/desk/visit-pass';"
+  post=r"fetch\(endpoint,\s*\{\s*method:\s*'POST'"
+  check(endpoint in body and len(re.findall(post,body))==1 and len(re.findall(r'fetch\s*\(',body))==1 and
+        all(token in body for token in ["credentials:'omit'","referrerPolicy:'no-referrer'","cache:'no-store'","redirect:'error'"]) and
+        not re.search(r'XMLHttpRequest|sendBeacon|WebSocket|innerHTML|localStorage|sessionStorage|document\.cookie',body),
+        'Unexpected visit verification transport or persistence')
+  body=re.sub(post,'',body)
  if f.name=='shop.js':
   # Sole exception for the local, quantity-only cart. It has no network permission.
   allowed='window.localStorage.setItem(storageKey, JSON.stringify(quantities))'

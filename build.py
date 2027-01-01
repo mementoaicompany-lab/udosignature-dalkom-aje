@@ -35,8 +35,8 @@ if D.exists():
     shutil.rmtree(D)
 D.mkdir()
 shutil.copytree(ROOT/'assets',D/'assets')
-# Only the public discount preview belongs in docs. The staff simulator stays local.
-for name in ('visit.css','visit.js'):
+# Public calendar and in-store verification only. The local simulator stays out of docs.
+for name in ('visit.css','visit.js','verify.css','verify.js'):
     shutil.copyfile(ROOT/'src'/'visit'/name,D/'assets'/name)
 shutil.copyfile(ROOT/'favicon.ico',D/'favicon.ico')
 def inline_ui(*names):

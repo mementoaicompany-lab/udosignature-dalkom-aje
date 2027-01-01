@@ -10,10 +10,12 @@
       <strong class="vp-tag"><span></span>예약 준비 중 · 혜택 미리보기</strong>
       {{ACCOUNT#visit-pass}}
     </div>
+    <div id="visit-verification"></div>
     <div class="vp-benefits">
       <div class="vp-rates">
-        <div><span>일반 시간</span><strong>기본 @@advance@@% 할인</strong></div>
-        <div><span>얼리·레이트 +@@bonus@@%p</span><strong>총 @@maximum@@% 할인</strong></div>
+        <b>사장님이 인증한 시각 기준</b>
+        <div><span>@@earlyEnd@@부터 @@lateStart@@ 전</span><strong>기본 @@advance@@% 할인</strong></div>
+        <div><span>@@earlyEnd@@ 전 또는 @@lateStart@@부터</span><strong>총 @@maximum@@% 할인</strong></div>
       </div>
       <ol class="vp-flow" aria-label="예약금과 현장 결제">
         <li>
@@ -25,21 +27,20 @@
               <path d="M37 36h11"/>
             </g>
           </svg>
-          <span>예약할 때</span><strong>@@amount@@원 결제</strong>
+          <span>방문 전날까지</span><strong>@@amount@@원 결제</strong>
         </li>
         <li>
           <svg viewBox="0 0 64 56" aria-hidden="true">
-            <path d="M9 29q0-5 5-6l32-6q5-1 5 4v14H9Z" fill="#ef9c43"/>
-            <g class="vp-coin">
-              <circle cx="29" cy="16" r="13" fill="#ffcd41"/>
-              <path d="m21 12 4 10 4-10 4 10 4-10M20 17h18" stroke-width="1.8"/>
+            <rect x="14" y="3" width="35" height="50" rx="7" fill="#68c7b8"/>
+            <rect x="18" y="8" width="27" height="37" rx="3" fill="#fffdf1"/>
+            <path d="M28 49h7"/>
+            <rect x="10" y="17" width="43" height="17" rx="5" fill="#ffde75"/>
+            <g class="vp-code" fill="#402418" stroke="none">
+              <circle cx="18" cy="25.5" r="2.6"/><circle cx="27" cy="25.5" r="2.6"/>
+              <circle cx="36" cy="25.5" r="2.6"/><circle cx="45" cy="25.5" r="2.6"/>
             </g>
-            <path d="M9 28h41q5 0 5 5v14q0 5-5 5H14q-5 0-5-5Z" fill="#56bc9d"/>
-            <rect x="41" y="34" width="17" height="11" rx="4" fill="#fff7da"/>
-            <path d="M47 39.5h1"/>
-            <path class="vp-return" d="M47 8q7 0 7 10m-5-4 5 5 5-5" stroke="#006654" stroke-width="3"/>
           </svg>
-          <span>오셔도, 못 오셔도</span><strong>예약금 자동 취소</strong>
+          <span>휴대폰 할인권 제시</span><strong>사장님이 인증</strong>
         </li>
         <li>
           <svg viewBox="0 0 64 56" aria-hidden="true">
@@ -53,11 +54,25 @@
               <path d="m43 19 4 4 6-8" stroke="white" stroke-width="3"/>
             </g>
           </svg>
-          <span>매장에서는</span><strong>할인가만 결제</strong>
+          <span>할인율 확인 후</span><strong>매장에서 결제</strong>
+        </li>
+        <li>
+          <svg viewBox="0 0 64 56" aria-hidden="true">
+            <path d="M9 29q0-5 5-6l32-6q5-1 5 4v14H9Z" fill="#ef9c43"/>
+            <g class="vp-coin">
+              <circle cx="29" cy="16" r="13" fill="#ffcd41"/>
+              <path d="m21 12 4 10 4-10 4 10 4-10M20 17h18" stroke-width="1.8"/>
+            </g>
+            <path d="M9 28h41q5 0 5 5v14q0 5-5 5H14q-5 0-5-5Z" fill="#56bc9d"/>
+            <rect x="41" y="34" width="17" height="11" rx="4" fill="#fff7da"/>
+            <path d="M47 39.5h1"/>
+            <path class="vp-return" d="M47 8q7 0 7 10m-5-4 5 5 5-5" stroke="#006654" stroke-width="3"/>
+          </svg>
+          <span>다음 날 0시 전</span><strong>예약금 취소 요청</strong>
         </li>
       </ol>
     </div>
-    <noscript>달력과 시간대별 할인율은 자바스크립트를 켜면 볼 수 있어요. 현재 예약금 결제는 준비 중입니다.</noscript>
+    <noscript>할인권 사용과 날짜별 혜택 확인을 위해 자바스크립트를 켜 주세요. 현재 예약금 결제는 준비 중입니다.</noscript>
     <div class="vp-book">
       <div class="vp-calendar">
         <div class="vp-head">
@@ -93,33 +108,30 @@
                 <path class="vp-star" d="M11 8Q12 15 18 16Q12 17 11 24Q10 17 4 16Q10 15 11 8Z"/>
                 <path class="vp-star" d="M49 10Q50 15 55 16Q50 17 49 22Q48 17 43 16Q48 15 49 10Z"/>
               </svg>
-              <strong class="vp-refund">예약금 @@amount@@원은 <b>자동 취소</b></strong>
+              <strong class="vp-refund">예약금 @@amount@@원은 <b>100% 환불</b></strong>
             </div>
-            <p>매장에서는 <b>할인된 금액만 결제</b>해요.<br>미방문·미사용 시에도 예약금은 <b>100% 환불</b>돼요.</p>
+            <p>매장에서는 할인된 금액을 따로 결제해요. 할인권을 쓰지 않아도 <b class="vp-refund-date"></b> 원래 결제수단으로 예약금 전액 취소를 요청해요.</p>
+            <small>취소 내역이 보이는 시점은 결제수단에 따라 달라요.</small>
             <div class="vp-example" hidden>
               <b>예시</b> <span class="vp-product"></span> 한 컵
-              <dl>
-                <div><dt>정가</dt><dd class="vp-price"></dd></div>
-                <div><dt class="vp-period"></dt><dd class="vp-saving"></dd></div>
-                <div><dt>현장 결제</dt><dd class="vp-pay"></dd></div>
-              </dl>
+              <dl aria-label="할인율별 현장 결제 예시"></dl>
             </div>
           </div>
-          <button type="button" id="vp-check" hidden aria-haspopup="dialog" aria-controls="vp-dialog" aria-describedby="vp-preview">예약하기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <button type="button" id="vp-check" hidden aria-haspopup="dialog" aria-controls="vp-dialog" aria-describedby="vp-preview">예약 내용 미리보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
           <button type="button" id="vp-reset" hidden>다른 방문일 선택</button>
           <small id="vp-preview">혜택 미리보기 · 실제 예약과 결제는 준비 중이에요.</small>
         </div>
       </div>
     </div>
     <section class="vp-rules" aria-labelledby="vp-before">
-      <h2 id="vp-before">방문 전 확인해 주세요</h2>
+      <h2 id="vp-before">매장에서 할인받는 방법</h2>
+      <p>방문일에 <b>본인 휴대폰으로 할인권</b>을 열고 주문할 때 사장님께 보여 주세요. 사장님이 <b>매장 인증번호 4자리</b>를 직접 입력하면 할인율이 표시돼요. 고객님은 번호를 입력하실 필요가 없어요.</p>
       <ul>
-        <li>당일 예약은 불가해요. 방문일만 미리 고르고, 시간과 메뉴는 매장에서 정하세요.</li>
-        <li>기본 할인율은 @@advance@@%예요. @@earlyEnd@@ 전이나 @@lateStart@@부터는 @@bonus@@%p를 더해 총 @@maximum@@% 할인해 드려요.</li>
-        <li>예약금 결제는 할인권을 쓸 때 자동으로 취소돼요. 쓰지 않으면 방문일 영업 종료 후 자동 취소되며, 그전에도 직접 취소할 수 있어요.</li>
-        <li>직원이 할인권 사용을 확정한 시각을 기준으로 할인해요. 현장 일반 주문은 정상가예요.</li>
+        <li>방문 전날까지 결제 승인을 받은 할인권만 방문 당일 한 번 쓸 수 있어요. 당일 예약은 불가해요.</li>
+        <li>매장 인증 시각을 기준으로 @@earlyEnd@@ 전과 @@lateStart@@부터는 @@maximum@@%, 그 외에는 @@advance@@% 할인해 드려요. 인증 후 매장에서 할인된 금액을 결제해 주세요.</li>
         <li>아이스크림과 음료에만 적용돼요. 마그넷·기념품·과자는 제외되며 다른 할인과 함께 쓸 수 없어요.</li>
         <li>좌석과 메뉴 재고는 따로 확보하지 않아요. 매장 이용과 포장 모두 오신 순서대로 주문해 주세요.</li>
+        <li>예약금은 할인권 사용 여부와 관계없이 방문일 다음 날 0시 전에 전액 취소를 요청해요. 결제수단에 따라 반영 시간이 달라질 수 있어요.</li>
       </ul>
     </section>
   </div>

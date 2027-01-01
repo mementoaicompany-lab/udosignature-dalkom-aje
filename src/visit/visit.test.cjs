@@ -1,6 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {nowKst,benefits,firstAdvance,dayAt,exampleBill}=require('./visit.js');
+const {nowKst,benefits,firstAdvance,dayAt,exampleBills}=require('./visit.js');
 const {hours,visitPolicy:policy}=require('../../site.config.json');
 const cfg={hours,policy,closures:[]};
 const now=hhmmss=>nowKst(Date.parse('2026-12-29T'+hhmmss+'+09:00'));
@@ -24,14 +24,14 @@ test('same-day reservations are closed from midnight regardless of opening hours
     assert.equal(q.slots,undefined);
   }
 });
-test('store price uses the first usable discount, independent of deposit',()=>{
+test('store prices show each available rate once, independent of deposit',()=>{
   const advance=benefits(dayAt(day,1),now('23:59:59'),cfg);
-  assert.deepEqual(exampleBill(6500,advance),{name:'얼리타임',rate:20,due:5200});
+  assert.deepEqual(exampleBills(6500,advance),[{rate:15,due:5525},{rate:20,due:5200}]);
   const midday=benefits(dayAt(day,1),now('12:00:00'),{...cfg,hours:'11:00–14:00'});
-  assert.deepEqual(exampleBill(6500,midday),{name:'일반 시간',rate:15,due:5525});
-  assert.equal(exampleBill(500,midday).due,425);
-  assert.equal(exampleBill(6500,today('14:30:00')),null);
-  assert.equal(exampleBill(undefined,advance),null);
+  assert.deepEqual(exampleBills(6500,midday),[{rate:15,due:5525}]);
+  assert.deepEqual(exampleBills(500,midday),[{rate:15,due:425}]);
+  assert.deepEqual(exampleBills(6500,today('14:30:00')),[]);
+  assert.deepEqual(exampleBills(undefined,advance),[]);
 });
 test('departure cancellation, shop closure and past days',()=>{
   assert.match(benefits(dayAt(day,1),now('09:00:00'),{...cfg,closures:[{date:dayAt(day,1),reason:'결항'}]}).error,/결항/);

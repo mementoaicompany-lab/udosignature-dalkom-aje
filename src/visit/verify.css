@@ -1,0 +1,60 @@
+#visit-verification {
+  display:flex; align-items:center; justify-content:space-between; gap:12px 20px;
+  background:#fffcf5; border:1px solid #e6c180; padding:16px 22px; border-radius:20px;
+  margin-bottom:16px; scroll-margin-top:120px; word-break:keep-all; overflow-wrap:anywhere
+}
+#visit-verification>div>strong {display:block;color:#00594d;font:500 22px/1.3 var(--round)}
+#visit-verification>div>span {font-size:15px;color:var(--vp-muted)}
+#visit-verification button {border:0;box-shadow:none;font-family:inherit;cursor:pointer}
+#visit-verification :is(.dv-open,.dv-action) {gap:12px;background:#006452;color:white;font-size:17px;
+  padding:12px 22px;line-height:1.45;border-radius:14px;min-height:50px;flex-shrink:0}
+#visit-verification button:disabled {background:#e7e4db;color:#676254;cursor:default}
+#visit-verification :focus-visible{outline:3px solid #1561af;outline-offset:2px}
+html:has(.dv-modal[open]){overflow:hidden}
+#visit-verification .dv-modal{position:fixed;inset:0;margin:auto;color:#3e271a;background:#fffaf0;
+  border:none;padding:18px 24px 24px;border-radius:24px;width:min(430px,94vw);max-width:none;
+  max-height:94vh;max-height:94dvh;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  text-align:left;line-height:1.55;font-size:16px;box-shadow:0 18px 65px #33180144}
+.dv-modal::backdrop{background:#211608aa}
+.dv-top{display:flex;justify-content:space-between;align-items:center;color:#006452;font-size:14px}
+#visit-verification .dv-close{border-radius:50%;width:44px;height:44px;color:#49372d;background:#f3ebd9;
+  padding:0;font:400 30px/1 sans-serif}
+#visit-verification h2{margin:10px 0 16px;font:500 clamp(22px,5vw,26px)/1.3 var(--round);letter-spacing:-.035em;outline:none}
+.dv-label{display:block;font-weight:800;margin-top:16px}
+.dv-label input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;background:white;
+  color:#392418;letter-spacing:0;border:1px solid #b8a78d;border-radius:12px;margin-top:5px;padding:12px}
+.dv-label input::placeholder{color:#776654;font-size:14px;font-weight:500}
+#visit-verification .dv-action {width:100%;margin-top:16px}
+#visit-verification .dv-meta,#visit-verification .dv-guide{margin-top:12px;color:#624735;font-size:15px}
+#visit-verification .dv-error:not(:empty){background:#ffe7db;color:#962b13;border-radius:10px;font-size:15px;
+  margin:12px 0 0;padding:9px 12px;font-weight:700}
+.dv-ref{font-weight:700;letter-spacing:0;color:#68523c;font-size:14px;font-variant-numeric:tabular-nums}
+.dv-dots{display:flex;gap:18px;justify-content:center;margin:20px auto}
+.dv-dots i{display:block;width:17px;height:17px;border-radius:50%;border:2px solid #8c806d}
+.dv-dots i.full{background:#006452;border-color:#006452}
+.dv-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#visit-verification .dv-keys button{background:white;border-radius:12px;border:1px solid #deceaf;
+  color:#392418;font-size:22px;line-height:1.1;min-height:clamp(44px,6.7dvh,54px);padding:0}
+#visit-verification .dv-keys .dv-small{font-size:15px;background:#f2e9d6}
+#visit-verification button:not(:disabled):active{filter:brightness(.9)}
+.dv-read{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.dv-receipt{text-align:center;background:#f4ebd7;color:#643c1b;padding:20px 12px;border-radius:16px}
+.dv-receipt b{font-size:19px;display:block;margin:10px 0 5px}
+.dv-ok{background:#00594d;color:white}
+.dv-ok .dv-ref{color:#dbf9ec}
+.dv-ok strong{display:block;color:#ffdc73;font:500 clamp(42px,11vw,60px)/1.15 var(--round);margin:16px 0 0}
+#visit-verification .dv-pos{border-top:1px dashed #fffa;margin-top:16px;padding:14px 2px 0;font-size:15px}
+@media(max-width:600px){
+  #visit-verification{align-items:stretch;flex-direction:column;padding:15px 16px}
+  #visit-verification .dv-modal{padding:12px 16px 18px}
+  #visit-verification h2{margin:6px 0 12px}
+  .dv-dots{margin:15px auto}
+}
+@media(max-height:610px){
+  #visit-verification .dv-modal{padding:8px 14px 12px}
+  #visit-verification h2{font-size:20px;margin:3px 0 7px}
+  .dv-dots{margin:9px auto}
+  #visit-verification .dv-action{margin-top:10px}
+  #visit-verification .dv-guide{font-size:14px;margin-top:6px}
+  .dv-receipt{padding:12px 8px}
+}
